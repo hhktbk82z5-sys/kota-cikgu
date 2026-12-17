@@ -1,0 +1,27 @@
+{
+  "name": "Kota Cikgu",
+  "short_name": "Kota Cikgu",
+  "description": "Ruang kerja guru: RPH daripada SK & SP, perancang tugasan, meja saham dan FCPO dengan data sebenar, kewangan dan perancangan kahwin.",
+  "lang": "ms",
+  "id": "./",
+  "start_url": "./#bandar",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f6eee4",
+  "theme_color": "#241c27",
+  "categories": ["education", "productivity", "finance"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Bilik RPH", "short_name": "RPH", "url": "./#rph", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Perancang", "url": "./#perancang", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meja Saham", "short_name": "Saham", "url": "./#saham", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Meja FCPO", "short_name": "FCPO", "url": "./#fcpo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

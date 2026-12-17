@@ -1,0 +1,31 @@
+name: Kemas kini data pasaran
+
+# Refresh real Bursa + FCPO prices after the close (18:20 MYT, Mon–Fri) and commit them.
+# GitHub Pages republishes the site automatically after each commit.
+on:
+  schedule:
+    - cron: "20 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Muat turun harga sebenar
+        run: python tools/fetch_market.py
+      - name: Naikkan versi cache aplikasi
+        run: sed -i -E "s/const V = 'kc-[^']+'/const V = 'kc-$(date -u +%Y%m%d%H%M)'/" sw.js
+      - name: Simpan
+        run: |
+          git config user.name "kota-cikgu-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data sw.js
+          git diff --cached --quiet || git commit -m "Data pasaran $(date -u +%F)"
+          git push

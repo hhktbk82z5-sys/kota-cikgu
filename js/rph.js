@@ -1,0 +1,398 @@
+/* Kota Cikgu — Bilik RPH: SK + SP in, complete RPH out (Claude, or built-in template) */
+{
+const { $, $$, esc, num, uid, today, parseD, HARI, fmtD, store, clone } = KC;
+const KEY = 'rph';
+const SUBJEK = ['Bahasa Melayu', 'Bahasa Inggeris', 'Matematik', 'Sains', 'Pendidikan Islam', 'Pendidikan Moral', 'Sejarah', 'Reka Bentuk dan Teknologi', 'Pendidikan Jasmani', 'Pendidikan Kesihatan', 'Pendidikan Seni Visual', 'Pendidikan Muzik', 'Bahasa Arab', 'Lain-lain'];
+const STRAT = ['Roda soalan', 'Think-Pair-Share', 'Gallery Walk', 'Round Robin', 'Main peranan', 'Stesen pembelajaran', 'Kuiz digital', 'Bercerita & soal jawab'];
+const PBD = ['Pemerhatian', 'Lisan', 'Penulisan', 'Hasil kerja', 'Projek'];
+
+/* ---------- the teacher's own example (RPH PR Bersama, 12.10.25) ---------- */
+const EX_FORM = { subjek: 'Bahasa Melayu', tahun: '2', kelas: 'Zamrud', murid: 36, tarikh: '2025-10-12', mula: '08:45', tempoh: 60, tema: 'Rajin dan usaha tangga kejayaan', tajuk: 'Menternak kerbau', fokus: 'Aspek tatabahasa', sk: '5.3 Memahami dan membina ayat mengikut konteks', sp: '5.3.2 Memahami, mengenal pasti dan menggunakan ayat mengikut konteks\n(iii) ayat majmuk', strategi: 'Roda soalan', pbd: 'Penulisan', nota: '' };
+const EX_DOC = {
+  objektif: 'Pada akhir pengajaran dan pembelajaran ini murid dapat membina, mengenal pasti dan mengaplikasikan ayat majmuk.',
+  kriteria: ['Murid berjaya memahami konsep ayat majmuk', 'Murid dapat mengenal pasti 4 daripada 5 ayat majmuk yang ada', 'Murid dapat membina ayat majmuk menggunakan kata hubung yang diberikan'],
+  sistemBahasa: ['Sistem ejaan', 'Kosa kata: tukul, peraih'],
+  emk: ['Nilai Murni: kesyukuran, kerjasama, kerajinan', 'Kelestarian Alam Sekitar: teknologi hijau, penanaman semula pokok', 'Teknologi Maklumat dan Komunikasi (TMK): tayangan video'],
+  strategi: ['KB: menghubung kait pengalaman', 'KP: verbal linguistik, interpersonal', 'BCB: mengumpul maklumat dan memproses maklumat', 'Pembelajaran Kontekstual: menghubung kait mesej ayat majmuk dengan kehidupan seharian murid', 'Pembelajaran Konstruktivisme: membina kefahaman melalui bacaan'],
+  bbm: [{ perkara: 'Buku teks Bahasa Melayu', jumlah: '36' }, { perkara: 'Gambar situasi', jumlah: '1' }, { perkara: 'Lembaran kerja ayat majmuk', jumlah: '36' }, { perkara: 'Roda soalan', jumlah: '1' }, { perkara: 'Papan putih mini', jumlah: '6' }, { perkara: 'Pen marker', jumlah: '6' }],
+  psa: 'Murid sudah biasa menggunakan ayat majmuk dalam kehidupan seharian.',
+  langkah: [
+    { nama: 'Set Induksi', minit: 5, isi: ['Suluh apa itu?', 'Soalan guru: (i) Apakah perkataan yang muncul apabila disuluh? (ii) Perkataan-perkataan ini kita sebut sebagai kata apa?', 'Jangkaan jawapan: (i) dan, lalu (ii) kata hubung'], aktiviti: ['Murid ditayangkan satu kadbod yang diberi nama "Suluh apa itu?"', 'Murid memberi fokus dengan memikirkan apa yang ingin disampaikan daripada kadbod tersebut', 'Murid diminta untuk menyuluh ke kiri atau kanan', 'Murid disoal jawab mengenai perkataan-perkataan yang ada', 'Murid menyatakan apa yang ingin disampaikan dalam gambar tersebut', 'Guru mengaitkan set induksi dengan isi pelajaran'], catatan: ['BBM: Kadbod', 'KP: Verbal linguistik', 'KB: Menghubung kait pengalaman'] },
+    { nama: 'Langkah 1', minit: 20, isi: ['Penerangan ayat majmuk'], aktiviti: ['Murid diberi penerangan mengenai ayat majmuk', 'Murid memberi fokus mendengar penerangan guru di hadapan', 'Murid diterangkan mengenai kata hubung beserta penggunaan yang tepat bagi setiap kata hubung', 'Murid diberi contoh ayat majmuk di hadapan', 'Murid ditunjukkan carta ayat tunggal yang perlu digabungkan menjadi ayat majmuk', 'Murid meletakkan kata hubung yang sesuai bagi ayat tunggal tersebut supaya membentuk ayat majmuk', 'Murid diberikan kertas burger untuk menyalin nota mengenai ayat majmuk'], catatan: ['BBM: Kad perkataan kata hubung, kadbod carta ayat majmuk, kad nota ringkas', 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik'] },
+    { nama: 'Langkah 2', minit: 15, isi: ['Roda soalan'], aktiviti: ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan diberikan satu papan putih mini', 'Murid memutarkan roda soalan sebanyak dua kali', 'Murid mengambil soalan mengikut nombor pada roda soalan itu berhenti', 'Murid menyiapkan soalan tersebut di atas papan putih mini yang diberikan', 'Murid yang berjaya menjawab diberikan peneguhan positif'], catatan: ['BBM: Papan putih mini, roda soalan, baju soalan', 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik', 'Nilai Murni: Kerjasama, kerajinan'] },
+    { nama: 'Langkah 3', minit: 15, isi: ['Soalan latih tubi'], aktiviti: ['Murid diberikan soalan latihan bina ayat majmuk', 'Murid boleh berbincang untuk menyelesaikan latihan tersebut', 'Murid diberi bimbingan untuk membina ayat dengan betul dan tepat', 'Murid yang salah membuat pembetulan dalam buku latihan'], catatan: ['BBM: Lembaran kerja', 'KP: Verbal linguistik, interpersonal', 'EK: EK1:1.4', 'Kaedah: Pembelajaran Konstruktivisme', 'Nilai: Kerjasama', 'Penilaian KK(iii): Penulisan – menulis idea yang dijana'] },
+    { nama: 'Penutup', minit: 5, isi: ['Kognitif: Rumusan isi pelajaran', '(i) Dapat mengenal pasti ayat majmuk'], aktiviti: ['Murid dan guru bersoal jawab berkaitan topik yang dipelajari', 'Murid menyatakan kefahaman dengan membuat rumusan', 'Murid dan guru merumus isi pelajaran yang telah dipelajari'], catatan: ['KB: Menghubung kait pengalaman', 'KP: Verbal linguistik'] }
+  ],
+  refleksi: ''
+};
+const def = () => { const id = uid(); const rec = { id, at: Date.now(), form: clone(EX_FORM), doc: clone(EX_DOC), ai: false }; return { _contoh: true, form: clone(EX_FORM), curId: id, recs: [rec] }; };
+const blank = () => ({ form: { ...clone(EX_FORM), tarikh: today(), tema: '', tajuk: '', fokus: '', sk: '', sp: '', kelas: '', nota: '' }, curId: null, recs: [] });
+store.reg(KEY, def);
+
+/* ---------- time helpers ---------- */
+const toMin = s => { const [h, m] = String(s || '08:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+const suf = h => h < 12 ? 'pagi' : h === 12 ? 'tengah hari' : h < 19 ? 'petang' : 'malam';
+const clock = t => { let h = Math.floor(t / 60) % 24, m = t % 60; const hh = h > 12 ? h - 12 : (h === 0 ? 12 : h); return { s: hh + '.' + String(m).padStart(2, '0'), suf: suf(h) }; };
+const range = (a, b) => { const x = clock(a), y = clock(b); return x.suf === y.suf ? `${x.s} – ${y.s} ${y.suf}` : `${x.s} ${x.suf} – ${y.s} ${y.suf}`; };
+const hari = s => HARI[parseD(s).getDay()];
+
+/* fit minutes to the lesson length */
+function fit(langkah, total) {
+  const sum = langkah.reduce((a, l) => a + (l.minit || 0), 0) || 1;
+  langkah.forEach(l => l.minit = Math.max(1, Math.round((l.minit || 1) * total / sum)));
+  const diff = total - langkah.reduce((a, l) => a + l.minit, 0);
+  if (diff) { const big = langkah.reduce((b, l) => l.minit > b.minit ? l : b, langkah[0]); big.minit += diff; }
+  return langkah;
+}
+
+/* ---------- built-in template generator (no Claude needed) ---------- */
+const strip = s => String(s || '').replace(/^\s*[\d.]+\s*/, '').replace(/\n+/g, ' ').trim();
+const lc = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const LIB = {
+  'Roda soalan': { b: [['Roda soalan', '1'], ['Papan putih mini', '6'], ['Pen marker', '6']], a: n => ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan diberikan satu papan putih mini', 'Wakil kumpulan memutarkan roda soalan', 'Kumpulan menjawab soalan mengikut nombor yang ditunjukkan roda', 'Kumpulan menunjukkan jawapan di papan putih mini', 'Guru membuat pembetulan dan memberi peneguhan positif'] },
+  'Think-Pair-Share': { b: [['Kad soalan', '18']], a: n => ['Guru mengemukakan soalan berkaitan ' + n, 'Murid berfikir secara individu selama satu minit (Think)', 'Murid berbincang jawapan bersama rakan sebelah (Pair)', 'Beberapa pasangan berkongsi jawapan dengan kelas (Share)', 'Guru merumus dan membetulkan miskonsepsi', 'Pasangan yang menjawab dengan tepat diberi peneguhan positif'] },
+  'Gallery Walk': { b: [['Kertas mahjung', '6'], ['Pen marker', '12'], ['Nota lekat', '36']], a: n => ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan menghasilkan peta i-Think tentang ' + n + ' di atas kertas mahjung', 'Hasil kerja ditampal di sekeliling kelas', 'Murid bergerak dari satu hasil ke hasil yang lain dan memberi komen pada nota lekat', 'Wakil kumpulan membentangkan maklum balas yang diterima', 'Guru membuat rumusan'] },
+  'Round Robin': { b: [['Lembaran tugasan kumpulan', '6']], a: n => ['Murid duduk dalam kumpulan berempat', 'Guru memberikan satu soalan terbuka tentang ' + n, 'Setiap ahli memberi jawapan secara bergilir mengikut arah jam', 'Pencatat kumpulan merekodkan semua jawapan', 'Kumpulan memilih jawapan terbaik untuk dikongsi', 'Guru memberi maklum balas'] },
+  'Main peranan': { b: [['Skrip ringkas', '6'], ['Prop ringkas', '1 set']], a: n => ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan diberi situasi berkaitan ' + n, 'Murid berbincang dan berlatih watak masing-masing', 'Kumpulan mempersembahkan lakonan di hadapan kelas', 'Murid lain mengenal pasti mesej daripada lakonan', 'Guru mengaitkan lakonan dengan isi pelajaran'] },
+  'Stesen pembelajaran': { b: [['Kad tugasan stesen', '3 set'], ['Lembaran rekod', '36']], a: n => ['Kelas disusun kepada tiga stesen: baca, bina, uji', 'Murid bergerak ke setiap stesen mengikut masa yang ditetapkan', 'Di setiap stesen murid melengkapkan tugasan berkaitan ' + n, 'Murid merekod jawapan dalam lembaran rekod', 'Guru memantau dan membimbing di setiap stesen', 'Guru menyemak jawapan bersama murid'] },
+  'Kuiz digital': { b: [['Komputer riba & projektor', '1'], ['Kuiz Wordwall / Quizizz', '1']], a: n => ['Guru memaparkan kuiz digital tentang ' + n, 'Murid menjawab secara berkumpulan menggunakan kad jawapan', 'Markah kumpulan dipaparkan selepas setiap soalan', 'Guru menerangkan semula soalan yang banyak dijawab salah', 'Kumpulan terbaik diberi peneguhan positif'] },
+  'Bercerita & soal jawab': { b: [['Buku cerita / petikan', '1'], ['Kad gambar', '6']], a: n => ['Guru bercerita dengan intonasi yang sesuai berkaitan ' + n, 'Murid mendengar dan memerhati kad gambar', 'Murid menjawab soalan kefahaman secara lisan', 'Murid menyusun kad gambar mengikut urutan cerita', 'Guru mengaitkan cerita dengan isi pelajaran'] }
+};
+function tpl(f) {
+  const n = +f.murid || 30, sp = strip(f.sp), sk = strip(f.sk), topik = (f.tajuk || sp || sk || 'topik hari ini').trim();
+  const bahasa = /Bahasa/i.test(f.subjek), lib = LIB[f.strategi] || LIB['Roda soalan'];
+  const t = +f.tempoh || 60;
+  const d = {
+    objektif: `Pada akhir pengajaran dan pembelajaran ini, murid dapat ${lc(sp || sk || topik)}.`.replace(/\.\.$/, '.'),
+    kriteria: [`Murid dapat menerangkan maksud ${lc(topik)} dengan betul`, `Murid dapat mengenal pasti sekurang-kurangnya 4 daripada 5 contoh berkaitan ${lc(topik)}`, `Murid dapat ${lc(sp || topik)} dengan tepat dalam latihan bertulis`],
+    sistemBahasa: bahasa ? ['Sistem ejaan', 'Kosa kata: berkaitan tema ' + lc(f.tema || topik)] : [],
+    emk: ['Nilai Murni: kerjasama, kerajinan, bertanggungjawab', 'Kreativiti dan Inovasi: menjana idea melalui aktiviti ' + f.strategi.toLowerCase(), 'Teknologi Maklumat dan Komunikasi (TMK): tayangan slaid / video'],
+    strategi: ['KB: menghubung kait pengalaman, memproses maklumat', 'KP: verbal linguistik, interpersonal', 'BCB: mengumpul dan memproses maklumat tentang ' + lc(topik), 'Pembelajaran Kontekstual: mengaitkan ' + lc(topik) + ' dengan kehidupan seharian murid', 'Pembelajaran Koperatif: aktiviti ' + f.strategi.toLowerCase()],
+    bbm: [{ perkara: 'Buku teks ' + f.subjek, jumlah: String(n) }, { perkara: 'Slaid / video pengenalan', jumlah: '1' }, ...lib.b.map(([p, j]) => ({ perkara: p, jumlah: j })), { perkara: 'Lembaran kerja', jumlah: String(n) }],
+    psa: `Murid pernah melihat atau mengalami perkara berkaitan ${lc(topik)} dalam kehidupan seharian.`,
+    langkah: fit([
+      { nama: 'Set Induksi', minit: 5, isi: ['Tayangan gambar / video berkaitan ' + lc(topik), 'Soalan guru: (i) Apakah yang kamu lihat? (ii) Pernahkah kamu mengalaminya?'], aktiviti: ['Murid menonton tayangan ringkas', 'Murid menjawab soalan guru secara lisan', 'Guru mengaitkan jawapan murid dengan tajuk pelajaran'], catatan: ['BBM: Slaid / video', 'KB: Menghubung kait pengalaman', 'KP: Verbal linguistik'] },
+      { nama: 'Langkah 1', minit: 20, isi: ['Penerangan ' + lc(topik)], aktiviti: ['Guru menerangkan ' + lc(sp || topik) + ' berserta contoh', 'Murid membaca contoh secara kelas, kumpulan dan individu', 'Murid bersoal jawab untuk menguji kefahaman', 'Murid mencatat nota ringkas dalam peta i-Think'], catatan: ['BBM: Buku teks, kad nota', 'KB: Memproses maklumat', 'Peta i-Think: Peta Bulatan', 'KP: Verbal linguistik'] },
+      { nama: 'Langkah 2', minit: 15, isi: [f.strategi], aktiviti: lib.a(lc(topik)), catatan: ['BBM: ' + lib.b.map(x => x[0]).join(', '), 'Kaedah: Pembelajaran Koperatif', 'KP: Interpersonal', 'Nilai Murni: Kerjasama'] },
+      { nama: 'Langkah 3', minit: 15, isi: ['Latihan pengukuhan (PdP terbeza)'], aktiviti: ['Murid menjawab lembaran kerja mengikut tahap', 'Bimbingan: murid lemah dibimbing guru dengan contoh tambahan', 'Pengukuhan: murid sederhana menjawab soalan aras sederhana', 'Pengayaan: murid cemerlang membina contoh sendiri', 'Murid membuat pembetulan dalam buku latihan'], catatan: ['BBM: Lembaran kerja', 'Penilaian (' + f.pbd + '): TP3 – menguasai ' + lc(topik), 'Nilai: Kerajinan'] },
+      { nama: 'Penutup', minit: 5, isi: ['Kognitif: Rumusan isi pelajaran', 'Sosial: Penerapan nilai kerjasama'], aktiviti: ['Murid dan guru bersoal jawab berkaitan topik yang dipelajari', 'Murid menyatakan kefahaman dengan membuat rumusan', 'Guru menerapkan nilai murni'], catatan: ['KB: Menghubung kait pengalaman', 'KP: Verbal linguistik'] }
+    ], t),
+    refleksi: ''
+  };
+  return d;
+}
+
+/* ---------- Claude ---------- */
+function prompt(f) {
+  return `Anda guru pakar KSSR dan penulis RPH sekolah rendah Malaysia. Tulis Rancangan Pengajaran Harian (RPH) yang LENGKAP, realistik dan sedia dicetak, dalam Bahasa Melayu baku${/Inggeris/i.test(f.subjek) ? ' (isi pelajaran dan aktiviti boleh dalam Bahasa Inggeris kerana subjek BI)' : ''}.
+
+MAKLUMAT KELAS
+Mata pelajaran: ${f.subjek}
+Tahun/kelas: ${f.tahun} ${f.kelas}
+Bilangan murid: ${f.murid}
+Tempoh: ${f.tempoh} minit
+Tema: ${f.tema || '-'}
+Tajuk: ${f.tajuk || '-'}
+Kemahiran/aspek fokus: ${f.fokus || '-'}
+Standard Kandungan: ${f.sk}
+Standard Pembelajaran: ${f.sp}
+Strategi/aktiviti utama yang guru mahu: ${f.strategi}
+Kaedah PBD: ${f.pbd}
+Catatan guru: ${f.nota || '-'}
+
+PERATURAN
+- Langkah mesti tepat lima: "Set Induksi", "Langkah 1", "Langkah 2", "Langkah 3", "Penutup". Jumlah minit = ${f.tempoh}.
+- Langkah 2 menggunakan strategi "${f.strategi}". Langkah 3 ialah latihan/PBD dengan aktiviti terbeza (bimbingan, pengukuhan, pengayaan).
+- Setiap aktiviti 3 hingga 7 butir, ayat pendek bermula "Murid ..." atau "Guru ...".
+- "catatan" untuk setiap langkah: BBM, KB (kemahiran berfikir), KP (kecerdasan pelbagai), kaedah, nilai, dan penilaian jika ada, format "Label: isi".
+- Objektif bermula "Pada akhir pengajaran dan pembelajaran ini, murid dapat ...", boleh diukur, selari dengan SP.
+- Tiga kriteria kejayaan yang boleh diukur (cth. "4 daripada 5").
+- "sistemBahasa" hanya untuk subjek bahasa (ejaan, kosa kata, tatabahasa); jika bukan subjek bahasa, beri [].
+- "emk": Nilai Murni, dan dua lagi EMK yang sesuai (Kelestarian Alam Sekitar, TMK, Kreativiti dan Inovasi, Keusahawanan, Patriotisme, Sains dan Teknologi).
+- "strategi": KB, KP, BCB, dan dua pendekatan (Kontekstual, Konstruktivisme, Koperatif, Masteri, Inkuiri, STEM).
+- BBM disertai jumlah sebenar berdasarkan ${f.murid} murid dan 6 kumpulan.
+
+GAYA RUJUKAN (petikan RPH sebenar guru ini):
+Set Induksi (5 minit) — isi: "Suluh apa itu?", "Soalan guru: (i) Apakah perkataan yang muncul apabila disuluh?" — aktiviti: "Murid ditayangkan satu kadbod...", "Guru mengaitkan set induksi dengan isi pelajaran" — catatan: "BBM: Kadbod", "KP: Verbal linguistik", "KB: Menghubung kait pengalaman".
+
+Balas HANYA satu objek JSON dengan bentuk ini:
+{"objektif":"...","kriteria":["...","...","..."],"sistemBahasa":["..."],"emk":["Nilai Murni: ...","...","..."],"strategi":["KB: ...","KP: ...","BCB: ...","...","..."],"bbm":[{"perkara":"...","jumlah":"36"}],"psa":"...","langkah":[{"nama":"Set Induksi","minit":5,"isi":["..."],"aktiviti":["..."],"catatan":["BBM: ...","KB: ..."]}]}`;
+}
+function norm(d, f) {
+  const a = x => Array.isArray(x) ? x.map(s => String(s ?? '').trim()).filter(Boolean) : (x ? [String(x)] : []);
+  if (!d || typeof d !== 'object') throw { code: 'invalid_json' };
+  const L = (Array.isArray(d.langkah) ? d.langkah : []).map(l => ({ nama: String(l.nama || '').trim() || 'Langkah', minit: Math.max(1, Math.round(num(l.minit) || 5)), isi: a(l.isi), aktiviti: a(l.aktiviti), catatan: a(l.catatan) }));
+  if (L.length < 3) throw { code: 'invalid_json' };
+  return { objektif: String(d.objektif || '').trim(), kriteria: a(d.kriteria).slice(0, 5), sistemBahasa: a(d.sistemBahasa), emk: a(d.emk), strategi: a(d.strategi), bbm: (Array.isArray(d.bbm) ? d.bbm : []).map(b => ({ perkara: String(b.perkara ?? b.item ?? '').trim(), jumlah: String(b.jumlah ?? '').trim() })).filter(b => b.perkara), psa: String(d.psa || '').trim(), langkah: fit(L, +f.tempoh || 60), refleksi: '' };
+}
+const ERR = { not_granted: 'Kebenaran menggunakan Claude ditolak. Templat pantas digunakan.', sampling_disabled: 'Claude tidak tersedia untuk akaun ini. Templat pantas digunakan.', rate_limited: 'Terlalu banyak permintaan. Cuba lagi sebentar lagi.', invalid_json: 'Jawapan Claude tidak lengkap. Tekan Jana sekali lagi.', refused: 'Claude tidak dapat menjana RPH untuk input ini. Ubah sedikit SK/SP.', session_expired: 'Sila log masuk semula.', cancelled: 'Dibatalkan.' };
+
+/* ---------- state ---------- */
+let gen = null; // {ctl, step}
+let sampleFn = undefined;
+KC.use('sample').then(s => { sampleFn = s; if (s && $('#rphForm') && !$('#rphAi')) KC.rerender(true); });
+const S = () => store.get(KEY);
+const curRec = () => { const s = S(); return s.recs.find(r => r.id === s.curId) || null; };
+const save = () => { const s = S(); delete s._contoh; store.save(KEY); };
+
+/* ---------- paper ---------- */
+const ed = (k, v, tag = 'span') => `<${tag} contenteditable="true" spellcheck="false" data-k="${k}">${esc(v)}</${tag}>`;
+const list = (k, arr, ordered) => `<${ordered ? 'ol' : 'ul'} data-list="${k}">${(arr.length ? arr : ['']).map((t, i) => `<li>${ed(k + '.' + i, t)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`;
+function paper(rec) {
+  const f = rec.form, d = rec.doc;
+  let t = toMin(f.mula); const start = t;
+  const rows = d.langkah.map((l, i) => {
+    const a = t, b = t + (+l.minit || 0); t = b;
+    return `<tr><td>${ed('d.langkah.' + i + '.nama', l.nama, 'b')}<br>(${ed('d.langkah.' + i + '.minit', l.minit)} minit)<br><b>${range(a, b)}</b></td><td>${list('d.langkah.' + i + '.isi', l.isi)}</td><td>${list('d.langkah.' + i + '.aktiviti', l.aktiviti)}</td><td>${list('d.langkah.' + i + '.catatan', l.catatan)}</td></tr>`;
+  }).join('');
+  const sb = d.sistemBahasa && d.sistemBahasa.length;
+  let n = 8;
+  const sec = (title, body) => `<div class="sec"><b>${++n}. ${title}</b><div class="bd">${body}</div></div>`;
+  return `<h4>RANCANGAN PENGAJARAN HARIAN</h4>
+  <div class="ol">
+   <span>1.</span><span>Mata Pelajaran</span><span>: ${ed('f.subjek', f.subjek)}</span>
+   <span>2.</span><span>Tahun</span><span>: ${ed('f.tahun', f.tahun)} ${ed('f.kelas', f.kelas)}</span>
+   <span>3.</span><span>Bil. Murid</span><span>: ___ / ${ed('f.murid', f.murid)} orang</span>
+   <span>4.</span><span>Tarikh</span><span>: ${esc(fmtD(f.tarikh))}</span>
+   <span>5.</span><span>Hari</span><span>: ${esc(hari(f.tarikh))}</span>
+   <span>6.</span><span>Masa</span><span>: ${range(start, t)}</span>
+   <span>7.</span><span>Tema</span><span>: ${ed('f.tema', f.tema)}</span>
+   <span>8.</span><span>Tajuk</span><span>: ${ed('f.tajuk', f.tajuk)}</span>
+  </div>
+  ${sec('Kemahiran / Aspek Fokus', ed('f.fokus', f.fokus))}
+  ${sec('Standard Kandungan', ed('f.sk', f.sk))}
+  ${sec('Standard Pembelajaran', `<span style="white-space:pre-line">${ed('f.sp', f.sp)}</span>`)}
+  ${sec('Objektif Pembelajaran', ed('d.objektif', d.objektif))}
+  ${sec('Kriteria Kejayaan', list('d.kriteria', d.kriteria, true))}
+  ${sb ? sec('Sistem Bahasa', list('d.sistemBahasa', d.sistemBahasa)) : ''}
+  ${sec('Pengisian Kurikulum (Elemen Merentas Kurikulum)', list('d.emk', d.emk))}
+  ${sec('Strategi Pengajaran dan Pembelajaran (Kepelbagaian Kaedah dan Teknik)', list('d.strategi', d.strategi))}
+  ${sec('Bahan Bantu Mengajar', `<table class="bbm"><tr><td><b>Bil.</b></td><td><b>Perkara</b></td><td><b>Jumlah</b></td></tr>${d.bbm.map((b, i) => `<tr><td>${i + 1}</td><td>${ed('d.bbm.' + i + '.perkara', b.perkara)}</td><td>${ed('d.bbm.' + i + '.jumlah', b.jumlah)}</td></tr>`).join('')}</table>`)}
+  ${sec('Pengetahuan Sedia Ada', ed('d.psa', d.psa))}
+  <table class="lt" style="margin-top:22px"><thead><tr><th>Langkah / Masa</th><th>Isi Pelajaran</th><th>Aktiviti Pengajaran dan Pembelajaran</th><th>Catatan</th></tr></thead>
+  <tbody><tr><td>PENGURUSAN BILIK DARJAH</td><td><ul><li>Persediaan murid untuk belajar</li></ul></td><td><ul><li>Murid memastikan kelas bersih dan bersedia untuk belajar</li></ul></td><td>Peralatan yang sesuai</td></tr>${rows}</tbody></table>
+  <div class="sec" style="margin-top:22px"><b>Refleksi</b><div>${ed('d.refleksi', d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran. ___ murid perlu bimbingan lanjut.', 'div')}</div></div>
+  <div class="sec"><b>Ulasan Guru Pembimbing / Pentadbir:</b><div style="border-bottom:1px solid #444;height:26px"></div><div style="border-bottom:1px solid #444;height:26px"></div></div>`;
+}
+function setPath(obj, path, val) {
+  const p = path.split('.'); let o = obj;
+  for (let i = 0; i < p.length - 1; i++) { o = o[isFinite(p[i]) ? +p[i] : p[i]]; if (o == null) return; }
+  const last = p[p.length - 1]; o[isFinite(last) ? +last : last] = val;
+}
+function getRoot(rec, k) { return k[0] === 'f' ? rec.form : rec.doc; }
+
+/* ---------- export ---------- */
+function plain(rec) {
+  const f = rec.form, d = rec.doc; let t = toMin(f.mula), s = t;
+  const L = d.langkah.map(l => { const a = t; t += +l.minit; return `\n${l.nama} (${l.minit} minit) ${range(a, t)}\nIsi: ${l.isi.join('; ')}\nAktiviti:\n${l.aktiviti.map(x => '• ' + x).join('\n')}\nCatatan: ${l.catatan.join('; ')}`; }).join('\n');
+  return `RANCANGAN PENGAJARAN HARIAN\nMata Pelajaran: ${f.subjek}\nTahun: ${f.tahun} ${f.kelas}\nBil. Murid: ___/${f.murid}\nTarikh: ${fmtD(f.tarikh)} (${hari(f.tarikh)})\nMasa: ${range(s, t)}\nTema: ${f.tema}\nTajuk: ${f.tajuk}\nKemahiran/Aspek Fokus: ${f.fokus}\nSK: ${f.sk}\nSP: ${f.sp}\nObjektif: ${d.objektif}\nKriteria Kejayaan:\n${d.kriteria.map((x, i) => (i + 1) + '. ' + x).join('\n')}\n${d.sistemBahasa.length ? 'Sistem Bahasa: ' + d.sistemBahasa.join('; ') + '\n' : ''}EMK: ${d.emk.join('; ')}\nStrategi: ${d.strategi.join('; ')}\nBBM: ${d.bbm.map(b => b.perkara + ' (' + b.jumlah + ')').join(', ')}\nPengetahuan Sedia Ada: ${d.psa}\n${L}\n\nRefleksi: ${d.refleksi || ''}`;
+}
+function htmlDoc(rec) {
+  const p = document.createElement('div'); p.innerHTML = paper(rec);
+  $$('[contenteditable]', p).forEach(e => e.removeAttribute('contenteditable'));
+  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}tr{page-break-inside:avoid}}</style></head><body>${p.innerHTML}</body></html>`;
+}
+/* tiny ZIP writer (stored, no compression) — enough for a .docx */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const [name, text] of files) {
+    const nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, tm, 2], [12, dt, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, nb.length, 2], [28, 0, 2]].forEach(([o, v, s]) => s === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
+    const c = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, tm, 2], [14, dt, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, nb.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]].forEach(([o, v, s]) => s === 4 ? c.setUint32(o, v, true) : c.setUint16(o, v, true));
+    parts.push(h, nb, data); cen.push(c, nb); off += 30 + nb.length + data.length;
+  }
+  const size = cen.reduce((a, x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, size, 4], [16, off, 4], [20, 0, 2]].forEach(([o, v, s]) => s === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
+  return new Blob([...parts, ...cen, e], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+}
+async function docx(rec) {
+  const X = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const R = (t, o = {}) => `<w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.c ? `<w:color w:val="${o.c}"/>` : ''}<w:sz w:val="${o.sz || 22}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+  const P = (runs, o = {}) => `<w:p><w:pPr><w:spacing w:before="${o.bf || 0}" w:after="${o.af ?? 40}"/>${o.tabs ? '<w:tabs>' + o.tabs.map(p => `<w:tab w:val="left" w:pos="${p}"/>`).join('') + '</w:tabs>' : ''}${o.ctr ? '<w:jc w:val="center"/>' : ''}${o.ind ? `<w:ind w:left="${o.ind}" w:hanging="${o.h || 0}"/>` : ''}</w:pPr>${runs}</w:p>`;
+  const B = (t, ind = 360) => P(R('•\t' + t), { ind, h: 240 });
+  const C = (body, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ''}</w:tcPr>${body || P('')}</w:tc>`;
+  const brd = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('') + '</w:tblBorders>';
+  const T = (rows, ws) => `<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a, b) => a + b)}" w:type="dxa"/>${brd}<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows}</w:tbl>`;
+  const f = rec.form, d = rec.doc; let t = toMin(f.mula); const s0 = t; d.langkah.forEach(l => t += +l.minit);
+  let n = 8; const H = x => P(R(++n + '. ' + x, { b: true }), { bf: 160 });
+  const body = [];
+  body.push(P(R('RANCANGAN PENGAJARAN HARIAN', { b: true, sz: 24 }), { ctr: true, af: 200 }));
+  [['Mata Pelajaran', f.subjek], ['Tahun', f.tahun + ' ' + f.kelas], ['Bil. Murid', '___ / ' + f.murid + ' orang'], ['Tarikh', fmtD(f.tarikh)], ['Hari', hari(f.tarikh)], ['Masa', range(s0, t)], ['Tema', f.tema], ['Tajuk', f.tajuk]].forEach(([k, v], i) => body.push(P(R(`${i + 1}.\t${k}\t: ${v}`), { tabs: [420, 2300], ind: 2420, h: 2420 })));
+  body.push(H('Kemahiran / Aspek Fokus'), P(R(f.fokus), { ind: 360 }));
+  body.push(H('Standard Kandungan'), P(R(f.sk), { ind: 360 }));
+  body.push(H('Standard Pembelajaran'), ...String(f.sp).split('\n').map(x => P(R(x), { ind: 360 })));
+  body.push(H('Objektif Pembelajaran'), P(R(d.objektif), { ind: 360 }));
+  body.push(H('Kriteria Kejayaan'), ...d.kriteria.map((x, i) => P(R(['i', 'ii', 'iii', 'iv', 'v'][i] + '.\t' + x), { ind: 720, h: 360 })));
+  if (d.sistemBahasa.length) body.push(H('Sistem Bahasa'), ...d.sistemBahasa.map(x => B(x)));
+  body.push(H('Pengisian Kurikulum (Elemen Merentas Kurikulum)'), ...d.emk.map(x => B(x)));
+  body.push(H('Strategi Pengajaran dan Pembelajaran'), ...d.strategi.map(x => B(x)));
+  body.push(H('Bahan Bantu Mengajar'), T(`<w:tr>${C(P(R('Bil.', { b: true }), { ctr: true }), 700)}${C(P(R('Perkara', { b: true })), 5200)}${C(P(R('Jumlah', { b: true }), { ctr: true }), 1200)}</w:tr>` + d.bbm.map((b, i) => `<w:tr>${C(P(R(i + 1), { ctr: true }), 700)}${C(P(R(b.perkara)), 5200)}${C(P(R(b.jumlah), { ctr: true }), 1200)}</w:tr>`).join(''), [700, 5200, 1200]));
+  body.push(H('Pengetahuan Sedia Ada'), P(R(d.psa), { ind: 360 }), P(''));
+  const W = [1600, 2300, 3300, 2400];
+  const hd = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Langkah / Masa', 'Isi Pelajaran', 'Aktiviti Pengajaran dan Pembelajaran', 'Catatan'].map((x, i) => C(P(R(x, { c: 'FFFFFF', sz: 20 }), { ctr: true }), W[i], { fill: '000000' })).join('')}</w:tr>`;
+  let tt = toMin(f.mula);
+  const rows = `<w:tr>${C(P(R('PENGURUSAN BILIK DARJAH', { b: true, sz: 20 }), { ctr: true }), W[0])}${C(B('Persediaan murid untuk belajar', 240), W[1])}${C(B('Murid memastikan kelas bersih dan bersedia untuk belajar', 240), W[2])}${C(P(R('Peralatan yang sesuai', { sz: 20 })), W[3])}</w:tr>` + d.langkah.map(l => { const a = tt; tt += +l.minit; return `<w:tr>${C(P(R(l.nama, { b: true, sz: 20 }), { ctr: true }) + P(R('(' + l.minit + ' minit)', { b: true, sz: 20 }), { ctr: true }) + P(R(range(a, tt), { b: true, sz: 20 }), { ctr: true }), W[0])}${C(l.isi.map(x => B(x, 240)).join(''), W[1])}${C(l.aktiviti.map(x => B(x, 240)).join(''), W[2])}${C(l.catatan.map(x => B(x, 240)).join(''), W[3])}</w:tr>`; }).join('');
+  body.push(T(hd + rows, W));
+  body.push(P(R('Refleksi', { b: true }), { bf: 240 }), P(R(d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran.')), P(R('Ulasan Guru Pembimbing / Pentadbir:', { b: true }), { bf: 200 }), P(R('_______________________________________________________________')), P(R('_______________________________________________________________')));
+  const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:lang w:val="ms-MY"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
+  return zip([
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['word/document.xml', xml], ['word/styles.xml', styles]
+  ]);
+}
+const fname = (rec, ext) => `RPH ${rec.form.subjek} T${rec.form.tahun} ${rec.form.tarikh}.${ext}`.replace(/[\\/:*?"<>|]/g, '');
+
+/* ---------- view ---------- */
+const opt = (arr, v) => arr.map(x => `<option ${String(x) === String(v) ? 'selected' : ''}>${esc(x)}</option>`).join('');
+function render(el) {
+  const s = S(), f = s.form, rec = curRec();
+  el.innerHTML = `
+  <div class="head rv"><div><div class="eyebrow">01 — Bilik RPH</div><h1>SK masuk. <em>RPH siap.</em></h1><p>Masukkan SK dan SP. Kota Cikgu menulis RPH lengkap mengikut format sekolah: objektif, kriteria kejayaan, EMK, BBM dan jadual langkah bermasa. Klik mana-mana teks pada kertas untuk menyunting.</p></div>
+   <div class="row"><span class="chip info">${s.recs.length} rekod</span>${s._contoh ? '<span class="chip wait">Contoh: RPH BM Tahun 2 cikgu</span>' : ''}</div></div>
+  <div class="split">
+   <div class="stack sticky">
+    <form class="card rv" id="rphForm" autocomplete="off">
+     <div class="form">
+      <label class="fld full"><span>Mata pelajaran</span><select class="in" id="rf-subjek">${opt(SUBJEK, f.subjek)}</select></label>
+      <label class="fld"><span>Tahun</span><select class="in" id="rf-tahun">${opt([1, 2, 3, 4, 5, 6], f.tahun)}</select></label>
+      <label class="fld"><span>Nama kelas</span><input class="in" id="rf-kelas" value="${esc(f.kelas)}" placeholder="Zamrud"></label>
+      <label class="fld"><span>Tarikh</span><input class="in" type="date" id="rf-tarikh" value="${esc(f.tarikh)}"></label>
+      <label class="fld"><span>Masa mula</span><input class="in" type="time" id="rf-mula" value="${esc(f.mula)}"></label>
+      <label class="fld"><span>Tempoh (minit)</span><select class="in" id="rf-tempoh">${opt([30, 60, 90], f.tempoh)}</select></label>
+      <label class="fld"><span>Bilangan murid</span><input class="in" type="number" inputmode="numeric" min="1" id="rf-murid" value="${esc(f.murid)}"></label>
+      <label class="fld full"><span>Tema</span><input class="in" id="rf-tema" value="${esc(f.tema)}"></label>
+      <label class="fld"><span>Tajuk</span><input class="in" id="rf-tajuk" value="${esc(f.tajuk)}"></label>
+      <label class="fld"><span>Kemahiran / aspek fokus</span><input class="in" id="rf-fokus" value="${esc(f.fokus)}"></label>
+      <label class="fld full"><span>Standard Kandungan (SK)</span><textarea class="in" id="rf-sk" rows="2" placeholder="cth. 5.3 Memahami dan membina ayat mengikut konteks">${esc(f.sk)}</textarea></label>
+      <label class="fld full"><span>Standard Pembelajaran (SP)</span><textarea class="in" id="rf-sp" rows="3" placeholder="cth. 5.3.2 Memahami, mengenal pasti dan menggunakan ayat mengikut konteks (iii) ayat majmuk">${esc(f.sp)}</textarea></label>
+      <label class="fld"><span>Strategi Langkah 2</span><select class="in" id="rf-strategi">${opt(STRAT, f.strategi)}</select></label>
+      <label class="fld"><span>Kaedah PBD</span><select class="in" id="rf-pbd">${opt(PBD, f.pbd)}</select></label>
+      <label class="fld full"><span>Nota untuk penjana (pilihan)</span><input class="in" id="rf-nota" value="${esc(f.nota)}" placeholder="cth. ramai murid lemah membaca; guna bahan maujud"></label>
+     </div>
+     <div class="row" style="margin-top:18px">
+      ${sampleFn ? '<button class="btn pri" type="submit" id="rphAi">Jana RPH dengan Claude</button><button class="btn" type="button" id="rphTpl">Templat pantas</button>' : '<button class="btn pri" type="button" id="rphTpl">Jana RPH</button>'}
+     </div>
+     <div id="rphProg"></div>
+    </form>
+    <div class="card rv"><h3>Rekod saya</h3>
+     ${s.recs.length ? [...s.recs].sort((a, b) => (b.form.tarikh || '').localeCompare(a.form.tarikh || '')).map(r => `<div class="rec"><div><b>${esc(r.form.subjek)} · Tahun ${esc(r.form.tahun)} ${esc(r.form.kelas)}</b><div class="xs mut">${esc(fmtD(r.form.tarikh))} · ${esc(r.form.tajuk || r.form.sp.slice(0, 40))}${r.id === s.curId ? ' · <span class="lime">dibuka</span>' : ''}</div></div><div class="row" style="gap:6px"><button class="btn sm" data-open="${r.id}">Buka</button><button class="btn sm" data-dup="${r.id}" title="Salin ke minggu depan">+7 hari</button><button class="btn sm dang" data-del="${r.id}" aria-label="Padam">Padam</button></div></div>`).join('') : '<div class="empty">Belum ada RPH. Isi SK dan SP, kemudian tekan Jana.</div>'}
+    </div>
+   </div>
+   <div class="stack">
+    <div class="row between rv">
+     <div class="row"><button class="btn sm" id="rxDocx">Muat turun Word</button><button class="btn sm" id="rxHtml">Muat turun HTML (cetak)</button><button class="btn sm" id="rxCopy">Salin teks</button></div>
+     <span class="xs dim">${rec ? (rec.ai ? 'Dijana oleh Claude · ' : '') + 'disimpan automatik' : ''}</span>
+    </div>
+    <div class="paperwrap rv" id="paperWrap">${rec ? `<article class="paper" id="paper">${paper(rec)}</article>` : `<div class="paper" style="text-align:center;color:#555;padding:80px 20px"><h4>RANCANGAN PENGAJARAN HARIAN</h4><p>RPH anda akan muncul di sini.</p></div>`}</div>
+   </div>
+  </div>`;
+  bind(el);
+}
+
+function readForm() {
+  const g = id => $('#rf-' + id).value;
+  const f = S().form;
+  ['subjek', 'tahun', 'kelas', 'tarikh', 'mula', 'tempoh', 'murid', 'tema', 'tajuk', 'fokus', 'sk', 'sp', 'strategi', 'pbd', 'nota'].forEach(k => f[k] = g(k));
+  f.tempoh = +f.tempoh || 60; f.murid = Math.max(1, +f.murid || 30);
+  return f;
+}
+function addRec(form, doc, ai) {
+  const s = S(); const rec = { id: uid(), at: Date.now(), form: clone(form), doc, ai };
+  s.recs.push(rec); s.curId = rec.id; save(); return rec;
+}
+const STEPS = ['Membaca SK dan SP', 'Merangka objektif dan kriteria kejayaan', 'Menyusun langkah PdP bermasa', 'Menyemak BBM dan EMK'];
+function progress(step, done) {
+  const p = $('#rphProg'); if (!p) return;
+  p.innerHTML = `<div class="steps">${STEPS.map((t, i) => `<div class="${i < step || done ? 'ok' : i === step ? 'on' : ''}"><i></i>${t}</div>`).join('')}</div>${done ? '' : '<div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="rphStop">Berhenti</button></div>'}`;
+  const st = $('#rphStop'); if (st) st.onclick = () => gen && gen.ctl.abort();
+}
+function skeleton() {
+  const w = $('#paperWrap'); if (!w) return;
+  w.innerHTML = `<div class="paper gen"><div class="scan"></div><h4>RANCANGAN PENGAJARAN HARIAN</h4>${Array.from({ length: 16 }, (_, i) => `<div class="skel" style="width:${[92, 70, 84, 60, 95, 78][i % 6]}%"></div>`).join('')}</div>`;
+}
+async function runAI() {
+  const f = readForm();
+  if (!f.sk.trim() || !f.sp.trim()) { KC.toast('Isi Standard Kandungan dan Standard Pembelajaran dahulu.'); return; }
+  if (gen) return;
+  gen = { ctl: new AbortController() };
+  const btn = $('#rphAi'); btn && (btn.disabled = true, btn.textContent = 'Menjana…');
+  skeleton(); progress(0);
+  let step = 0;
+  const bump = n => { if (n > step) { step = n; progress(step); } };
+  const tm = setTimeout(() => bump(1), 2500);
+  try {
+    const d = await sampleFn.json(prompt(f), {
+      modelTier: 'default', cache: false, signal: gen.ctl.signal,
+      onText: ({ text }) => { bump(text.includes('"langkah"') ? (((text.match(/"nama"/g) || []).length >= 4) ? 3 : 2) : 1); }
+    });
+    const doc = norm(d, f);
+    progress(4, true);
+    addRec(f, doc, true);
+    KC.toast('RPH siap. Klik teks pada kertas untuk menyunting.');
+  } catch (e) {
+    const c = e && e.code;
+    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared') { sampleFn = null; addRec(f, tpl(f), false); }
+    KC.toast(ERR[c] || 'Penjanaan terganggu. Cuba sekali lagi.');
+  } finally { clearTimeout(tm); gen = null; KC.rerender(); requestAnimationFrame(() => $('#paper')?.classList.add('in')); }
+}
+function runTpl() {
+  const f = readForm();
+  if (!f.sk.trim() && !f.sp.trim() && !f.tajuk.trim()) { KC.toast('Isi sekurang-kurangnya SP atau tajuk.'); return; }
+  addRec(f, tpl(f), false); KC.rerender();
+  requestAnimationFrame(() => $('#paper')?.classList.add('in'));
+  KC.toast('RPH templat siap. Sunting terus pada kertas.');
+}
+
+let editT;
+function bind(el) {
+  const form = $('#rphForm', el);
+  form.onsubmit = e => { e.preventDefault(); runAI(); };
+  form.oninput = () => { readForm(); clearTimeout(editT); editT = setTimeout(save, 600); };
+  const tb = $('#rphTpl', el); if (tb) tb.onclick = runTpl;
+  el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = S();
+    if (b.dataset.open) { s.curId = b.dataset.open; const r = curRec(); s.form = clone(r.form); save(); KC.rerender(); }
+    else if (b.dataset.dup) { const r = s.recs.find(x => x.id === b.dataset.dup); const n = clone(r); n.id = uid(); n.at = Date.now(); n.form.tarikh = KC.addDays(r.form.tarikh, 7); s.recs.push(n); s.curId = n.id; s.form = clone(n.form); save(); KC.rerender(); KC.toast('Disalin ke ' + fmtD(n.form.tarikh) + '.'); }
+    else if (b.dataset.del) KC.confirm('Padam RPH ini?', 'Rekod akan dipadam daripada simpanan anda.', () => { s.recs = s.recs.filter(x => x.id !== b.dataset.del); if (s.curId === b.dataset.del) s.curId = s.recs[0]?.id || null; save(); KC.rerender(); }, 'Padam');
+    else if (b.id === 'rxCopy') { const r = curRec(); r && KC.copy(plain(r)); }
+    else if (b.id === 'rxHtml') { const r = curRec(); r && KC.download(fname(r, 'html'), htmlDoc(r)); }
+    else if (b.id === 'rxDocx') { const r = curRec(); if (!r) return; b.disabled = true; Promise.resolve().then(() => docx(r)).then(blob => KC.download(fname(r, 'docx'), blob)).catch(e => { console.error(e); KC.toast('Fail Word tidak dapat dibina. Cuba Muat turun HTML.'); }).finally(() => b.disabled = false); }
+  };
+  const p = $('#paper', el); if (!p) return;
+  p.addEventListener('input', e => {
+    const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+    const r = curRec(); let v = e.target.innerText.replace(/\n$/, '');
+    if (/\.minit$/.test(k)) v = Math.max(1, Math.round(num(v)) || 1);
+    if (k === 'f.murid') v = Math.max(1, Math.round(num(v)) || 1);
+    setPath(getRoot(r, k), k.slice(2), v);
+    if (k[0] === 'f') { const fk = k.slice(2); if (fk in S().form) S().form[fk] = v; }
+    clearTimeout(editT); editT = setTimeout(save, 700);
+  });
+  p.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.k; if (k && /\.minit$|f\.murid/.test(k)) { save(); KC.rerender(); } });
+  p.addEventListener('keydown', e => {
+    const t = e.target, k = t.dataset && t.dataset.k; if (!k) return;
+    const li = t.closest('li'), ul = li && li.parentElement;
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!ul) { t.blur(); return; }
+      const r = curRec(), lk = ul.dataset.list, arr = lk.slice(2).split('.').reduce((o, x) => o[isFinite(x) ? +x : x], getRoot(r, lk));
+      const i = +k.split('.').pop(); arr.splice(i + 1, 0, ''); save(); KC.rerender();
+      requestAnimationFrame(() => { const n = $(`[data-k="${lk}.${i + 1}"]`); n && n.focus(); });
+    } else if (e.key === 'Backspace' && ul && t.innerText.trim() === '') {
+      const r = curRec(), lk = ul.dataset.list, arr = lk.slice(2).split('.').reduce((o, x) => o[isFinite(x) ? +x : x], getRoot(r, lk));
+      if (arr.length > 1) { e.preventDefault(); const i = +k.split('.').pop(); arr.splice(i, 1); save(); KC.rerender(); requestAnimationFrame(() => { const n = $(`[data-k="${lk}.${Math.max(0, i - 1)}"]`); if (n) { n.focus(); const sel = getSelection(); sel.selectAllChildren(n); sel.collapseToEnd(); } }); }
+    }
+  });
+}
+
+KC.views.rph = { key: KEY, render, blank, docx: () => docx(curRec()), stats: () => { const s = S(); return { n: s.recs.length, last: [...s.recs].sort((a, b) => b.at - a.at)[0] }; } };
+}
