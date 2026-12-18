@@ -1,6 +1,6 @@
 /* Kota Cikgu service worker: works offline once opened.
    App shell: cache first, refreshed in the background. Market data: network first, cached copy offline. */
-const V = 'kc-202612171602';
+const V = 'kc-202612181100';
 const SHELL = ['./', 'index.html', 'manifest.json',
   'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/rph.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/pwa.js',
   'data/saham.json', 'data/fcpo.json', 'data/fcpo_hist.json',
