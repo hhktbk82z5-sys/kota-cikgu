@@ -13,12 +13,12 @@ const strip = s => String(s || '').replace(/^\s*[\d.]+\s*/, '').replace(/\(\w+\)
 /* ---------- word → picture lexicon (for the built-in template) ---------- */
 const LEX = [
   [/kerbau/, '🐃', 'kerbau'], [/lembu/, '🐄', 'lembu'], [/kambing/, '🐐', 'kambing'], [/ayam/, '🐔', 'ayam'], [/itik/, '🦆', 'itik'], [/ikan/, '🐟', 'ikan'], [/kucing/, '🐈', 'kucing'], [/arnab/, '🐇', 'arnab'], [/burung/, '🐦', 'burung'], [/gajah/, '🐘', 'gajah'], [/harimau/, '🐅', 'harimau'], [/monyet/, '🐒', 'monyet'], [/rama/, '🦋', 'rama-rama'], [/semut/, '🐜', 'semut'], [/lebah/, '🐝', 'lebah'], [/ulat/, '🐛', 'ulat'], [/katak/, '🐸', 'katak'], [/haiwan|binatang/, '🐾', 'haiwan'], [/ternak|penternak/, '👨‍🌾', 'penternak'],
-  [/pokok|hutan|pohon/, '🌳', 'pokok'], [/bunga/, '🌺', 'bunga'], [/tumbuh|benih|tanam/, '🌱', 'anak benih'], [/padi|sawah|rumput/, '🌾', 'padi'], [/daun/, '🍃', 'daun'], [/buah|epal/, '🍎', 'buah'], [/pisang/, '🍌', 'pisang'], [/durian/, '🌰', 'durian'], [/sayur/, '🥬', 'sayur'],
-  [/air\b|sungai/, '💧', 'air'], [/laut|pantai/, '🌊', 'laut'], [/hujan/, '🌧️', 'hujan'], [/matahari|siang/, '☀️', 'matahari'], [/bulan|malam/, '🌙', 'bulan'], [/bintang/, '⭐', 'bintang'], [/cuaca|awan/, '⛅', 'awan'], [/api/, '🔥', 'api'], [/angin/, '🌬️', 'angin'], [/bumi|planet|alam/, '🌏', 'bumi'], [/gunung|bukit/, '⛰️', 'gunung'], [/sampah|kitar/, '♻️', 'kitar semula'],
-  [/sekolah/, '🏫', 'sekolah'], [/rumah|kampung/, '🏡', 'rumah'], [/kedai|pasar|jual|beli/, '🛒', 'pasar'], [/hospital|doktor|sakit/, '🏥', 'hospital'], [/masjid|solat|ibadah/, '🕌', 'masjid'], [/kereta|jalan raya/, '🚗', 'kereta'], [/bas\b/, '🚌', 'bas'], [/basikal/, '🚲', 'basikal'], [/kapal|bot/, '⛵', 'bot'], [/kapal terbang|pesawat/, '✈️', 'kapal terbang'],
+  [/pokok|pohon/, '🌳', 'pokok'], [/bunga/, '🌺', 'bunga'], [/tumbuh|benih|tanam/, '🌱', 'anak benih'], [/padi/, '🌾', 'padi'], [/sawah/, '🌾', 'sawah'], [/rumput/, '🌿', 'rumput'], [/daun/, '🍃', 'daun'], [/buah|epal/, '🍎', 'buah'], [/pisang/, '🍌', 'pisang'], [/durian/, '🌰', 'durian'], [/sayur/, '🥬', 'sayur'],
+  [/sungai/, '🏞️', 'sungai'], [/air\b/, '💧', 'air'], [/pantai/, '🏖️', 'pantai'], [/laut/, '🌊', 'laut'], [/pelangi/, '🌈', 'pelangi'], [/batu/, '🪨', 'batu'], [/tanah/, '🟫', 'tanah'], [/hutan/, '🌳', 'hutan'], [/hujan/, '🌧️', 'hujan'], [/matahari|siang/, '☀️', 'matahari'], [/bulan|malam/, '🌙', 'bulan'], [/bintang/, '⭐', 'bintang'], [/cuaca|awan/, '⛅', 'awan'], [/api/, '🔥', 'api'], [/angin/, '🌬️', 'angin'], [/bumi|planet|alam/, '🌏', 'bumi'], [/gunung|bukit/, '⛰️', 'gunung'], [/sampah|kitar/, '♻️', 'kitar semula'],
+  [/sekolah/, '🏫', 'sekolah'], [/rumah|kampung/, '🏡', 'rumah'], [/kedai|pasar|jual|beli/, '🛒', 'pasar'], [/hospital|doktor|sakit/, '🏥', 'hospital'], [/masjid|solat|ibadah/, '🕌', 'masjid'], [/kapal terbang|pesawat/, '✈️', 'kapal terbang'], [/kereta/, '🚗', 'kereta'], [/jalan raya/, '🛣️', 'jalan raya'], [/lori/, '🚚', 'lori'], [/bas\b/, '🚌', 'bas'], [/basikal/, '🚲', 'basikal'], [/kapal\b/, '🚢', 'kapal'], [/bot\b|perahu/, '⛵', 'bot'], [/perpustakaan/, '📚', 'perpustakaan'], [/taman/, '🏞️', 'taman'], [/kebun/, '🪴', 'kebun'],
   [/keluarga|ibu|bapa|ayah/, '👨‍👩‍👧', 'keluarga'], [/kawan|rakan|sahabat/, '🧑‍🤝‍🧑', 'kawan'], [/guru|cikgu/, '🧑‍🏫', 'guru'], [/murid|pelajar/, '🧒', 'murid'], [/bomba/, '🚒', 'bomba'], [/polis/, '👮', 'polis'], [/petani/, '👨‍🌾', 'petani'], [/nelayan/, '🎣', 'nelayan'], [/tukul|tukang/, '🔨', 'tukul'], [/peraih|niaga|usahawan/, '🤝', 'peniaga'],
-  [/makan|nasi|makanan/, '🍚', 'nasi'], [/minum|susu/, '🥛', 'susu'], [/sihat|kesihatan|bersenam|sukan/, '🏃', 'bersenam'], [/bola/, '⚽', 'bola'], [/gigi/, '🦷', 'gigi'], [/tidur/, '😴', 'tidur'], [/bersih|mandi|tangan/, '🧼', 'sabun'], [/perasaan|gembira/, '😊', 'gembira'],
-  [/buku|baca|bacaan|cerita/, '📖', 'buku'], [/tulis|menulis|pensel/, '✏️', 'pensel'], [/lukis|seni|warna/, '🎨', 'warna'], [/muzik|lagu|nyanyi/, '🎵', 'lagu'], [/komputer|digital|teknologi/, '💻', 'komputer'], [/telefon/, '📱', 'telefon'], [/surat|poskad/, '✉️', 'surat'], [/bendera|negara|malaysia|merdeka/, '🇲🇾', 'Malaysia'],
+  [/makan|nasi|makanan/, '🍚', 'nasi'], [/roti/, '🍞', 'roti'], [/telur/, '🥚', 'telur'], [/kek\b/, '🍰', 'kek'], [/kelapa/, '🥥', 'kelapa'], [/mangga/, '🥭', 'mangga'], [/tembikai/, '🍉', 'tembikai'], [/jagung/, '🌽', 'jagung'], [/minum|susu/, '🥛', 'susu'], [/sihat|kesihatan|bersenam|sukan/, '🏃', 'bersenam'], [/bola/, '⚽', 'bola'], [/gigi/, '🦷', 'gigi'], [/tidur/, '😴', 'tidur'], [/bersih|mandi|tangan/, '🧼', 'sabun'], [/perasaan|gembira/, '😊', 'gembira'],
+  [/buku|baca|bacaan|cerita/, '📖', 'buku'], [/tulis|menulis|pensel/, '✏️', 'pensel'], [/lukis|seni|warna/, '🎨', 'warna'], [/gunting/, '✂️', 'gunting'], [/berus/, '🖌️', 'berus'], [/piano/, '🎹', 'piano'], [/kompang|gendang/, '🥁', 'gendang'], [/robot/, '🤖', 'robot'], [/badminton/, '🏸', 'badminton'], [/gimnastik/, '🤸', 'gimnastik'], [/muzik|lagu|nyanyi/, '🎵', 'lagu'], [/komputer|digital|teknologi/, '💻', 'komputer'], [/telefon/, '📱', 'telefon'], [/surat|poskad/, '✉️', 'surat'], [/bendera|negara|malaysia|merdeka/, '🇲🇾', 'Malaysia'],
   [/nombor|angka|bilang/, '🔢', 'nombor'], [/tambah/, '➕', 'tambah'], [/tolak/, '➖', 'tolak'], [/darab/, '✖️', 'darab'], [/bahagi/, '➗', 'bahagi'], [/pecahan/, '🍕', 'pecahan'], [/wang|duit|ringgit|harga|simpan/, '💵', 'wang'], [/masa|jam|waktu/, '⏰', 'jam'], [/ukur|panjang|pembaris/, '📏', 'pembaris'], [/berat|timbang/, '⚖️', 'timbangan'], [/isi padu|cecair/, '🧪', 'bikar'], [/bentuk|segi|bulatan/, '🔺', 'bentuk'], [/data|graf|carta/, '📊', 'carta'],
   [/magnet/, '🧲', 'magnet'], [/cahaya|lampu/, '💡', 'lampu'], [/elektrik|bateri/, '🔋', 'bateri'], [/eksperimen|sains|kaji/, '🔬', 'mikroskop'], [/bunyi/, '🔔', 'loceng'], [/tubuh|badan|organ/, '🫀', 'organ'], [/mata\b|melihat/, '👀', 'mata'], [/telinga|dengar/, '👂', 'telinga'],
   [/sejarah|warisan|tokoh/, '🏛️', 'warisan'], [/kraf|tenun|batik/, '🧵', 'kraf'], [/raya|perayaan/, '🎉', 'perayaan'], [/nilai|baik|hormat/, '💛', 'nilai murni'], [/rajin|usaha|kejayaan/, '🏆', 'kejayaan']
@@ -84,7 +84,7 @@ function tpl(f, d) {
     nota: { tajuk: topik, pusat: topik, isi: ['Maksud: ...', 'Contoh 1: ...', 'Contoh 2: ...', 'Ciri-ciri: ...', 'Cara / langkah: ...', 'Kaitan dengan kehidupan: ...'] },
     lk: {
       tajuk: topik, arahan: 'Baca setiap soalan dengan teliti dan jawab di ruang yang disediakan.',
-      a: [`Namakan gambar berikut: ${pics[0]?.e || '⭐'} ________`, `Bulatkan contoh ${t} yang betul.`, `Salin perkataan: ${words[0] || topik}`],
+      a: [`Lihat kad gambar 1. Tulis namanya: ________`, `Bulatkan contoh ${t} yang betul.`, `Salin perkataan: ${words[0] || topik}`],
       b: [`Nyatakan dua contoh ${t}.`, bahasa ? `Bina satu ayat menggunakan perkataan "${words[1] || words[0] || topik}".` : `Selesaikan: (guru isi soalan) ________`, `Lengkapkan peta i-Think tentang ${t}.`],
       c: [`Terangkan ${t} dengan perkataan kamu sendiri.`, `Cipta satu contoh baharu berkaitan ${t} dan lukis gambarnya.`]
     },
@@ -123,7 +123,7 @@ PERATURAN
 - "cadangan": 5 hingga 8 BBM, sekurang-kurangnya satu bagi setiap langkah. "jenis" salah satu: Maujud, Grafik, Bercetak, Digital, Audio. "guna" = cara guna dalam kelas (satu ayat). "sedia" = bahan dan cara menyediakan (satu ayat). "gambar" = salah satu: situasi, gambar, kata, roda, soalan, nota, lk, atau "" jika tiada gambar.
 - Semua "emoji" mesti SATU emoji Unicode standard yang benar-benar menggambarkan perkara itu.
 - "situasi": gambar situasi untuk Set Induksi; 4 hingga 6 emoji yang membentuk satu adegan; kapsyen satu ayat; satu soalan pencetus.
-- "gambar": tepat 6 kad gambar {e: emoji, t: perkataan 1-2 patah}.
+- "gambar": tepat 6 kad gambar {e: emoji, t: perkataan 1-2 patah}. Pilih kata nama konkrit yang boleh difoto (haiwan, benda, tempat, makanan), kerana kad akan dicetak dengan foto sebenar.
 - "kata": 6 hingga 8 kad perkataan pendek (1-3 patah) yang menjadi fokus pelajaran.
 - "soalan": tepat 8 soalan pendek (maksimum 14 patah perkataan) untuk ${f.strategi === 'Roda soalan' ? 'roda soalan' : 'kad soalan'}, dari mudah ke mencabar; soalan 8 ialah soalan bonus.
 - "nota": peta i-Think; "pusat" 1-3 patah; tepat 6 "isi", setiap satu maksimum 8 patah perkataan.
@@ -149,6 +149,121 @@ function norm(x, f, d) {
   return k;
 }
 
+/* ---------- real photos: bundled library, Wikimedia search, teacher's own uploads ---------- */
+const PH = new Map();            // ref -> { src: dataURL|null, cr: credit, u: source page }
+let LIBX = null, libP = null;    // bundled library index (img/bbm/index.json)
+const ONLINE = () => !window.claude && navigator.onLine !== false; // the claude.ai viewer cannot reach other sites
+const loadLib = () => libP || (libP = fetch('img/bbm/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(x => (LIBX = x)));
+const wordRe = re => new RegExp('(^|[^\\p{L}])(?:' + re.source + ')', 'u');
+function libKey(t) {
+  if (!LIBX) return null;
+  const w = String(t || '').toLowerCase().trim(); if (!w) return null;
+  if (LIBX[w]) return w;
+  for (const k of Object.keys(LIBX)) if (k.toLowerCase() === w) return k;
+  for (const [re, , lab] of LEX) if (LIBX[lab] && wordRe(re).test(w)) return lab;
+  return null;
+}
+/* which photo an item uses: its own choice, else the library, else a Wikipedia search on its word */
+function refOf(it, word) {
+  if (it.img) return it.img === 'none' ? null : it.img;
+  const k = libKey(word); if (k) return 'lib:' + k;
+  return ONLINE() && word ? 'q:' + String(word).toLowerCase().trim() : null;
+}
+const sitWord = k => k.situasi.q || k.situasi.tajuk;
+function sitRef(k) {
+  const s = k.situasi; if (s.img) return s.img === 'none' ? null : s.img;
+  const r = refOf({}, sitWord(k)); if (r && (r.startsWith('lib:') || !k.gambar[0])) return r;
+  const refs = k.gambar.map(g => refOf(g, g.t)).filter(Boolean);
+  const wide = refs.find(x => { const e = x.startsWith('lib:') && LIBX[x.slice(4)]; return e && e.w >= e.h * 1.25; });
+  return wide || refs[0] || r;
+}
+const photo = ref => { const p = ref && PH.get(ref); return p && p.src ? p : null; };
+const ofItem = (k, i) => photo(i < 0 ? sitRef(k) : refOf(k.gambar[i], k.gambar[i].t));
+
+const blobURL = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
+async function shrink(blob, max = 640, q = .8) {
+  const u = URL.createObjectURL(blob);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    const s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', q);
+  } finally { URL.revokeObjectURL(u); }
+}
+/* small IndexedDB cache for downloaded photos (falls back to memory when storage is blocked) */
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((ok, no) => { try { const r = indexedDB.open('kc-foto', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); } catch (e) { no(e); } }));
+  const tx = (mode, fn) => open().then(db => new Promise((ok, no) => { const t = db.transaction('f', mode), q = fn(t.objectStore('f')); t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error); }));
+  return { get: k => tx('readonly', s => s.get(k)).catch(() => null), set: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => null) };
+})();
+const WM = u => String(u || '').replace('://thumb.wikimedia.org/', '://upload.wikimedia.org/').split('?')[0];
+const api = (host, p) => fetch(`https://${host}/w/api.php?` + new URLSearchParams({ ...p, format: 'json', formatversion: 2, origin: '*' })).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const clean = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60); };
+/* Wikimedia Commons file info: 500px thumbnail + author + licence */
+async function fileInfo(titles) {
+  if (!titles.length) return [];
+  const d = await api('commons.wikimedia.org', { action: 'query', titles: titles.map(t => t.startsWith('File:') ? t : 'File:' + t).join('|'), prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 500, iiextmetadatafilter: 'Artist|LicenseShortName' });
+  return (d.query?.pages || []).filter(p => p.imageinfo).map(p => { const ii = p.imageinfo[0], m = ii.extmetadata || {}; return { title: p.title, url: WM(ii.thumburl || ii.url), u: ii.descriptionurl, cr: (clean(m.Artist?.value) || 'Wikimedia Commons') + ' · ' + (clean(m.LicenseShortName?.value) || 'Commons'), lic: m.LicenseShortName?.value || '' }; }).filter(x => !/fair use|non-free/i.test(x.lic));
+}
+/* search: lead photos of Malay Wikipedia articles first, then Wikimedia Commons files */
+async function search(q, n = 12) {
+  const [ms, cm] = await Promise.allSettled([
+    api('ms.wikipedia.org', { action: 'query', generator: 'search', gsrsearch: q, gsrlimit: 6, prop: 'pageimages', piprop: 'name', pilicense: 'free' }),
+    api('commons.wikimedia.org', { action: 'query', generator: 'search', gsrsearch: 'filetype:bitmap ' + q, gsrnamespace: 6, gsrlimit: n, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 500, iiextmetadatafilter: 'Artist|LicenseShortName' })
+  ]);
+  if (ms.status === 'rejected' && cm.status === 'rejected') throw { code: 'net' };
+  const lead = ms.status === 'fulfilled' ? (ms.value.query?.pages || []).sort((a, b) => a.index - b.index).map(p => p.pageimage).filter(Boolean) : [];
+  const a = await fileInfo([...new Set(lead)]).catch(() => []);
+  const order = new Map(lead.map((t, i) => ['File:' + t.replace(/_/g, ' '), i]));
+  a.sort((x, y) => (order.get(x.title) ?? 99) - (order.get(y.title) ?? 99));
+  const b = cm.status === 'fulfilled' ? (cm.value.query?.pages || []).sort((x, y) => x.index - y.index).filter(p => p.imageinfo).map(p => { const ii = p.imageinfo[0], m = ii.extmetadata || {}; return { title: p.title, url: WM(ii.thumburl || ii.url), u: ii.descriptionurl, cr: (clean(m.Artist?.value) || 'Wikimedia Commons') + ' · ' + (clean(m.LicenseShortName?.value) || 'Commons'), lic: m.LicenseShortName?.value || '' }; }).filter(x => !/fair use|non-free/i.test(x.lic)) : [];
+  const seen = new Set(); return [...a, ...b].filter(x => !seen.has(x.title) && seen.add(x.title)).slice(0, n);
+}
+/* automatic pick: only the lead photo of the Malay Wikipedia article with exactly this title (high precision) */
+async function exact(w) {
+  const d = await api('ms.wikipedia.org', { action: 'query', titles: w.charAt(0).toUpperCase() + w.slice(1), redirects: 1, prop: 'pageimages', piprop: 'name', pilicense: 'free' });
+  const pg = (d.query?.pages || [])[0];
+  return pg && pg.pageimage ? (await fileInfo([pg.pageimage]))[0] || null : null;
+}
+async function resolve(ref) {
+  if (PH.has(ref)) return false;
+  PH.set(ref, { src: null, pending: true });
+  let v = null;
+  try {
+    if (ref.startsWith('lib:')) { const e = LIBX[ref.slice(4)]; if (e) v = { src: await blobURL(await (await fetch('img/bbm/' + e.f)).blob()), cr: e.a + ' · ' + e.l, u: e.u }; }
+    else if (ref.startsWith('up:')) { const s = localStorage.getItem('kc-foto-' + ref.slice(3)); if (s) v = { src: s, cr: 'Foto guru' }; }
+    else if (ref.startsWith('wm:') || ref.startsWith('q:')) {
+      v = await idb.get(ref);
+      if (!v && ONLINE()) {
+        let hit = null;
+        if (ref.startsWith('wm:')) { const [url, cr, u] = ref.slice(3).split('\u0001'); hit = { url, cr, u }; }
+        else hit = await exact(ref.slice(2));
+        if (hit) { v = { src: await shrink(await (await fetch(hit.url)).blob()), cr: hit.cr, u: hit.u }; idb.set(ref, v); }
+      }
+    }
+  } catch { v = null; }
+  PH.set(ref, v || { src: null });
+  return !!(v && v.src);
+}
+/* load every photo a kit needs; resolves true when something new arrived */
+async function prep(k) {
+  await loadLib();
+  const refs = [sitRef(k), ...k.gambar.map(g => refOf(g, g.t))].filter(Boolean);
+  const r = await Promise.all([...new Set(refs)].map(resolve));
+  return r.some(Boolean);
+}
+async function upload(file) {
+  const src = await shrink(file, 720, .78), id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try { localStorage.setItem('kc-foto-' + id, src); } catch { throw { code: 'quota' }; }
+  PH.set('up:' + id, { src, cr: 'Foto guru' });
+  return 'up:' + id;
+}
+const wmRef = hit => 'wm:' + [hit.url, hit.cr, hit.u].join('\u0001');
+const credits = k => { const out = []; [-1, ...k.gambar.map((_, i) => i)].forEach(i => { const p = ofItem(k, i); if (p && p.cr && p.cr !== 'Foto guru') out.push([i < 0 ? 'Gambar situasi' : 'Kad ' + (i + 1) + ' (' + k.gambar[i].t + ')', p.cr, p.u]); }); return out; };
+const img = (src, x, y, w, h, clip) => `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"${clip ? ` clip-path="url(#${clip})"` : ''}/>`;
+
 /* ---------- SVG drawing ---------- */
 let seq = 0;
 const wrap = (s, maxW, fs) => {
@@ -167,25 +282,30 @@ function sSituasi(k, f) {
   const W = 1123, H = 794, id = 'g' + (++seq), s = k.situasi, em = s.emoji.length ? s.emoji : ['⭐'];
   const slot = [[560, 455, 230], [270, 500, 150], [860, 505, 150], [130, 600, 96], [995, 612, 96], [760, 230, 90]];
   const sky = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3fb"/><stop offset=".62" stop-color="#fff3df"/></linearGradient></defs>`;
-  const scene = `<rect x="40" y="130" width="${W - 80}" height="560" rx="28" fill="url(#${id})"/>
+  const ph = ofItem(k, -1);
+  const scene = ph ? `<defs><clipPath id="${id}c"><rect x="40" y="130" width="${W - 80}" height="560" rx="28"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs><rect x="40" y="130" width="${W - 80}" height="560" rx="28" fill="#e9e2e6"/>${img(ph.src, 40, 130, W - 80, 560, id + 'c')}<rect x="40" y="130" width="${W - 80}" height="560" rx="28" fill="url(#${id}s)"/>` + tx(W - 62, 672, 'Foto: ' + ph.cr, { fs: 12, c: '#fff', a: 'end' }) : `<rect x="40" y="130" width="${W - 80}" height="560" rx="28" fill="url(#${id})"/>
    <circle cx="960" cy="215" r="52" fill="#ffd77a"/><circle cx="960" cy="215" r="76" fill="#ffd77a" opacity=".25"/>
    <g fill="#fff" opacity=".9"><ellipse cx="250" cy="210" rx="70" ry="26"/><ellipse cx="300" cy="196" rx="48" ry="26"/><ellipse cx="560" cy="180" rx="60" ry="20"/></g>
    <path d="M40 560 Q 300 470 560 545 T ${W - 40} 520 V 662 Q ${W - 40} 690 ${W - 68} 690 H 68 Q 40 690 40 662 Z" fill="#b9e3a0"/>
    <path d="M40 615 Q 380 560 700 610 T ${W - 40} 600 V 662 Q ${W - 40} 690 ${W - 68} 690 H 68 Q 40 690 40 662 Z" fill="#9fd58a"/>
    ${em.slice(0, 6).map((e, i) => { const [x, y, z] = slot[i]; return `<ellipse cx="${x}" cy="${y + z * .46}" rx="${z * .42}" ry="${z * .08}" fill="#000" opacity=".08"/>` + tx(x, y, e, { fs: z, emoji: true, a: 'middle', mid: true }); }).join('')}`;
+  const shadow = ph ? `<rect x="73" y="161" width="370" height="${44 + wrap(s.soalan, 330, 20).slice(0, 3).length * 26}" rx="22" fill="#000" opacity=".18"/>` : '';
   const q = wrap(s.soalan, 330, 20).slice(0, 3);
   const bubble = s.soalan ? `<rect x="70" y="158" width="370" height="${44 + q.length * 26}" rx="22" fill="#fff" stroke="#ff9f87" stroke-width="3"/><path d="M150 ${202 + q.length * 26} l20 26 l14 -26" fill="#fff" stroke="#ff9f87" stroke-width="3" stroke-linejoin="round"/><rect x="146" y="${196 + q.length * 26}" width="44" height="8" fill="#fff"/>${lines(92, 194, q, { fs: 20, w: 700, lh: 26 })}` : '';
   const cap = wrap(s.kapsyen, W - 160, 22).slice(0, 2);
-  return svg(W, H, sky + head(W, 'Gambar Situasi', s.tajuk, '#8cc8ef') + scene + bubble + (cap.length ? lines(W / 2, cap.length > 1 ? 718 : 730, cap, { fs: cap.length > 1 ? 19 : 22, a: 'middle', lh: 24, w: 700 }) : '') + foot(W, H, f, 'Set Induksi'));
+  return svg(W, H, sky + head(W, 'Gambar Situasi', s.tajuk, '#8cc8ef') + scene + shadow + bubble + (cap.length ? lines(W / 2, cap.length > 1 ? 718 : 730, cap, { fs: cap.length > 1 ? 19 : 22, a: 'middle', lh: 24, w: 700 }) : '') + foot(W, H, f, 'Set Induksi'));
 }
 function sGambar(k, f) {
-  const W = 794, H = 1123, cw = 330, ch = 290, gx = 47, gy = 150;
+  const W = 794, H = 1123, cw = 330, ch = 276, gx = 47, gy = 146;
+  const id = 'k' + (++seq);
   const cards = k.gambar.slice(0, 6).map((p, i) => {
-    const x = gx + (i % 2) * (cw + 40), y = gy + Math.floor(i / 2) * (ch + 22), c = PAL[i % PAL.length];
-    return cut(x - 8, y - 8, cw + 16, ch + 16, 26) + `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="20" fill="${SOFT(c)}" stroke="${c}" stroke-width="4"/><rect x="${x}" y="${y + ch - 70}" width="${cw}" height="70" rx="0" fill="${c}"/><rect x="${x}" y="${y + ch - 20}" width="${cw}" height="20" rx="0" fill="${c}"/>` +
-      tx(x + cw / 2, y + 108, p.e, { fs: 140, emoji: true, a: 'middle', mid: true }) + tx(x + cw / 2, y + ch - 33, p.t, { fs: Math.min(36, 560 / Math.max(6, p.t.length)), w: 700, a: 'middle', mid: true, c: '#fff' });
+    const x = gx + (i % 2) * (cw + 40), y = gy + Math.floor(i / 2) * (ch + 22), c = PAL[i % PAL.length], ph = ofItem(k, i);
+    const pic = ph ? `<defs><clipPath id="${id}${i}"><rect x="${x}" y="${y}" width="${cw}" height="${ch - 40}" rx="20"/></clipPath></defs>` + img(ph.src, x, y, cw, ch - 60, id + i) : tx(x + cw / 2, y + 108, p.e, { fs: 140, emoji: true, a: 'middle', mid: true });
+    return cut(x - 8, y - 8, cw + 16, ch + 16, 26) + `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="20" fill="${SOFT(c)}"/>` + pic + `<rect x="${x}" y="${y + ch - 70}" width="${cw}" height="70" rx="0" fill="${c}"/><rect x="${x}" y="${y + ch - 20}" width="${cw}" height="20" rx="0" fill="${c}"/><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="20" fill="none" stroke="${c}" stroke-width="4"/>` + tx(x + cw / 2, y + ch - 33, p.t, { fs: Math.min(36, 560 / Math.max(6, p.t.length)), w: 700, a: 'middle', mid: true, c: '#fff' });
   }).join('');
-  return svg(W, H, head(W, 'Kad Gambar', 'Cetak, laminasi dan potong ikut garisan putus-putus', '#f49ac1') + cards + foot(W, H, f, 'Kad gambar'));
+  const cr = k.gambar.slice(0, 6).map((g, i) => { const p = ofItem(k, i); return p && p.cr !== 'Foto guru' ? (i + 1) + ' ' + p.cr : ''; }).filter(Boolean);
+  const crl = cr.length ? wrap('Foto: ' + cr.join(' · '), W - 90, 10.5).slice(0, 3) : [];
+  return svg(W, H, head(W, 'Kad Gambar', 'Cetak, laminasi dan potong ikut garisan putus-putus', '#f49ac1') + cards + lines(40, 1042, crl, { fs: 10.5, c: '#9a8796', lh: 13 }) + foot(W, H, f, 'Kad gambar'));
 }
 function sKata(k, f) {
   const W = 1123, H = 794, items = k.kata.item.slice(0, 8), cols = 2, cw = 500, ch = 128, gx = 47, gy = 150;
@@ -262,27 +382,29 @@ function sheets(k, f) {
 }
 
 /* ---------- raster (PNG) ---------- */
-async function png(svgText, scale = 2) {
+async function png(svgText, scale = 2, type = 'image/png') {
   const img = new Image(), w = +svgText.match(/width="(\d+)"/)[1], h = +svgText.match(/height="(\d+)"/)[1];
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
   await img.decode();
   const c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale;
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('png')), 'image/png'));
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('png')), type, .9));
 }
 
 /* ---------- printable kit (appended to the HTML RPH) ---------- */
 function printPages(k, f) {
   const sh = sheets(k, f);
   const cad = `<div class="pg"><h4>LAMPIRAN: CADANGAN BAHAN BANTU MENGAJAR</h4><table class="cad"><tr><th>Langkah</th><th>BBM</th><th>Jenis</th><th>Cara guna</th><th>Cara sedia</th></tr>${k.cadangan.map(c => `<tr><td>${esc(c.langkah)}</td><td><b>${esc(c.nama)}</b>${c.gambar && KIND[c.gambar] ? `<br><small>Gambar: ${esc(KIND[c.gambar][0])}</small>` : ''}</td><td>${esc(c.jenis)}</td><td>${esc(c.guna)}</td><td>${esc(c.sedia)}</td></tr>`).join('')}</table></div>`;
-  return cad + sh.map((s, i) => `<div class="pg ${s.o}"><p class="cap">Lampiran BBM ${i + 1}: ${esc(s.t)}</p>${s.svg.replace(/width="\d+" height="\d+"/, 'width="100%"')}</div>`).join('');
+  const cr = credits(k);
+  const crd = cr.length ? `<p class="cap" style="margin-top:14px"><b>Kredit foto</b> (Wikimedia Commons, lesen bebas):<br>${cr.map(([w, c, u]) => `${esc(w)}: ${esc(c)}${u ? ' — ' + esc(u) : ''}`).join('<br>')}</p>` : '';
+  return cad.replace('</table></div>', '</table>' + crd + '</div>') + sh.map((s, i) => `<div class="pg ${s.o}"><p class="cap">Lampiran BBM ${i + 1}: ${esc(s.t)}</p>${s.svg.replace(/width="\d+" height="\d+"/, 'width="100%"')}</div>`).join('');
 }
 const printCSS = '.pg{page-break-before:always;break-before:page;padding-top:10px}.pg svg{display:block;width:100%;height:auto;border:1px solid #ddd}.pg.land svg{max-height:640px}.cap{font-size:10pt;color:#666;margin:0 0 6px}.cad th{background:#000;color:#fff;font-weight:400}.cad td,.cad th{font-size:10pt}@media print{.pg svg{border:0}}';
 
 /* ---------- classroom slideshow ---------- */
 function slides(k, f) {
   const out = [{ id: 'situasi', t: 'Gambar situasi', html: `<div class="sl-svg">${sheets(k, f)[0].svg.replace(/width="\d+" height="\d+"/, '')}</div>` }];
-  k.gambar.forEach((p, i) => out.push({ id: i ? '' : 'gambar', t: 'Kad gambar ' + (i + 1), html: `<div class="sl-card" style="--c:${PAL[i % PAL.length]}"><span class="e">${esc(p.e)}</span><b>${esc(p.t)}</b></div>` }));
+  k.gambar.forEach((p, i) => { const ph = ofItem(k, i); out.push({ id: i ? '' : 'gambar', t: 'Kad gambar ' + (i + 1), html: ph ? `<div class="sl-card photo" style="--c:${PAL[i % PAL.length]}"><img src="${ph.src}" alt="${esc(p.t)}"><b>${esc(p.t)}</b>${ph.cr !== 'Foto guru' ? `<small>Foto: ${esc(ph.cr)}</small>` : ''}</div>` : `<div class="sl-card" style="--c:${PAL[i % PAL.length]}"><span class="e">${esc(p.e)}</span><b>${esc(p.t)}</b></div>` }); });
   k.kata.item.forEach((w, i) => out.push({ id: i ? '' : 'kata', t: 'Kad perkataan ' + (i + 1), html: `<div class="sl-card word" style="--c:${PAL[(i + 3) % PAL.length]}"><b>${esc(w)}</b></div>` }));
   if (f.strategi === 'Roda soalan') out.push({ id: 'roda', t: 'Roda soalan', roda: true, html: `<div class="sl-roda"><div class="wl"><div class="wh" id="whl"><svg viewBox="-310 -310 620 620">${wheel(k.soalan.length, 300)}</svg></div><i class="ptr"></i></div><div class="wq"><button class="btn pri" id="spin">Putar roda</button><div id="wans" class="wans"></div></div></div>` });
   else k.soalan.forEach((q, i) => out.push({ id: i ? '' : 'soalan', t: 'Soalan ' + (i + 1), html: `<div class="sl-card q" style="--c:${PAL[i % PAL.length]}"><span class="n">${i + 1}</span><b>${esc(q)}</b></div>` }));
@@ -331,10 +453,10 @@ const FIELDS = [
 const getF = (k, p) => { const v = p.split('.').reduce((o, x) => o?.[x], k); return p === 'gambar' ? k.gambar.map(g => g.e + ' ' + g.t).join('\n') : Array.isArray(v) ? v.join('\n') : (v || ''); };
 const setF = (k, p, txt) => {
   const L = txt.split('\n').map(s => s.trim()).filter(Boolean);
-  if (p === 'gambar') { k.gambar = L.map(l => { const seg = [...new Intl.Segmenter().segment(l)][0]?.segment || ''; return EMO.test(seg) ? { e: seg, t: l.slice(seg.length).trim() || '...' } : { e: '⭐', t: l }; }).slice(0, 6); return; }
+  if (p === 'gambar') { const old = k.gambar; k.gambar = L.map(l => { const seg = [...new Intl.Segmenter().segment(l)][0]?.segment || ''; return EMO.test(seg) ? { e: seg, t: l.slice(seg.length).trim() || '...' } : { e: '⭐', t: l }; }).slice(0, 6).map((g, i) => old[i] && old[i].img && old[i].t === g.t ? { ...g, img: old[i].img } : g); return; }
   const ps = p.split('.'), o = ps.length > 1 ? k[ps[0]] : k, key = ps[ps.length - 1];
   o[key] = /pusat|soalan$|kapsyen/.test(p) && !Array.isArray(o[key]) ? txt.trim() : L;
 };
 
-KC.bbm = { tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL };
+KC.bbm = { tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib };
 }

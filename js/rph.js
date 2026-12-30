@@ -163,6 +163,31 @@ function kitOf(rec) {
   return rec.doc.kit;
 }
 const svgFit = s => s.replace(/width="\d+" height="\d+"/, 'width="100%"');
+function fotoPanel(k) {
+  const on = KC.bbm.ONLINE(), items = [{ i: -1, n: 'Gambar situasi', w: k.situasi.tajuk, e: k.situasi.emoji[0], it: k.situasi }, ...k.gambar.map((g, i) => ({ i, n: 'Kad ' + (i + 1), w: g.t, e: g.e, it: g }))];
+  return `<div class="card kit-foto"><div class="row between"><div class="eyebrow">Foto sebenar</div><span class="xs mut">${on ? 'Pustaka Kota Cikgu + carian Wikimedia Commons (lesen bebas)' : 'Pustaka foto Kota Cikgu. Carian foto dalam talian ada di laman penuh; di sini cikgu boleh muat naik foto sendiri.'}</span></div>
+   <div class="kf-g">${items.map(({ i, n, w, e, it }) => { const p = KC.bbm.ofItem(k, i); return `<div class="kf"><div class="kf-p">${p ? `<img src="${p.src}" alt="${esc(w)}">` : `<span>${esc(e || '⭐')}</span>`}</div><div class="kf-m"><span class="xs mut">${n}</span><b>${esc(w)}</b><span class="xs dim kf-c">${p ? (p.cr === 'Foto guru' ? 'Foto guru' : 'Foto: ' + esc(p.cr)) : it.img === 'none' ? 'Emoji dipilih' : 'Tiada foto dijumpai. Guna emoji.'}</span></div><div class="row kf-b">${on ? `<button class="btn sm" data-fs="${i}">Cari foto</button>` : ''}<label class="btn sm">Muat naik<input type="file" accept="image/*" data-fu="${i}" hidden></label><button class="btn sm" data-fe="${i}">${it.img === 'none' ? 'Foto auto' : 'Emoji'}</button></div></div>`; }).join('')}</div></div>`;
+}
+const itemAt = (k, i) => +i < 0 ? k.situasi : k.gambar[+i];
+function fotoSearch(rec, i) {
+  const k = kitOf(rec), it = itemAt(k, i), w = +i < 0 ? (k.situasi.q || k.situasi.tajuk) : it.t;
+  KC.modal({
+    title: 'Cari foto sebenar', actions: [{ label: 'Tutup' }],
+    body: `<form class="row" id="fForm" style="flex-wrap:nowrap"><input class="in" id="fq" value="${esc(w)}" style="flex:1"><button class="btn pri" type="submit">Cari</button></form><p class="xs mut" style="margin:8px 0 0">Foto daripada Wikipedia dan Wikimedia Commons. Tip: cuba juga perkataan Inggeris, cth. "water buffalo".</p><div class="fgrid" id="fres"></div>`,
+    onOpen: b => {
+      const go = async () => {
+        const q = b.querySelector('#fq').value.trim(), out = b.querySelector('#fres'); if (!q) return;
+        out.innerHTML = '<div class="empty">Mencari…</div>';
+        let hits = [], fail = false; try { hits = await KC.bbm.search(q, 12); } catch { fail = true; }
+        if (!hits.length) { out.innerHTML = `<div class="empty">${fail ? 'Carian tidak dapat dihubungi (tiada internet atau Wikimedia sedang sibuk). Cuba sebentar lagi.' : 'Tiada foto dijumpai. Cuba perkataan lain, atau dalam Bahasa Inggeris.'}</div>`; return; }
+        out.innerHTML = hits.map((h, j) => `<button type="button" class="fh" data-h="${j}" title="${esc(h.cr)}"><img src="${esc(h.url)}" alt="" loading="lazy"><span>${esc(h.cr)}</span></button>`).join('');
+        out.querySelectorAll('[data-h]').forEach(btn => btn.onclick = () => { it.img = KC.bbm.wmRef(hits[+btn.dataset.h]); save(); $('#modal').classList.remove('on'); KC.toast('Memuatkan foto…'); KC.bbm.prep(k).finally(() => KC.rerender(true)); });
+      };
+      b.querySelector('#fForm').onsubmit = e => { e.preventDefault(); go(); };
+      go();
+    }
+  });
+}
 function kitView(rec) {
   const k = kitOf(rec), f = rec.form, sh = KC.bbm.sheets(k, f), J = { Maujud: 'ok', Grafik: 'info', Bercetak: 'wait', Digital: 'info', Audio: 'wait' };
   const by = {}; k.cadangan.forEach(c => (by[c.langkah] = by[c.langkah] || []).push(c));
@@ -174,6 +199,7 @@ function kitView(rec) {
    <div class="card kit-cad"><div class="eyebrow">Cadangan BBM ikut langkah</div>
     ${Object.entries(by).map(([l, cs]) => `<div class="kc-l"><b class="kc-n">${esc(l)}</b><div class="kc-g">${cs.map(c => `<div class="kc"><div class="row between"><b>${esc(c.nama)}</b><span class="chip ${J[c.jenis] || 'info'}">${esc(c.jenis)}</span></div><p><span class="mut">Guna:</span> ${esc(c.guna)}</p><p><span class="mut">Sedia:</span> ${esc(c.sedia)}</p>${c.gambar && sh.find(s => s.id === c.gambar || (c.gambar === 'roda' || c.gambar === 'soalan') && /roda|soalan/.test(s.id)) ? `<button class="lnk" data-jump="${c.gambar}">Lihat gambar BBM →</button>` : ''}</div>`).join('')}</div></div>`).join('')}
    </div>
+   ${fotoPanel(k)}
    <div class="kit-gal">${sh.map((s, i) => `<figure class="sheet ${s.o}" id="sh-${s.id}" style="--i:${i}"><div class="sv">${svgFit(s.svg)}</div><figcaption><div><b>${esc(s.t)}</b><span class="xs mut"> · ${esc(s.sub)}</span></div><div class="row" style="gap:6px"><button class="btn sm" data-show="${i}">Tayang</button><button class="btn sm" data-png="${i}">PNG</button></div></figcaption></figure>`).join('')}</div>
    <details class="card kit-ed"><summary><b>Sunting isi gambar BBM</b> <span class="xs mut">perubahan dilukis semula serta-merta</span></summary>
     <div class="form" style="margin-top:14px">${KC.bbm.FIELDS.map(([p, l]) => `<label class="fld full"><span>${esc(l)}</span><textarea class="in" rows="${/emoji|pusat|soalan$|kapsyen/.test(p) && !/^soalan$/.test(p) ? 2 : 4}" data-kf="${p}">${esc(KC.bbm.getF(k, p))}</textarea></label>`).join('')}</div>
@@ -286,23 +312,25 @@ async function docx(rec) {
   body.push(T(hd + rows, W));
   body.push(P(R('Refleksi', { b: true }), { bf: 240 }), P(R(d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran.')), P(R('Ulasan Guru Pembimbing / Pentadbir:', { b: true }), { bf: 200 }), P(R('_______________________________________________________________')), P(R('_______________________________________________________________')));
   /* Lampiran: BBM suggestions + the BBM pictures as PNG */
-  const kit = kitOf(rec), BRK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>', CW = [1500, 2300, 1100, 2400, 2338];
+  const kit = kitOf(rec); await KC.bbm.prep(kit).catch(() => {}); const BRK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>', CW = [1500, 2300, 1100, 2400, 2338];
   body.push(BRK, P(R('LAMPIRAN: CADANGAN BAHAN BANTU MENGAJAR', { b: true, sz: 24 }), { ctr: true, af: 200 }),
     T(`<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Langkah', 'BBM', 'Jenis', 'Cara guna', 'Cara sedia'].map((x, i) => C(P(R(x, { c: 'FFFFFF', sz: 18 }), { ctr: true }), CW[i], { fill: '000000' })).join('')}</w:tr>` + kit.cadangan.map(c => `<w:tr>${[c.langkah, c.nama, c.jenis, c.guna, c.sedia].map((x, i) => C(P(R(x, { sz: 18, b: i === 1 })), CW[i])).join('')}</w:tr>`).join(''), CW));
+  const cr = KC.bbm.credits(kit);
+  if (cr.length) body.push(P(R('Kredit foto (Wikimedia Commons, lesen bebas):', { b: true, sz: 18 }), { bf: 200 }), ...cr.map(([w, c, u]) => P(R(`${w}: ${c}${u ? ' — ' + u : ''}`, { sz: 16 }))));
   const media = [];
   for (const [i, sh] of KC.bbm.sheets(kit, f).entries()) {
-    let bytes; try { bytes = new Uint8Array(await (await KC.bbm.png(sh.svg, 1.6)).arrayBuffer()); } catch { continue; }
+    let bytes; try { bytes = new Uint8Array(await (await KC.bbm.png(sh.svg, 1.6, 'image/jpeg')).arrayBuffer()); } catch { continue; }
     const n = media.length + 1, land = sh.o === 'land', cx = land ? 6120000 : 5600000, cy = Math.round(cx * (land ? 794 / 1123 : 1123 / 794));
-    media.push(['word/media/bbm' + n + '.png', bytes]);
+    media.push(['word/media/bbm' + n + '.jpg', bytes]);
     body.push(BRK, P(R(`Lampiran BBM ${i + 1}: ${sh.t}`, { b: true }), { af: 120 }),
-      `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="BBM ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="bbm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+      `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="BBM ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="bbm${n}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
   }
   const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:lang w:val="ms-MY"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
   return zip([
-    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
     ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + media.map((m, i) => `<Relationship Id="rImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bbm${i + 1}.png"/>`).join('') + '</Relationships>'],
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + media.map((m, i) => `<Relationship Id="rImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bbm${i + 1}.jpg"/>`).join('') + '</Relationships>'],
     ['word/document.xml', xml], ['word/styles.xml', styles], ...media
   ]);
 }
@@ -355,6 +383,7 @@ function render(el) {
    </div>
   </div>`;
   bind(el);
+  if (rec && pane === 'bbm') KC.bbm.prep(kitOf(rec)).then(ch => { if (ch && pane === 'bbm' && $('#kitWrap')) KC.rerender(true); });
 }
 
 function readForm() {
@@ -436,17 +465,26 @@ function bind(el) {
     else if (b.dataset.dup) { const r = s.recs.find(x => x.id === b.dataset.dup); const n = clone(r); n.id = uid(); n.at = Date.now(); n.form.tarikh = KC.addDays(r.form.tarikh, 7); s.recs.push(n); s.curId = n.id; s.form = clone(n.form); save(); KC.rerender(); KC.toast('Disalin ke ' + fmtD(n.form.tarikh) + '.'); }
     else if (b.dataset.del) KC.confirm('Padam RPH ini?', 'Rekod akan dipadam daripada simpanan anda.', () => { s.recs = s.recs.filter(x => x.id !== b.dataset.del); if (s.curId === b.dataset.del) s.curId = s.recs[0]?.id || null; save(); KC.rerender(); }, 'Padam');
     else if (b.dataset.pane) { pane = b.dataset.pane; KC.rerender(true); }
-    else if (b.id === 'kxShow') { const r = curRec(); r && KC.bbm.show(kitOf(r), r.form); }
-    else if (b.dataset.show) { const r = curRec(); r && KC.bbm.show(kitOf(r), r.form, KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.show].id); }
-    else if (b.dataset.png) { const r = curRec(); if (!r) return; const sh = KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.png]; b.disabled = true; KC.bbm.png(sh.svg, 2.5).then(blob => KC.download(`BBM ${sh.t} ${r.form.tajuk || r.form.subjek}.png`.replace(/[\\/:*?"<>|]/g, ''), blob)).catch(() => KC.toast('Gambar tidak dapat dibina.')).finally(() => b.disabled = false); }
-    else if (b.id === 'kxPrint') { const r = curRec(); r && KC.download(fname(r, 'html'), htmlDoc(r)); }
+    else if (b.id === 'kxShow') { const r = curRec(); r && KC.bbm.prep(kitOf(r)).finally(() => KC.bbm.show(kitOf(r), r.form)); }
+    else if (b.dataset.show) { const r = curRec(); r && KC.bbm.prep(kitOf(r)).finally(() => KC.bbm.show(kitOf(r), r.form, KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.show].id)); }
+    else if (b.dataset.png) { const r = curRec(); if (!r) return; const sh = KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.png]; b.disabled = true; KC.bbm.prep(kitOf(r)).then(() => KC.bbm.png(KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.png].svg, 2.5)).then(blob => KC.download(`BBM ${sh.t} ${r.form.tajuk || r.form.subjek}.png`.replace(/[\\/:*?"<>|]/g, ''), blob)).catch(() => KC.toast('Gambar tidak dapat dibina.')).finally(() => b.disabled = false); }
+    else if (b.id === 'kxPrint') { const r = curRec(); r && KC.bbm.prep(kitOf(r)).finally(() => KC.download(fname(r, 'html'), htmlDoc(r))); }
     else if (b.id === 'kxAi') runKit();
+    else if (b.dataset.fs != null) { const r = curRec(); r && fotoSearch(r, b.dataset.fs); }
+    else if (b.dataset.fe != null) { const r = curRec(); if (!r) return; const it = itemAt(kitOf(r), b.dataset.fe); if (it.img === 'none') delete it.img; else it.img = 'none'; save(); KC.bbm.prep(kitOf(r)).finally(() => KC.rerender(true)); }
     else if (b.dataset.jump) { const j = b.dataset.jump, t = $('#sh-' + j) || (/roda|soalan/.test(j) && ($('#sh-roda') || $('#sh-soalan'))); t && t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t && (t.classList.remove('ping'), void t.offsetWidth, t.classList.add('ping')); }
     else if (b.id === 'rxCopy') { const r = curRec(); r && KC.copy(plain(r)); }
-    else if (b.id === 'rxHtml') { const r = curRec(); r && KC.download(fname(r, 'html'), htmlDoc(r)); }
+    else if (b.id === 'rxHtml') { const r = curRec(); r && KC.bbm.prep(kitOf(r)).finally(() => KC.download(fname(r, 'html'), htmlDoc(r))); }
     else if (b.id === 'rxDocx') { const r = curRec(); if (!r) return; b.disabled = true; Promise.resolve().then(() => docx(r)).then(blob => KC.download(fname(r, 'docx'), blob)).catch(e => { console.error(e); KC.toast('Fail Word tidak dapat dibina. Cuba Muat turun HTML.'); }).finally(() => b.disabled = false); }
   };
   const kw = $('#kitWrap', el);
+  if (kw) kw.addEventListener('change', async e => {
+    const i = e.target.dataset && e.target.dataset.fu; if (i == null || !e.target.files[0]) return;
+    const r = curRec(), it = itemAt(kitOf(r), i);
+    try { it.img = await KC.bbm.upload(e.target.files[0]); save(); KC.toast('Foto dimuat naik. Foto disimpan dalam peranti ini sahaja.'); }
+    catch (er) { KC.toast(er && er.code === 'quota' ? 'Storan peranti penuh. Padam beberapa foto atau RPH lama.' : 'Foto tidak dapat dibaca.'); }
+    KC.rerender(true);
+  });
   if (kw) kw.addEventListener('input', e => {
     const p = e.target.dataset && e.target.dataset.kf; if (!p) return;
     const r = curRec(), k = kitOf(r); KC.bbm.setF(k, p, e.target.value);
