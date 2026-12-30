@@ -23,7 +23,26 @@ const EX_DOC = {
     { nama: 'Langkah 3', minit: 15, isi: ['Soalan latih tubi'], aktiviti: ['Murid diberikan soalan latihan bina ayat majmuk', 'Murid boleh berbincang untuk menyelesaikan latihan tersebut', 'Murid diberi bimbingan untuk membina ayat dengan betul dan tepat', 'Murid yang salah membuat pembetulan dalam buku latihan'], catatan: ['BBM: Lembaran kerja', 'KP: Verbal linguistik, interpersonal', 'EK: EK1:1.4', 'Kaedah: Pembelajaran Konstruktivisme', 'Nilai: Kerjasama', 'Penilaian KK(iii): Penulisan – menulis idea yang dijana'] },
     { nama: 'Penutup', minit: 5, isi: ['Kognitif: Rumusan isi pelajaran', '(i) Dapat mengenal pasti ayat majmuk'], aktiviti: ['Murid dan guru bersoal jawab berkaitan topik yang dipelajari', 'Murid menyatakan kefahaman dengan membuat rumusan', 'Murid dan guru merumus isi pelajaran yang telah dipelajari'], catatan: ['KB: Menghubung kait pengalaman', 'KP: Verbal linguistik'] }
   ],
-  refleksi: ''
+  refleksi: '',
+  kit: {
+    ai: false,
+    situasi: { tajuk: 'Menternak kerbau', emoji: ['🐃', '👨‍🌾', '🌾', '🌳', '🐄', '🏡'], kapsyen: 'Pak Ali memberi kerbau makan rumput lalu membawanya ke sungai.', soalan: 'Apakah yang sedang dilakukan oleh Pak Ali?' },
+    gambar: [{ e: '🐃', t: 'kerbau' }, { e: '👨‍🌾', t: 'penternak' }, { e: '🌾', t: 'rumput' }, { e: '🏞️', t: 'sungai' }, { e: '🔨', t: 'tukul' }, { e: '🤝', t: 'peraih' }],
+    kata: { tajuk: 'Kad Kata Hubung', item: ['dan', 'lalu', 'tetapi', 'atau', 'kerana', 'sambil', 'supaya', 'serta'] },
+    soalan: ['Gabungkan: Pak Ali memberi kerbau makan. Pak Ali memandikan kerbau.', 'Isi tempat kosong: Kerbau itu besar ___ kuat.', 'Pilih yang betul: Adik menangis (kerana / tetapi) lapar.', 'Bina satu ayat majmuk menggunakan kata hubung "lalu".', 'Kenal pasti kata hubung: Ayah membeli tukul dan paku.', 'Gabungkan: Kerbau itu sakit. Kerbau itu tidak mahu makan.', 'Betulkan ayat: Ali rajin belajar atau dia lulus.', 'Bonus: Ceritakan kerja penternak dalam satu ayat majmuk!'],
+    nota: { tajuk: 'Ayat Majmuk', pusat: 'Ayat Majmuk', isi: ['Gabungan dua ayat tunggal atau lebih', 'Dicantum dengan kata hubung', 'dan · lalu · serta · atau', 'tetapi · kerana · supaya', 'Contoh: Ali mandi lalu bersarapan', 'Ayat menjadi lebih padat dan jelas'] },
+    lk: { tajuk: 'Ayat Majmuk', arahan: 'Baca setiap soalan dengan teliti. Jawab di ruang yang disediakan.', a: ['Bulatkan kata hubung: Ibu memasak nasi dan sayur.', 'Bulatkan kata hubung: Pak Ali penat tetapi dia gembira.', 'Isi tempat kosong dengan "dan": Kerbau itu gemuk ___ sihat.'], b: ['Gabungkan: Ali pergi ke sawah. Ali memberi kerbau makan.', 'Gabungkan: Kerbau itu besar. Kerbau itu jinak.', 'Pilih kata hubung yang sesuai: Adik tidak hadir (kerana / lalu) dia demam.'], c: ['Bina dua ayat majmuk tentang kerja seorang penternak kerbau.', 'Tulis tiga ayat majmuk berdasarkan gambar situasi. Gariskan kata hubung.'] },
+    cadangan: [
+      { langkah: 'Set Induksi', nama: 'Kadbod "Suluh apa itu?"', jenis: 'Maujud', guna: 'Murid menyuluh tingkap kertas pada kadbod untuk mencari kata hubung yang tersembunyi.', sedia: 'Kadbod A3, kertas warna gelap berlipat sebagai tingkap, lampu suluh kecil.', gambar: '' },
+      { langkah: 'Set Induksi', nama: 'Gambar situasi menternak kerbau', jenis: 'Grafik', guna: 'Tayang di papan putih; murid menyatakan apa yang berlaku dalam gambar.', sedia: 'Cetak A3 berwarna atau tekan Tayang di kelas.', gambar: 'situasi' },
+      { langkah: 'Langkah 1', nama: 'Kad perkataan kata hubung', jenis: 'Grafik', guna: 'Murid meletakkan kad kata hubung di antara dua ayat tunggal pada carta.', sedia: 'Cetak pada kad manila, laminasi, lekatkan pita pelekat di belakang.', gambar: 'kata' },
+      { langkah: 'Langkah 1', nama: 'Kad nota ringkas (peta i-Think)', jenis: 'Grafik', guna: 'Murid menyalin nota ayat majmuk ke dalam kertas burger.', sedia: 'Cetak satu salinan A3 untuk papan dan satu A4 seorang.', gambar: 'nota' },
+      { langkah: 'Langkah 2', nama: 'Roda soalan', jenis: 'Maujud', guna: 'Wakil kumpulan memutar roda dua kali; kumpulan menjawab di papan putih mini.', sedia: 'Cetak A3, lekat pada kadbod, pasang anak panah dengan pin tekan.', gambar: 'roda' },
+      { langkah: 'Langkah 2', nama: 'Papan putih mini dan pen marker', jenis: 'Maujud', guna: 'Satu set bagi setiap kumpulan untuk menulis jawapan.', sedia: '6 papan, 6 pen marker dan pemadam.', gambar: '' },
+      { langkah: 'Langkah 3', nama: 'Lembaran kerja ayat majmuk', jenis: 'Bercetak', guna: 'Edar mengikut tahap: A bimbingan, B pengukuhan, C pengayaan.', sedia: 'Fotostat 36 salinan.', gambar: 'lk' },
+      { langkah: 'Penutup', nama: 'Kad gambar rumusan', jenis: 'Grafik', guna: 'Murid memilih satu kad gambar dan membina ayat majmuk secara lisan.', sedia: 'Cetak dan potong 6 kad gambar.', gambar: 'gambar' }
+    ]
+  }
 };
 const def = () => { const id = uid(); const rec = { id, at: Date.now(), form: clone(EX_FORM), doc: clone(EX_DOC), ai: false }; return { _contoh: true, form: clone(EX_FORM), curId: id, recs: [rec] }; };
 const blank = () => ({ form: { ...clone(EX_FORM), tarikh: today(), tema: '', tajuk: '', fokus: '', sk: '', sp: '', kelas: '', nota: '' }, curId: null, recs: [] });
@@ -134,6 +153,33 @@ KC.use('sample').then(s => { sampleFn = s; if (s && $('#rphForm') && !$('#rphAi'
 const S = () => store.get(KEY);
 const curRec = () => { const s = S(); return s.recs.find(r => r.id === s.curId) || null; };
 const save = () => { const s = S(); delete s._contoh; store.save(KEY); };
+let pane = 'rph', kitGen = null;
+function kitOf(rec) {
+  if (!rec.doc.kit) {
+    const ex = rec.form.tajuk === EX_FORM.tajuk && String(rec.form.sp).startsWith('5.3.2');
+    rec.doc.kit = ex ? clone(EX_DOC.kit) : KC.bbm.tpl(rec.form, rec.doc);
+    if (!S()._contoh) store.save(KEY);
+  }
+  return rec.doc.kit;
+}
+const svgFit = s => s.replace(/width="\d+" height="\d+"/, 'width="100%"');
+function kitView(rec) {
+  const k = kitOf(rec), f = rec.form, sh = KC.bbm.sheets(k, f), J = { Maujud: 'ok', Grafik: 'info', Bercetak: 'wait', Digital: 'info', Audio: 'wait' };
+  const by = {}; k.cadangan.forEach(c => (by[c.langkah] = by[c.langkah] || []).push(c));
+  return `<div class="kit">
+   <div class="row between kit-bar">
+    <div class="row"><button class="btn pri sm" id="kxShow">Tayang di kelas</button><button class="btn sm" id="kxPrint">Cetak semua BBM</button>${sampleFn ? `<button class="btn sm" id="kxAi">${kitGen ? 'Melukis…' : k.ai ? 'Jana semula dengan Claude' : 'Jana isi dengan Claude'}</button>` : ''}</div>
+    <span class="chip ${k.ai ? 'ok' : 'info'}">${k.ai ? 'Isi dijana Claude' : 'Templat · boleh disunting'}</span>
+   </div>
+   <div class="card kit-cad"><div class="eyebrow">Cadangan BBM ikut langkah</div>
+    ${Object.entries(by).map(([l, cs]) => `<div class="kc-l"><b class="kc-n">${esc(l)}</b><div class="kc-g">${cs.map(c => `<div class="kc"><div class="row between"><b>${esc(c.nama)}</b><span class="chip ${J[c.jenis] || 'info'}">${esc(c.jenis)}</span></div><p><span class="mut">Guna:</span> ${esc(c.guna)}</p><p><span class="mut">Sedia:</span> ${esc(c.sedia)}</p>${c.gambar && sh.find(s => s.id === c.gambar || (c.gambar === 'roda' || c.gambar === 'soalan') && /roda|soalan/.test(s.id)) ? `<button class="lnk" data-jump="${c.gambar}">Lihat gambar BBM →</button>` : ''}</div>`).join('')}</div></div>`).join('')}
+   </div>
+   <div class="kit-gal">${sh.map((s, i) => `<figure class="sheet ${s.o}" id="sh-${s.id}" style="--i:${i}"><div class="sv">${svgFit(s.svg)}</div><figcaption><div><b>${esc(s.t)}</b><span class="xs mut"> · ${esc(s.sub)}</span></div><div class="row" style="gap:6px"><button class="btn sm" data-show="${i}">Tayang</button><button class="btn sm" data-png="${i}">PNG</button></div></figcaption></figure>`).join('')}</div>
+   <details class="card kit-ed"><summary><b>Sunting isi gambar BBM</b> <span class="xs mut">perubahan dilukis semula serta-merta</span></summary>
+    <div class="form" style="margin-top:14px">${KC.bbm.FIELDS.map(([p, l]) => `<label class="fld full"><span>${esc(l)}</span><textarea class="in" rows="${/emoji|pusat|soalan$|kapsyen/.test(p) && !/^soalan$/.test(p) ? 2 : 4}" data-kf="${p}">${esc(KC.bbm.getF(k, p))}</textarea></label>`).join('')}</div>
+   </details>
+  </div>`;
+}
 
 /* ---------- paper ---------- */
 const ed = (k, v, tag = 'span') => `<${tag} contenteditable="true" spellcheck="false" data-k="${k}">${esc(v)}</${tag}>`;
@@ -190,7 +236,7 @@ function plain(rec) {
 function htmlDoc(rec) {
   const p = document.createElement('div'); p.innerHTML = paper(rec);
   $$('[contenteditable]', p).forEach(e => e.removeAttribute('contenteditable'));
-  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}tr{page-break-inside:avoid}}</style></head><body>${p.innerHTML}</body></html>`;
+  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>${KC.bbm.printCSS}body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}tr{page-break-inside:avoid}}</style></head><body>${p.innerHTML}${KC.bbm.printPages(kitOf(rec), rec.form)}</body></html>`;
 }
 /* tiny ZIP writer (stored, no compression) — enough for a .docx */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -199,7 +245,7 @@ function zip(files) {
   const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
   const d = new Date(), dt = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
   for (const [name, text] of files) {
-    const nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+    const nb = enc.encode(name), data = typeof text === 'string' ? enc.encode(text) : text, crc = crc32(data);
     const h = new DataView(new ArrayBuffer(30));
     [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, tm, 2], [12, dt, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, nb.length, 2], [28, 0, 2]].forEach(([o, v, s]) => s === 4 ? h.setUint32(o, v, true) : h.setUint16(o, v, true));
     const c = new DataView(new ArrayBuffer(46));
@@ -239,13 +285,25 @@ async function docx(rec) {
   const rows = `<w:tr>${C(P(R('PENGURUSAN BILIK DARJAH', { b: true, sz: 20 }), { ctr: true }), W[0])}${C(B('Persediaan murid untuk belajar', 240), W[1])}${C(B('Murid memastikan kelas bersih dan bersedia untuk belajar', 240), W[2])}${C(P(R('Peralatan yang sesuai', { sz: 20 })), W[3])}</w:tr>` + d.langkah.map(l => { const a = tt; tt += +l.minit; return `<w:tr>${C(P(R(l.nama, { b: true, sz: 20 }), { ctr: true }) + P(R('(' + l.minit + ' minit)', { b: true, sz: 20 }), { ctr: true }) + P(R(range(a, tt), { b: true, sz: 20 }), { ctr: true }), W[0])}${C(l.isi.map(x => B(x, 240)).join(''), W[1])}${C(l.aktiviti.map(x => B(x, 240)).join(''), W[2])}${C(l.catatan.map(x => B(x, 240)).join(''), W[3])}</w:tr>`; }).join('');
   body.push(T(hd + rows, W));
   body.push(P(R('Refleksi', { b: true }), { bf: 240 }), P(R(d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran.')), P(R('Ulasan Guru Pembimbing / Pentadbir:', { b: true }), { bf: 200 }), P(R('_______________________________________________________________')), P(R('_______________________________________________________________')));
-  const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  /* Lampiran: BBM suggestions + the BBM pictures as PNG */
+  const kit = kitOf(rec), BRK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>', CW = [1500, 2300, 1100, 2400, 2338];
+  body.push(BRK, P(R('LAMPIRAN: CADANGAN BAHAN BANTU MENGAJAR', { b: true, sz: 24 }), { ctr: true, af: 200 }),
+    T(`<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Langkah', 'BBM', 'Jenis', 'Cara guna', 'Cara sedia'].map((x, i) => C(P(R(x, { c: 'FFFFFF', sz: 18 }), { ctr: true }), CW[i], { fill: '000000' })).join('')}</w:tr>` + kit.cadangan.map(c => `<w:tr>${[c.langkah, c.nama, c.jenis, c.guna, c.sedia].map((x, i) => C(P(R(x, { sz: 18, b: i === 1 })), CW[i])).join('')}</w:tr>`).join(''), CW));
+  const media = [];
+  for (const [i, sh] of KC.bbm.sheets(kit, f).entries()) {
+    let bytes; try { bytes = new Uint8Array(await (await KC.bbm.png(sh.svg, 1.6)).arrayBuffer()); } catch { continue; }
+    const n = media.length + 1, land = sh.o === 'land', cx = land ? 6120000 : 5600000, cy = Math.round(cx * (land ? 794 / 1123 : 1123 / 794));
+    media.push(['word/media/bbm' + n + '.png', bytes]);
+    body.push(BRK, P(R(`Lampiran BBM ${i + 1}: ${sh.t}`, { b: true }), { af: 120 }),
+      `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="BBM ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="bbm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:lang w:val="ms-MY"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
   return zip([
-    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
     ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
-    ['word/document.xml', xml], ['word/styles.xml', styles]
+    ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + media.map((m, i) => `<Relationship Id="rImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/bbm${i + 1}.png"/>`).join('') + '</Relationships>'],
+    ['word/document.xml', xml], ['word/styles.xml', styles], ...media
   ]);
 }
 const fname = (rec, ext) => `RPH ${rec.form.subjek} T${rec.form.tahun} ${rec.form.tarikh}.${ext}`.replace(/[\\/:*?"<>|]/g, '');
@@ -255,7 +313,7 @@ const opt = (arr, v) => arr.map(x => `<option ${String(x) === String(v) ? 'selec
 function render(el) {
   const s = S(), f = s.form, rec = curRec();
   el.innerHTML = `
-  <div class="head rv"><div><div class="eyebrow">01 — Bilik RPH</div><h1>SK masuk. <em>RPH siap.</em></h1><p>Masukkan SK dan SP. Kota Cikgu menulis RPH lengkap mengikut format sekolah: objektif, kriteria kejayaan, EMK, BBM dan jadual langkah bermasa. Klik mana-mana teks pada kertas untuk menyunting.</p></div>
+  <div class="head rv"><div><div class="eyebrow">01 — Bilik RPH</div><h1>SK masuk. <em>RPH siap.</em></h1><p>Masukkan SK dan SP. Kota Cikgu menulis RPH lengkap mengikut format sekolah, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang sedia dicetak atau ditayang.</p></div>
    <div class="row"><span class="chip info">${s.recs.length} rekod</span>${s._contoh ? '<span class="chip wait">Contoh: RPH BM Tahun 2 cikgu</span>' : ''}</div></div>
   <div class="split">
    <div class="stack sticky">
@@ -287,11 +345,13 @@ function render(el) {
     </div>
    </div>
    <div class="stack">
-    <div class="row between rv">
+    ${rec ? `<div class="tabs rv" role="tablist" style="margin-bottom:4px"><button role="tab" class="${pane === 'rph' ? 'on' : ''}" data-pane="rph">Kertas RPH</button><button role="tab" class="${pane === 'bbm' ? 'on' : ''}" data-pane="bbm">Kit BBM · 6 gambar</button></div>` : ''}
+    <div class="row between rv" ${rec && pane === 'bbm' ? 'hidden' : ''}>
      <div class="row"><button class="btn sm" id="rxDocx">Muat turun Word</button><button class="btn sm" id="rxHtml">Muat turun HTML (cetak)</button><button class="btn sm" id="rxCopy">Salin teks</button></div>
      <span class="xs dim">${rec ? (rec.ai ? 'Dijana oleh Claude · ' : '') + 'disimpan automatik' : ''}</span>
     </div>
-    <div class="paperwrap rv" id="paperWrap">${rec ? `<article class="paper" id="paper">${paper(rec)}</article>` : `<div class="paper" style="text-align:center;color:#555;padding:80px 20px"><h4>RANCANGAN PENGAJARAN HARIAN</h4><p>RPH anda akan muncul di sini.</p></div>`}</div>
+    ${rec && pane === 'bbm' ? `<div class="rv" id="kitWrap">${kitView(rec)}</div>` : ''}
+    <div class="paperwrap rv" id="paperWrap" ${rec && pane === 'bbm' ? 'hidden' : ''}>${rec ? `<article class="paper" id="paper">${paper(rec)}</article>` : `<div class="paper" style="text-align:center;color:#555;padding:80px 20px"><h4>RANCANGAN PENGAJARAN HARIAN</h4><p>RPH anda akan muncul di sini.</p></div>`}</div>
    </div>
   </div>`;
   bind(el);
@@ -308,7 +368,7 @@ function addRec(form, doc, ai) {
   const s = S(); const rec = { id: uid(), at: Date.now(), form: clone(form), doc, ai };
   s.recs.push(rec); s.curId = rec.id; save(); return rec;
 }
-const STEPS = ['Membaca SK dan SP', 'Merangka objektif dan kriteria kejayaan', 'Menyusun langkah PdP bermasa', 'Menyemak BBM dan EMK'];
+const STEPS = ['Membaca SK dan SP', 'Merangka objektif dan kriteria kejayaan', 'Menyusun langkah PdP bermasa', 'Menyemak BBM dan EMK', 'Melukis gambar BBM'];
 function progress(step, done) {
   const p = $('#rphProg'); if (!p) return;
   p.innerHTML = `<div class="steps">${STEPS.map((t, i) => `<div class="${i < step || done ? 'ok' : i === step ? 'on' : ''}"><i></i>${t}</div>`).join('')}</div>${done ? '' : '<div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="rphStop">Berhenti</button></div>'}`;
@@ -334,24 +394,36 @@ async function runAI() {
       onText: ({ text }) => { bump(text.includes('"langkah"') ? (((text.match(/"nama"/g) || []).length >= 4) ? 3 : 2) : 1); }
     });
     const doc = norm(d, f);
-    progress(4, true);
+    progress(4);
+    try { doc.kit = KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(f, doc), { modelTier: 'default', cache: false, signal: gen.ctl.signal }), f, doc); }
+    catch (e) { if (e && e.code === 'cancelled') throw e; doc.kit = KC.bbm.tpl(f, doc); }
+    progress(5, true);
     addRec(f, doc, true);
-    KC.toast('RPH siap. Klik teks pada kertas untuk menyunting.');
+    KC.toast('RPH dan Kit BBM siap. Buka tab Kit BBM untuk gambar.');
   } catch (e) {
     const c = e && e.code;
-    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared') { sampleFn = null; addRec(f, tpl(f), false); }
+    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared') { sampleFn = null; const d = tpl(f); d.kit = KC.bbm.tpl(f, d); addRec(f, d, false); }
     KC.toast(ERR[c] || 'Penjanaan terganggu. Cuba sekali lagi.');
   } finally { clearTimeout(tm); gen = null; KC.rerender(); requestAnimationFrame(() => $('#paper')?.classList.add('in')); }
 }
 function runTpl() {
   const f = readForm();
   if (!f.sk.trim() && !f.sp.trim() && !f.tajuk.trim()) { KC.toast('Isi sekurang-kurangnya SP atau tajuk.'); return; }
-  addRec(f, tpl(f), false); KC.rerender();
+  const d = tpl(f); d.kit = KC.bbm.tpl(f, d);
+  addRec(f, d, false); KC.rerender();
   requestAnimationFrame(() => $('#paper')?.classList.add('in'));
-  KC.toast('RPH templat siap. Sunting terus pada kertas.');
+  KC.toast('RPH dan Kit BBM siap. Sunting terus pada kertas.');
 }
 
-let editT;
+let editT, kitT;
+async function runKit() {
+  const r = curRec(); if (!r || !sampleFn || kitGen) return;
+  kitGen = { ctl: new AbortController() }; KC.rerender(true);
+  const g = $('.kit-gal'); g && g.classList.add('busy');
+  try { r.doc.kit = KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(r.form, r.doc), { modelTier: 'default', cache: false, signal: kitGen.ctl.signal }), r.form, r.doc); save(); KC.toast('Kit BBM baharu siap.'); }
+  catch (e) { KC.toast(ERR[e && e.code] || 'Kit BBM tidak dapat dijana. Templat dikekalkan.'); }
+  finally { kitGen = null; KC.rerender(true); }
+}
 function bind(el) {
   const form = $('#rphForm', el);
   form.onsubmit = e => { e.preventDefault(); runAI(); };
@@ -363,10 +435,26 @@ function bind(el) {
     if (b.dataset.open) { s.curId = b.dataset.open; const r = curRec(); s.form = clone(r.form); save(); KC.rerender(); }
     else if (b.dataset.dup) { const r = s.recs.find(x => x.id === b.dataset.dup); const n = clone(r); n.id = uid(); n.at = Date.now(); n.form.tarikh = KC.addDays(r.form.tarikh, 7); s.recs.push(n); s.curId = n.id; s.form = clone(n.form); save(); KC.rerender(); KC.toast('Disalin ke ' + fmtD(n.form.tarikh) + '.'); }
     else if (b.dataset.del) KC.confirm('Padam RPH ini?', 'Rekod akan dipadam daripada simpanan anda.', () => { s.recs = s.recs.filter(x => x.id !== b.dataset.del); if (s.curId === b.dataset.del) s.curId = s.recs[0]?.id || null; save(); KC.rerender(); }, 'Padam');
+    else if (b.dataset.pane) { pane = b.dataset.pane; KC.rerender(true); }
+    else if (b.id === 'kxShow') { const r = curRec(); r && KC.bbm.show(kitOf(r), r.form); }
+    else if (b.dataset.show) { const r = curRec(); r && KC.bbm.show(kitOf(r), r.form, KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.show].id); }
+    else if (b.dataset.png) { const r = curRec(); if (!r) return; const sh = KC.bbm.sheets(kitOf(r), r.form)[+b.dataset.png]; b.disabled = true; KC.bbm.png(sh.svg, 2.5).then(blob => KC.download(`BBM ${sh.t} ${r.form.tajuk || r.form.subjek}.png`.replace(/[\\/:*?"<>|]/g, ''), blob)).catch(() => KC.toast('Gambar tidak dapat dibina.')).finally(() => b.disabled = false); }
+    else if (b.id === 'kxPrint') { const r = curRec(); r && KC.download(fname(r, 'html'), htmlDoc(r)); }
+    else if (b.id === 'kxAi') runKit();
+    else if (b.dataset.jump) { const j = b.dataset.jump, t = $('#sh-' + j) || (/roda|soalan/.test(j) && ($('#sh-roda') || $('#sh-soalan'))); t && t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t && (t.classList.remove('ping'), void t.offsetWidth, t.classList.add('ping')); }
     else if (b.id === 'rxCopy') { const r = curRec(); r && KC.copy(plain(r)); }
     else if (b.id === 'rxHtml') { const r = curRec(); r && KC.download(fname(r, 'html'), htmlDoc(r)); }
     else if (b.id === 'rxDocx') { const r = curRec(); if (!r) return; b.disabled = true; Promise.resolve().then(() => docx(r)).then(blob => KC.download(fname(r, 'docx'), blob)).catch(e => { console.error(e); KC.toast('Fail Word tidak dapat dibina. Cuba Muat turun HTML.'); }).finally(() => b.disabled = false); }
   };
+  const kw = $('#kitWrap', el);
+  if (kw) kw.addEventListener('input', e => {
+    const p = e.target.dataset && e.target.dataset.kf; if (!p) return;
+    const r = curRec(), k = kitOf(r); KC.bbm.setF(k, p, e.target.value);
+    clearTimeout(kitT); kitT = setTimeout(() => {
+      save(); const sh = KC.bbm.sheets(k, r.form);
+      $$('.sheet .sv', kw).forEach((d, i) => { if (sh[i]) d.innerHTML = svgFit(sh[i].svg); });
+    }, 350);
+  });
   const p = $('#paper', el); if (!p) return;
   p.addEventListener('input', e => {
     const k = e.target.dataset && e.target.dataset.k; if (!k) return;
