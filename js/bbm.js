@@ -57,6 +57,8 @@ const CAT = [
   [/skrip|prop|watak/, 'Maujud', 'Kumpulan berlakon mengikut situasi yang diberi.', 'Cetak skrip ringkas; sediakan prop mudah.', 'gambar'],
   [/nota lekat/, 'Maujud', 'Murid menulis komen dan menampal pada hasil kumpulan lain.', 'Satu pek bagi setiap kumpulan.', '']
 ];
+/* Langkah 2 activity: Pendidikan Kesihatan picks its own by topic */
+const strat = f => KC.pk.is(f) ? KC.pk.aktiviti(f) : f.strategi, roda = f => /^Roda soalan/.test(strat(f));
 const catOf = s => CAT.find(c => c[0].test(String(s).toLowerCase()));
 
 /* ---------- template kit (no Claude needed) ---------- */
@@ -116,7 +118,7 @@ Tema: ${f.tema || '-'} · Tajuk: ${f.tajuk || '-'}
 SK: ${f.sk}
 SP: ${f.sp}
 Objektif: ${d.objektif}
-Strategi Langkah 2: ${f.strategi}
+Strategi Langkah 2: ${strat(f)}
 Langkah: ${d.langkah.map(l => `${l.nama} [${l.isi.join('; ')}] (${l.catatan.filter(c => /^BBM/i.test(c)).join('; ')})`).join(' | ')}
 
 PERATURAN
@@ -125,7 +127,7 @@ PERATURAN
 - "situasi": gambar situasi untuk Set Induksi; 4 hingga 6 emoji yang membentuk satu adegan; kapsyen satu ayat; satu soalan pencetus.
 - "gambar": tepat 6 kad gambar {e: emoji, t: perkataan 1-2 patah}. Pilih kata nama konkrit yang boleh difoto (haiwan, benda, tempat, makanan), kerana kad akan dicetak dengan foto sebenar.
 - "kata": 6 hingga 8 kad perkataan pendek (1-3 patah) yang menjadi fokus pelajaran.
-- "soalan": tepat 8 soalan pendek (maksimum 14 patah perkataan) untuk ${f.strategi === 'Roda soalan' ? 'roda soalan' : 'kad soalan'}, dari mudah ke mencabar; soalan 8 ialah soalan bonus.
+- "soalan": tepat 8 soalan pendek (maksimum 14 patah perkataan) untuk ${roda(f) ? 'roda soalan' : 'kad soalan'}, dari mudah ke mencabar; soalan 8 ialah soalan bonus.
 - "nota": peta i-Think; "pusat" 1-3 patah; tepat 6 "isi", setiap satu maksimum 8 patah perkataan.
 - "lk": lembaran kerja terbeza; "a" 3 soalan bimbingan, "b" 3 soalan pengukuhan, "c" 2 soalan pengayaan; setiap soalan lengkap dan boleh dijawab terus atas kertas, maksimum 22 patah perkataan.
 
@@ -166,13 +168,14 @@ function libKey(t) {
 /* which photo an item uses: its own choice, else the library, else a Wikipedia search on its word */
 function refOf(it, word) {
   if (it.img) return it.img === 'none' ? null : it.img;
+  if (it.x) return LIBX && LIBX[word] ? 'lib:' + word : null; // exact photo or none: never a near match
   const k = libKey(word); if (k) return 'lib:' + k;
   return ONLINE() && word ? 'q:' + String(word).toLowerCase().trim() : null;
 }
 const sitWord = k => k.situasi.q || k.situasi.tajuk;
 function sitRef(k) {
   const s = k.situasi; if (s.img) return s.img === 'none' ? null : s.img;
-  const r = refOf({}, sitWord(k)); if (r && (r.startsWith('lib:') || !k.gambar[0])) return r;
+  const r = refOf({ x: s.x }, sitWord(k)); if (r && (r.startsWith('lib:') || !k.gambar[0])) return r;
   const refs = k.gambar.map(g => refOf(g, g.t)).filter(Boolean);
   const wide = refs.find(x => { const e = x.startsWith('lib:') && LIBX[x.slice(4)]; return e && e.w >= e.h * 1.25; });
   return wide || refs[0] || r;
@@ -338,7 +341,7 @@ function sSoalan(k, f) {
     const x = gx + (i % 2) * (cw + 40), y = gy + Math.floor(i / 2) * (ch + 16), c = PAL[i % PAL.length], L = wrap(s, cw - 50, 21).slice(0, 5);
     return cut(x - 6, y - 6, cw + 12, ch + 12, 24) + `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="18" fill="${SOFT(c)}" stroke="${c}" stroke-width="3"/><circle cx="${x + 34}" cy="${y + 34}" r="20" fill="${c}"/>` + tx(x + 34, y + 35, i + 1, { fs: 20, w: 700, a: 'middle', mid: true, c: '#fff' }) + lines(x + 25, y + 90 + (4 - L.length) * 7, L, { fs: 21, w: 700, lh: 27 });
   }).join('');
-  return svg(W, H, head(W, 'Kad Soalan', f.strategi + ' · potong ikut garisan', '#8fd3b6') + cards + foot(W, H, f, 'Kad soalan'));
+  return svg(W, H, head(W, 'Kad Soalan', strat(f) + ' · potong ikut garisan', '#8fd3b6') + cards + foot(W, H, f, 'Kad soalan'));
 }
 function sNota(k, f) {
   const W = 1123, H = 794, n = k.nota, isi = n.isi.slice(0, 8), cx = W / 2, cy = 420, rx = 380, ry = 220;
@@ -377,7 +380,7 @@ function sLK(k, f) {
 }
 const KIND = { situasi: ['Gambar situasi', 'Set Induksi', 'land', sSituasi], gambar: ['Kad gambar', '6 kad', 'port', sGambar], kata: ['Kad perkataan', 'kad imbasan', 'land', sKata], roda: ['Roda soalan', 'Langkah 2', 'port', sRoda], soalan: ['Kad soalan', 'Langkah 2', 'port', sSoalan], nota: ['Peta i-Think', 'nota ringkas', 'land', sNota], lk: ['Lembaran kerja', 'PdP terbeza', 'port', sLK] };
 function sheets(k, f) {
-  const ids = ['situasi', 'gambar', 'kata', f.strategi === 'Roda soalan' ? 'roda' : 'soalan', 'nota', 'lk'];
+  const ids = ['situasi', 'gambar', 'kata', roda(f) ? 'roda' : 'soalan', 'nota', 'lk'];
   return ids.map(id => { const [t, sub, o, fn] = KIND[id]; return { id, t, sub, o, svg: fn(k, f) }; });
 }
 
@@ -406,7 +409,7 @@ function slides(k, f) {
   const out = [{ id: 'situasi', t: 'Gambar situasi', html: `<div class="sl-svg">${sheets(k, f)[0].svg.replace(/width="\d+" height="\d+"/, '')}</div>` }];
   k.gambar.forEach((p, i) => { const ph = ofItem(k, i); out.push({ id: i ? '' : 'gambar', t: 'Kad gambar ' + (i + 1), html: ph ? `<div class="sl-card photo" style="--c:${PAL[i % PAL.length]}"><img src="${ph.src}" alt="${esc(p.t)}"><b>${esc(p.t)}</b>${ph.cr !== 'Foto guru' ? `<small>Foto: ${esc(ph.cr)}</small>` : ''}</div>` : `<div class="sl-card" style="--c:${PAL[i % PAL.length]}"><span class="e">${esc(p.e)}</span><b>${esc(p.t)}</b></div>` }); });
   k.kata.item.forEach((w, i) => out.push({ id: i ? '' : 'kata', t: 'Kad perkataan ' + (i + 1), html: `<div class="sl-card word" style="--c:${PAL[(i + 3) % PAL.length]}"><b>${esc(w)}</b></div>` }));
-  if (f.strategi === 'Roda soalan') out.push({ id: 'roda', t: 'Roda soalan', roda: true, html: `<div class="sl-roda"><div class="wl"><div class="wh" id="whl"><svg viewBox="-310 -310 620 620">${wheel(k.soalan.length, 300)}</svg></div><i class="ptr"></i></div><div class="wq"><button class="btn pri" id="spin">Putar roda</button><div id="wans" class="wans"></div></div></div>` });
+  if (roda(f)) out.push({ id: 'roda', t: 'Roda soalan', roda: true, html: `<div class="sl-roda"><div class="wl"><div class="wh" id="whl"><svg viewBox="-310 -310 620 620">${wheel(k.soalan.length, 300)}</svg></div><i class="ptr"></i></div><div class="wq"><button class="btn pri" id="spin">Putar roda</button><div id="wans" class="wans"></div></div></div>` });
   else k.soalan.forEach((q, i) => out.push({ id: i ? '' : 'soalan', t: 'Soalan ' + (i + 1), html: `<div class="sl-card q" style="--c:${PAL[i % PAL.length]}"><span class="n">${i + 1}</span><b>${esc(q)}</b></div>` }));
   out.push({ id: 'nota', t: 'Peta i-Think', html: `<div class="sl-svg">${sNota(k, f).replace(/width="\d+" height="\d+"/, '')}</div>` });
   out.push({ id: 'lk', t: 'Lembaran kerja', html: `<div class="sl-svg port">${sLK(k, f).replace(/width="\d+" height="\d+"/, '')}</div>` });

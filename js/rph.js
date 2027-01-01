@@ -104,8 +104,13 @@ function tpl(f) {
   return d;
 }
 
+const buat = f => { const d = KC.pk.is(f) ? KC.pk.tpl(f, flat) : tpl(f); d.kit = KC.pk.kit(KC.bbm.tpl(f, d), f, d); return d; };
+/* fields the Pendidikan Kesihatan paper shows but the form may leave empty */
+const lengkap = f => { if (KC.pk.is(f)) { if (!f.tema) f.tema = KC.pk.bidang(f); if (!f.tajuk) { const b = KC.pk.topik(f) || KC.topik(f); f.tajuk = b.charAt(0).toUpperCase() + b.slice(1); } } return f; };
+
 /* ---------- Claude ---------- */
 function prompt(f) {
+  if (KC.pk.is(f)) return KC.pk.prompt(f);
   return `Anda guru pakar KSSR dan penulis RPH sekolah rendah Malaysia. Tulis Rancangan Pengajaran Harian (RPH) yang LENGKAP, realistik dan sedia dicetak, dalam Bahasa Melayu baku${/Inggeris/i.test(f.subjek) ? ' (isi pelajaran dan aktiviti boleh dalam Bahasa Inggeris kerana subjek BI)' : ''}.
 
 MAKLUMAT KELAS
@@ -160,7 +165,7 @@ let pane = 'rph', kitGen = null;
 function kitOf(rec) {
   if (!rec.doc.kit) {
     const ex = rec.form.tajuk === EX_FORM.tajuk && String(rec.form.sp).startsWith('5.3.2');
-    rec.doc.kit = ex ? clone(EX_DOC.kit) : KC.bbm.tpl(rec.form, rec.doc);
+    rec.doc.kit = ex ? clone(EX_DOC.kit) : KC.pk.kit(KC.bbm.tpl(rec.form, rec.doc), rec.form, rec.doc);
     if (!S()._contoh) store.save(KEY);
   }
   return rec.doc.kit;
@@ -213,7 +218,9 @@ function kitView(rec) {
 /* ---------- paper ---------- */
 const ed = (k, v, tag = 'span') => `<${tag} contenteditable="true" spellcheck="false" data-k="${k}">${esc(v)}</${tag}>`;
 const list = (k, arr, ordered) => `<${ordered ? 'ol' : 'ul'} data-list="${k}">${(arr.length ? arr : ['']).map((t, i) => `<li>${ed(k + '.' + i, t)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`;
+const H = { toMin, range, hari };
 function paper(rec) {
+  if (rec.doc.pk) return KC.pk.paper(rec, H, kitOf(rec));
   const f = rec.form, d = rec.doc;
   let t = toMin(f.mula); const start = t;
   const rows = d.langkah.map((l, i) => {
@@ -258,6 +265,7 @@ function getRoot(rec, k) { return k[0] === 'f' ? rec.form : rec.doc; }
 
 /* ---------- export ---------- */
 function plain(rec) {
+  if (rec.doc.pk) return KC.pk.plain(rec, H);
   const f = rec.form, d = rec.doc; let t = toMin(f.mula), s = t;
   const L = d.langkah.map(l => { const a = t; t += +l.minit; return `\n${l.nama} (${l.minit} minit) ${range(a, t)}\nIsi: ${l.isi.join('; ')}\nAktiviti:\n${l.aktiviti.map(x => '• ' + x).join('\n')}\nCatatan: ${l.catatan.join('; ')}`; }).join('\n');
   return `RANCANGAN PENGAJARAN HARIAN\nMata Pelajaran: ${f.subjek}\nTahun: ${f.tahun} ${f.kelas}\nBil. Murid: ___/${f.murid}\nTarikh: ${fmtD(f.tarikh)} (${hari(f.tarikh)})\nMasa: ${range(s, t)}\nTema: ${f.tema}\nTajuk: ${f.tajuk}\nKemahiran/Aspek Fokus: ${f.fokus}\nSK: ${f.sk}\nSP: ${f.sp}\nObjektif: ${d.objektif}\nKriteria Kejayaan:\n${d.kriteria.map((x, i) => (i + 1) + '. ' + x).join('\n')}\n${d.sistemBahasa.length ? 'Sistem Bahasa: ' + d.sistemBahasa.join('; ') + '\n' : ''}EMK: ${d.emk.join('; ')}\nStrategi: ${d.strategi.join('; ')}\nBBM: ${d.bbm.map(b => b.perkara + ' (' + b.jumlah + ')').join(', ')}\nPengetahuan Sedia Ada: ${d.psa}\n${L}\n\nRefleksi: ${d.refleksi || ''}`;
@@ -265,7 +273,7 @@ function plain(rec) {
 function htmlDoc(rec) {
   const p = document.createElement('div'); p.innerHTML = paper(rec);
   $$('[contenteditable]', p).forEach(e => e.removeAttribute('contenteditable'));
-  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>${KC.bbm.printCSS}body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}tr{page-break-inside:avoid}}</style></head><body>${p.innerHTML}${KC.bbm.printPages(kitOf(rec), rec.form)}</body></html>`;
+  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>${KC.bbm.printCSS}${rec.doc.pk ? KC.pk.css : ''}body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}tr{page-break-inside:avoid}}</style></head><body>${p.innerHTML}${KC.bbm.printPages(kitOf(rec), rec.form)}</body></html>`;
 }
 /* tiny ZIP writer (stored, no compression) — enough for a .docx */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -285,17 +293,31 @@ function zip(files) {
   [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, size, 4], [16, off, 4], [20, 0, 2]].forEach(([o, v, s]) => s === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
   return new Blob([...parts, ...cen, e], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
 }
+/* 4:3 crop of a photo, as JPEG bytes for Word */
+async function crop(src) {
+  const im = new Image(); im.src = src; await im.decode();
+  const c = document.createElement('canvas'), W = im.naturalWidth, Hh = im.naturalHeight, w = Math.min(W, Hh * 4 / 3), h = w * .75; c.width = 480; c.height = 360;
+  c.getContext('2d').drawImage(im, (W - w) / 2, (Hh - h) / 2, w, h, 0, 0, 480, 360);
+  return new Uint8Array(await (await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85))).arrayBuffer());
+}
 async function docx(rec) {
   const X = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const R = (t, o = {}) => `<w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.c ? `<w:color w:val="${o.c}"/>` : ''}<w:sz w:val="${o.sz || 22}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
   const P = (runs, o = {}) => `<w:p><w:pPr><w:spacing w:before="${o.bf || 0}" w:after="${o.af ?? 40}"/>${o.tabs ? '<w:tabs>' + o.tabs.map(p => `<w:tab w:val="left" w:pos="${p}"/>`).join('') + '</w:tabs>' : ''}${o.ctr ? '<w:jc w:val="center"/>' : ''}${o.ind ? `<w:ind w:left="${o.ind}" w:hanging="${o.h || 0}"/>` : ''}</w:pPr>${runs}</w:p>`;
   const B = (t, ind = 360) => P(R('•\t' + t), { ind, h: 240 });
-  const C = (body, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ''}</w:tcPr>${body || P('')}</w:tc>`;
+  const C = (body, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span ? `<w:gridSpan w:val="${o.span}"/>` : ''}${o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : ''}</w:tcPr>${body || P('')}</w:tc>`;
   const brd = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(s => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('') + '</w:tblBorders>';
   const T = (rows, ws) => `<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a, b) => a + b)}" w:type="dxa"/>${brd}<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows}</w:tbl>`;
   const f = rec.form, d = rec.doc; let t = toMin(f.mula); const s0 = t; d.langkah.forEach(l => t += +l.minit);
+  const body = [], media = [], kit = kitOf(rec); await KC.bbm.prep(kit).catch(() => {});
+  const draw = (n, cx, cy) => `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="BBM ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="bbm${n}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+  if (d.pk) {
+    const shots = {};
+    for (const i of new Set(d.langkah.flatMap(l => l.gi || []))) { const ph = kit.gambar[i] && KC.bbm.ofItem(kit, i); if (ph) try { shots[i] = await crop(ph.src); } catch { } }
+    const pics = (k, gi) => { const g = gi.filter(i => shots[i]); if (!g.length) return ''; const cx = g.length > 1 ? 940000 : 1300000; return P(g.map(i => { const n = media.length + 1; media.push(['word/media/bbm' + n + '.jpg', shots[i]]); return draw(n, cx, Math.round(cx * .75)); }).join(R(' ')), { ctr: true, bf: 60 }) + P(R(g.map(i => kit.gambar[i].t).join('   ·   '), { sz: 16 }), { ctr: true }); };
+    body.push(...KC.pk.docx(rec, { toMin, range, hari }, { P, R, C, T, pics }, kit));
+  } else {
   let n = 8; const H = x => P(R(++n + '. ' + x, { b: true }), { bf: 160 });
-  const body = [];
   body.push(P(R('RANCANGAN PENGAJARAN HARIAN', { b: true, sz: 24 }), { ctr: true, af: 200 }));
   [['Mata Pelajaran', f.subjek], ['Tahun', f.tahun + ' ' + f.kelas], ['Bil. Murid', '___ / ' + f.murid + ' orang'], ['Tarikh', fmtD(f.tarikh)], ['Hari', hari(f.tarikh)], ['Masa', range(s0, t)], ['Tema', f.tema], ['Tajuk', f.tajuk]].forEach(([k, v], i) => body.push(P(R(`${i + 1}.\t${k}\t: ${v}`), { tabs: [420, 2300], ind: 2420, h: 2420 })));
   body.push(H('Kemahiran / Aspek Fokus'), P(R(f.fokus), { ind: 360 }));
@@ -314,19 +336,19 @@ async function docx(rec) {
   const rows = `<w:tr>${C(P(R('PENGURUSAN BILIK DARJAH', { b: true, sz: 20 }), { ctr: true }), W[0])}${C(B('Persediaan murid untuk belajar', 240), W[1])}${C(B('Murid memastikan kelas bersih dan bersedia untuk belajar', 240), W[2])}${C(P(R('Peralatan yang sesuai', { sz: 20 })), W[3])}</w:tr>` + d.langkah.map(l => { const a = tt; tt += +l.minit; return `<w:tr>${C(P(R(l.nama, { b: true, sz: 20 }), { ctr: true }) + P(R('(' + l.minit + ' minit)', { b: true, sz: 20 }), { ctr: true }) + P(R(range(a, tt), { b: true, sz: 20 }), { ctr: true }), W[0])}${C(l.isi.map(x => B(x, 240)).join(''), W[1])}${C(l.aktiviti.map(x => B(x, 240)).join(''), W[2])}${C(l.catatan.map(x => B(x, 240)).join(''), W[3])}</w:tr>`; }).join('');
   body.push(T(hd + rows, W));
   body.push(P(R('Refleksi', { b: true }), { bf: 240 }), P(R(d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran.')), P(R('Ulasan Guru Pembimbing / Pentadbir:', { b: true }), { bf: 200 }), P(R('_______________________________________________________________')), P(R('_______________________________________________________________')));
+  }
   /* Lampiran: BBM suggestions + the BBM pictures as PNG */
-  const kit = kitOf(rec); await KC.bbm.prep(kit).catch(() => {}); const BRK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>', CW = [1500, 2300, 1100, 2400, 2338];
+  const BRK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>', CW = [1500, 2300, 1100, 2400, 2338];
   body.push(BRK, P(R('LAMPIRAN: CADANGAN BAHAN BANTU MENGAJAR', { b: true, sz: 24 }), { ctr: true, af: 200 }),
     T(`<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Langkah', 'BBM', 'Jenis', 'Cara guna', 'Cara sedia'].map((x, i) => C(P(R(x, { c: 'FFFFFF', sz: 18 }), { ctr: true }), CW[i], { fill: '000000' })).join('')}</w:tr>` + kit.cadangan.map(c => `<w:tr>${[c.langkah, c.nama, c.jenis, c.guna, c.sedia].map((x, i) => C(P(R(x, { sz: 18, b: i === 1 })), CW[i])).join('')}</w:tr>`).join(''), CW));
   const cr = KC.bbm.credits(kit);
   if (cr.length) body.push(P(R('Kredit foto (Wikimedia Commons, lesen bebas):', { b: true, sz: 18 }), { bf: 200 }), ...cr.map(([w, c, u]) => P(R(`${w}: ${c}${u ? ' — ' + u : ''}`, { sz: 16 }))));
-  const media = [];
   for (const [i, sh] of KC.bbm.sheets(kit, f).entries()) {
     let bytes; try { bytes = new Uint8Array(await (await KC.bbm.png(sh.svg, 1.6, 'image/jpeg')).arrayBuffer()); } catch { continue; }
     const n = media.length + 1, land = sh.o === 'land', cx = land ? 6120000 : 5600000, cy = Math.round(cx * (land ? 794 / 1123 : 1123 / 794));
     media.push(['word/media/bbm' + n + '.jpg', bytes]);
     body.push(BRK, P(R(`Lampiran BBM ${i + 1}: ${sh.t}`, { b: true }), { af: 120 }),
-      `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="BBM ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="bbm${n}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+      P(draw(n, cx, cy), { ctr: true }));
   }
   const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:lang w:val="ms-MY"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="40" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
@@ -346,6 +368,11 @@ function dskpCard(f) {
   const on = picked(f);
   return `<button type="button" class="dk-open ${on ? 'on' : ''}" id="dskpOpen"><span><b>${on ? esc(f.subjek) + ' · Tahun ' + esc(f.tahun) : 'Pilih SK dan SP dari DSKP'}</b><small>${on ? f.dskp.n + ' SP dipilih. Tekan untuk tukar.' : 'Tekan: Subjek → Tahun → SK → SP'}</small></span><i>${on ? 'Tukar' : 'Pilih'}</i></button>${on ? '<button type="button" class="btn pri dk-now" id="rphNow">Jana RPH sekarang</button>' : ''}`;
 }
+/* Pendidikan Kesihatan has its own activities and is a 30-minute lesson */
+function tukar(f, was, now) {
+  if (was === now) return;
+  if (now) { f.strategi = KC.pk.AUTO; if (+f.tempoh === 60) f.tempoh = 30; } else { f.strategi = STRAT[0]; if (+f.tempoh === 30) f.tempoh = 60; if (f.auto && f.tema === f.auto.tema) f.tema = ''; }
+}
 /* picked standards go into the form; title and focus follow unless the teacher typed their own */
 function usePick(p) {
   const f = readForm(), r = curRec(), auto = f.auto || {}, changed = p.sp !== f.sp;
@@ -354,11 +381,13 @@ function usePick(p) {
   if (!mine('fokus')) f.fokus = p.fokus;
   if (!mine('tema')) f.tema = '';
   if (S()._contoh) f.tarikh = today();
-  Object.assign(f, { subjek: p.subjek, tahun: p.tahun, sk: p.sk, sp: p.sp, dskp: p.dskp, auto: { tajuk: p.tajuk, fokus: p.fokus } });
+  if (KC.pk.is(p)) { if (!mine('tema')) f.tema = p.fokus; auto.tema = p.fokus; }
+  tukar(f, KC.pk.is(f), KC.pk.is(p));
+  Object.assign(f, { subjek: p.subjek, tahun: p.tahun, sk: p.sk, sp: p.sp, dskp: p.dskp, auto: { tajuk: p.tajuk, fokus: p.fokus, ...(KC.pk.is(p) ? { tema: p.fokus } : {}) } });
   save(); KC.rerender(true); KC.toast('SK dan SP dimasukkan. Tekan Jana RPH sekarang.');
 }
 function render(el) {
-  const s = S(), f = s.form, rec = curRec();
+  const s = S(), f = s.form, rec = curRec(), pk = KC.pk.is(f);
   el.innerHTML = `
   <div class="head rv"><div><div class="eyebrow">01 — Bilik RPH</div><h1>SK masuk. <em>RPH siap.</em></h1><p>Pilih subjek, tahun, SK dan SP daripada DSKP. Tak perlu taip. Kota Cikgu menulis RPH lengkap mengikut format sekolah, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang sedia dicetak atau ditayang.</p></div>
    <div class="row"><span class="chip info">${s.recs.length} rekod</span>${s._contoh ? '<span class="chip wait">Contoh: RPH BM Tahun 2 cikgu</span>' : ''}</div></div>
@@ -366,6 +395,7 @@ function render(el) {
    <div class="stack sticky">
     <form class="card rv" id="rphForm" autocomplete="off">
      ${dskpCard(f)}
+     ${pk ? '<p class="pk-nota">Templat khas Pendidikan Kesihatan digunakan untuk RPH ini.</p>' : ''}
      <div class="form">
       <label class="fld full"><span>Mata pelajaran</span><select class="in" id="rf-subjek">${opt(SUBJEK, f.subjek)}</select></label>
       <label class="fld"><span>Tahun</span><select class="in" id="rf-tahun">${opt([1, 2, 3, 4, 5, 6], f.tahun)}</select></label>
@@ -374,13 +404,14 @@ function render(el) {
       <label class="fld"><span>Masa mula</span><input class="in" type="time" id="rf-mula" value="${esc(f.mula)}"></label>
       <label class="fld"><span>Tempoh (minit)</span><select class="in" id="rf-tempoh">${opt([30, 60, 90], f.tempoh)}</select></label>
       <label class="fld"><span>Bilangan murid</span><input class="in" type="number" inputmode="numeric" min="1" id="rf-murid" value="${esc(f.murid)}"></label>
-      <label class="fld full"><span>Tema</span><input class="in" id="rf-tema" value="${esc(f.tema)}"></label>
-      <label class="fld"><span>Tajuk</span><input class="in" id="rf-tajuk" value="${esc(f.tajuk)}"></label>
-      <label class="fld"><span>Kemahiran / aspek fokus</span><input class="in" id="rf-fokus" value="${esc(f.fokus)}"></label>
+      ${pk ? `<label class="fld full"><span>Nama guru</span><input class="in" id="rf-guru" value="${esc(s.guru || f.guru || '')}" placeholder="Tulis sekali sahaja; disimpan dalam peranti ini"></label>` : ''}
+      <label class="fld full"><span>${pk ? 'Bidang' : 'Tema'}</span><input class="in" id="rf-tema" value="${esc(f.tema)}"></label>
+      <label class="fld ${pk ? 'full' : ''}"><span>${pk ? 'Topik' : 'Tajuk'}</span><input class="in" id="rf-tajuk" value="${esc(f.tajuk)}"></label>
+      <label class="fld" ${pk ? 'hidden' : ''}><span>Kemahiran / aspek fokus</span><input class="in" id="rf-fokus" value="${esc(f.fokus)}"></label>
       <label class="fld full"><span>Standard Kandungan (SK)</span><textarea class="in" id="rf-sk" dir="auto" rows="3" placeholder="cth. 5.3 Memahami dan membina ayat mengikut konteks">${esc(f.sk)}</textarea></label>
       <label class="fld full"><span>Standard Pembelajaran (SP)</span><textarea class="in" id="rf-sp" dir="auto" rows="5" placeholder="cth. 5.3.2 Memahami, mengenal pasti dan menggunakan ayat mengikut konteks (iii) ayat majmuk">${esc(f.sp)}</textarea></label>
-      <label class="fld"><span>Strategi Langkah 2</span><select class="in" id="rf-strategi">${opt(STRAT, f.strategi)}</select></label>
-      <label class="fld"><span>Kaedah PBD</span><select class="in" id="rf-pbd">${opt(PBD, f.pbd)}</select></label>
+      <label class="fld ${pk ? 'full' : ''}"><span>${pk ? 'Aktiviti' : 'Strategi'} Langkah 2</span><select class="in" id="rf-strategi">${opt(pk ? KC.pk.STRAT : STRAT, f.strategi)}</select></label>
+      <label class="fld" ${pk ? 'hidden' : ''}><span>Kaedah PBD</span><select class="in" id="rf-pbd">${opt(PBD, f.pbd)}</select></label>
       <label class="fld full"><span>Nota untuk penjana (pilihan)</span><input class="in" id="rf-nota" value="${esc(f.nota)}" placeholder="cth. ramai murid lemah membaca; guna bahan maujud"></label>
      </div>
      <div class="row" style="margin-top:18px">
@@ -403,6 +434,7 @@ function render(el) {
    </div>
   </div>`;
   bind(el);
+  if (rec && rec.doc.pk && pane === 'rph') KC.bbm.prep(kitOf(rec)).then(() => { const p = $('#paper'); p && curRec() === rec && KC.pk.fill(p, kitOf(rec)); });
   if (rec && pane === 'bbm') KC.bbm.prep(kitOf(rec)).then(ch => { if (ch && pane === 'bbm' && $('#kitWrap')) KC.rerender(true); });
 }
 
@@ -410,6 +442,7 @@ function readForm() {
   const g = id => $('#rf-' + id).value;
   const f = S().form;
   ['subjek', 'tahun', 'kelas', 'tarikh', 'mula', 'tempoh', 'murid', 'tema', 'tajuk', 'fokus', 'sk', 'sp', 'strategi', 'pbd', 'nota'].forEach(k => f[k] = g(k));
+  const gu = $('#rf-guru'); if (gu) S().guru = f.guru = gu.value.trim();
   f.tempoh = +f.tempoh || 60; f.murid = Math.max(1, +f.murid || 30);
   return f;
 }
@@ -442,24 +475,23 @@ async function runAI() {
       modelTier: 'default', cache: false, signal: gen.ctl.signal,
       onText: ({ text }) => { bump(text.includes('"langkah"') ? (((text.match(/"nama"/g) || []).length >= 4) ? 3 : 2) : 1); }
     });
-    const doc = norm(d, f);
+    lengkap(f); const b0 = KC.pk.is(f) ? { ...d, objektif: '-' } : d, doc = KC.pk.is(f) ? KC.pk.norm(d, f, norm(b0, f), flat) : norm(d, f);
     progress(4);
-    try { doc.kit = KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(f, doc), { modelTier: 'default', cache: false, signal: gen.ctl.signal }), f, doc); }
-    catch (e) { if (e && e.code === 'cancelled') throw e; doc.kit = KC.bbm.tpl(f, doc); }
+    try { doc.kit = KC.pk.kit(KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(f, doc), { modelTier: 'default', cache: false, signal: gen.ctl.signal }), f, doc), f, doc); }
+    catch (e) { if (e && e.code === 'cancelled') throw e; doc.kit = KC.pk.kit(KC.bbm.tpl(f, doc), f, doc); }
     progress(5, true);
     addRec(f, doc, true);
     KC.toast('RPH dan Kit BBM siap. Buka tab Kit BBM untuk gambar.');
   } catch (e) {
     const c = e && e.code;
-    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared') { sampleFn = null; const d = tpl(f); d.kit = KC.bbm.tpl(f, d); addRec(f, d, false); }
+    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'capability_disabled' || c === 'capability_removed' || c === 'not_declared') { sampleFn = null; lengkap(f); addRec(f, buat(f), false); }
     KC.toast(ERR[c] || 'Penjanaan terganggu. Cuba sekali lagi.');
   } finally { clearTimeout(tm); gen = null; KC.rerender(); requestAnimationFrame(() => $('#paper')?.classList.add('muncul')); }
 }
 function runTpl() {
   const f = readForm();
   if (!f.sk.trim() && !f.sp.trim() && !f.tajuk.trim()) { KC.toast('Isi sekurang-kurangnya SP atau tajuk.'); return; }
-  const d = tpl(f); d.kit = KC.bbm.tpl(f, d);
-  addRec(f, d, false); KC.rerender();
+  lengkap(f); addRec(f, buat(f), false); KC.rerender();
   requestAnimationFrame(() => $('#paper')?.classList.add('muncul'));
   KC.toast('RPH dan Kit BBM siap. Sunting terus pada kertas.');
 }
@@ -469,14 +501,18 @@ async function runKit() {
   const r = curRec(); if (!r || !sampleFn || kitGen) return;
   kitGen = { ctl: new AbortController() }; KC.rerender(true);
   const g = $('.kit-gal'); g && g.classList.add('busy');
-  try { r.doc.kit = KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(r.form, r.doc), { modelTier: 'default', cache: false, signal: kitGen.ctl.signal }), r.form, r.doc); save(); KC.toast('Kit BBM baharu siap.'); }
+  try { r.doc.kit = KC.pk.kit(KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(r.form, r.doc), { modelTier: 'default', cache: false, signal: kitGen.ctl.signal }), r.form, r.doc), r.form, r.doc); save(); KC.toast('Kit BBM baharu siap.'); }
   catch (e) { KC.toast(ERR[e && e.code] || 'Kit BBM tidak dapat dijana. Templat dikekalkan.'); }
   finally { kitGen = null; KC.rerender(true); }
 }
 function bind(el) {
   const form = $('#rphForm', el);
   form.onsubmit = e => { e.preventDefault(); runAI(); };
-  form.oninput = () => { readForm(); clearTimeout(editT); editT = setTimeout(save, 600); };
+  form.oninput = e => {
+    const was = KC.pk.is(S().form), f = readForm(), now = KC.pk.is(f);
+    if (e.target.id === 'rf-subjek' && was !== now) { tukar(f, was, now); save(); KC.rerender(true); $('#rf-subjek')?.focus({ preventScroll: true }); return; }
+ clearTimeout(editT); editT = setTimeout(save, 600);
+  };
   $('#dskpOpen', el).onclick = () => KC.dskp.open(readForm(), usePick);
   const nw = $('#rphNow', el); if (nw) nw.onclick = () => sampleFn ? runAI() : runTpl();
   const tb = $('#rphTpl', el); if (tb) tb.onclick = runTpl;
@@ -522,13 +558,14 @@ function bind(el) {
     if (/\.minit$/.test(k)) v = Math.max(1, Math.round(num(v)) || 1);
     if (k === 'f.murid') v = Math.max(1, Math.round(num(v)) || 1);
     setPath(getRoot(r, k), k.slice(2), v);
-    if (k[0] === 'f') { const fk = k.slice(2); if (fk in S().form) S().form[fk] = v; }
+    if (k[0] === 'f') { const fk = k.slice(2); if (fk in S().form) S().form[fk] = v; if (fk === 'guru') { S().guru = v; const g = $('#rf-guru'); if (g) g.value = v; } }
     clearTimeout(editT); editT = setTimeout(save, 700);
   });
   p.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.k; if (k && /\.minit$|f\.murid/.test(k)) { save(); KC.rerender(); } });
   p.addEventListener('keydown', e => {
     const t = e.target, k = t.dataset && t.dataset.k; if (!k) return;
-    const li = t.closest('li'), ul = li && li.parentElement;
+    if (t.classList.contains('gl')) return; // reflection space: free text, Enter makes a new line
+    const li = t.closest('[data-list] > li'), ul = li && li.parentElement;
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (!ul) { t.blur(); return; }

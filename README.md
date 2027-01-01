@@ -31,6 +31,12 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - Di luar Claude, data disimpan dalam pelayar peranti anda (localStorage) dan RPH dijana dengan penjana templat. Penjanaan RPH dengan AI Claude dan simpanan akaun hanya tersedia dalam versi artifak claude.ai.
 - Harga pasaran untuk perancangan sahaja, bukan nasihat pelaburan. Harga FCPO tertunda kira-kira 15 minit.
 
+## Templat Pendidikan Kesihatan
+
+- Pilih subjek **Pendidikan Kesihatan** dan RPH dijana dalam templat khasnya: jadual maklumat empat lajur, Nilai Moral dan Kemahiran Insaniah, EMK, KBAT, KBKK, objektif Kognitif / Psikomotor / Afektif, jadual Langkah / Isi Pelajaran (bergambar) / Fokus / Catatan, serta ruang ulasan dan refleksi. Subjek lain kekal menggunakan templat biasa.
+- Kandungan (soalan, jangkaan jawapan, isi penting, situasi, kosa kata) tersedia untuk semua 60 SK Pendidikan Kesihatan Tahun 1–6 dalam `js/pk.js`.
+- Nama guru ditaip sekali dalam borang dan disimpan dalam peranti sahaja.
+
 ## DSKP Tahun 1–6
 
 - Dalam Bilik RPH, tekan **Pilih SK dan SP dari DSKP**: Subjek → Tahun → SK → SP (boleh pilih beberapa SP, atau hanya butiran (i), (ii) tertentu). Tak perlu taip.
