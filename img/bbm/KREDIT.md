@@ -105,3 +105,7 @@ Semua foto daripada Wikimedia Commons dengan lesen bebas. Fail diperkecil kepada
 | ulat | Didier Descouens | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Chenille_de_Grand_porte_queue_(macaon).jpg |
 | warisan | Chongkian | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:A_Famosa_Fortress.JPG |
 | warna | Dietmar Rabich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Buntstifte_--_2021_--_9156.jpg |
+
+## Praktikum
+
+Foto muka depan contoh (`img/praktikum/kelas.jpg`): Liz, [Elementary classroom in Alaska](https://commons.wikimedia.org/wiki/File:Elementary_classroom_in_Alaska.jpg), CC BY 2.0, dikecilkan dan dipangkas. Diganti oleh foto sekolah cikgu apabila dimuat naik.

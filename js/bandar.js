@@ -18,13 +18,15 @@ function artRph() {
   </div>`;
 }
 function artPrak(pr) {
-  const p = pr && pr.n ? pr.siap / pr.n * 100 : 0;
-  return `<div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 80% 20%,rgba(147,220,182,.42),transparent 70%),radial-gradient(60% 60% at 0% 100%,rgba(255,211,161,.3),transparent 70%),#241e25">
-   ${[['#cfe6c0', 9, 30, .55], ['#f3cf8a', 3, 24, .8]].map(([c, r, l, o]) => `<div style="position:absolute;left:${l}%;top:15%;width:min(230px,58%);aspect-ratio:.71;background:${c};border-radius:5px;transform:rotate(${r}deg);opacity:${o}"></div>`).join('')}
-   <div style="position:absolute;left:18%;top:13%;width:min(230px,58%);aspect-ratio:.71;background:#fbfaf3;border-radius:5px;transform:rotate(-4deg);box-shadow:0 30px 60px -20px #000;overflow:hidden">
-    <div style="position:absolute;right:-16%;top:-9%;width:58%;aspect-ratio:1.5;border-radius:0 0 0 100%;background:#0f6b41"></div><div style="position:absolute;left:-14%;bottom:-12%;width:92%;aspect-ratio:2.1;border-radius:0 100% 0 0;background:linear-gradient(100deg,#0b4f33,#4f9a2f 60%,#c9d52f)"></div>
-    <div style="position:absolute;right:-14%;top:36%;width:72%;aspect-ratio:1;border-radius:50%;background:#0f6b41;display:grid;place-items:center;color:#ffc914;font:800 clamp(20px,2.6vw,34px)/1 var(--disp);padding-right:14%">A–G</div></div>
-   <div style="position:absolute;right:7%;bottom:8%;width:64px;height:64px;border-radius:50%;background:conic-gradient(#93dcb6 ${p}%,rgba(255,235,248,.16) 0);display:grid;place-items:center"><div class="mono" style="width:50px;height:50px;border-radius:50%;background:#241e25;display:grid;place-items:center;font-size:13px">${fmt(p, 0)}%</div></div></div>`;
+  const p = pr && pr.n ? pr.siap / pr.n * 100 : 0, kad = (l, r, x) => `<div style="position:absolute;left:${l}%;top:13%;width:min(230px,58%);aspect-ratio:.71;border-radius:4px;transform:rotate(${r}deg);overflow:hidden;${x}">`, pita = (x, y, r, c) => `<rect x="${x}" y="${y}" width="34" height="9" transform="rotate(${r} ${x + 17} ${y + 4})" fill="${c}" opacity=".9"/>`;
+  return `<div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 80% 20%,rgba(255,210,63,.3),transparent 70%),radial-gradient(60% 60% at 0% 100%,rgba(87,184,165,.34),transparent 70%),#2a1c22">
+   ${kad(33, 9, 'background:#57b8a5;opacity:.8')}</div>${kad(25, 3, 'background:#ffd23f')}</div>
+   ${kad(17, -4, 'background:#c9a577;box-shadow:0 30px 60px -20px #000')}
+    <div style="position:absolute;inset:0 0 37%;background:radial-gradient(circle,rgba(255,255,255,.3) 1.6px,transparent 2px) 0 0/11px 11px,#e4572e"></div>
+    <div style="position:absolute;left:12%;top:8%;width:76%;padding:3.5% 3.5% 11%;background:#fff;transform:rotate(-3deg);box-shadow:0 8px 18px -6px rgba(0,0,0,.5)"><img src="img/praktikum/kelas.jpg" alt="" loading="lazy" style="display:block;width:100%;aspect-ratio:1.38;object-fit:cover"></div>
+    <svg viewBox="0 0 142 200" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M12 138l9-2 8 2 12-3 9 2 14-2 11 3 12-3 13 2 11-2 10 3 10-1 1 12-2 10 2 12-1 12-10 1-12-2-11 2-14-1-12 2-13-2-12 2-11-2-12 1-11-2-2-12 2-11-2-12z" fill="#fffdf6"/><path d="M14 152H128M14 164H128M14 176H128" stroke="#3c6eaa" stroke-opacity=".25"/>${pita(12, 15, -38, '#ffd23f')}${pita(98, 12, 34, '#57b8a5')}</svg>
+    <b style="position:absolute;left:13%;bottom:13%;color:#22303c;font:400 clamp(16px,2vw,26px)/1 KCMarker,cursive;transform:rotate(-2deg)">Fail A–G</b></div>
+   <div style="position:absolute;right:7%;bottom:8%;width:64px;height:64px;border-radius:50%;background:conic-gradient(#ffd23f ${p}%,rgba(255,235,248,.16) 0);display:grid;place-items:center"><div class="mono" style="width:50px;height:50px;border-radius:50%;background:#2a1c22;display:grid;place-items:center;font-size:13px">${fmt(p, 0)}%</div></div></div>`;
 }
 function artPlan(pl) {
   const cols = [['Untuk dibuat', 4, 'var(--gold)'], ['Sedang', 2, 'var(--acc)'], ['Selesai', 3, 'var(--up)']];

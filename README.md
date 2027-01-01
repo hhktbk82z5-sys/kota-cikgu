@@ -63,9 +63,11 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 
 ## Praktikum
 
-- **Profil** diisi sekali: nama, sekolah, pensyarah, tarikh mula dan cuti. Minggu praktikum, biodata dan kaki helaian ikut secara automatik.
-- **Jurnal mingguan:** pilih isu, tanda perkara yang benar-benar berlaku, tekan *Bina draf*, kemudian sunting. Tajuk bahagian boleh ditukar mengikut format pensyarah. Muat turun sebagai PDF atau Word. Tindakan susulan terus masuk ke F03.
-- **Fail A–G:** 26 perkara dengan pelan bilik darjah, kod QR DSKP, jadual, borang, kehadiran, gambar dan PDF yang dimuat naik. Pratonton A4 dipaparkan semasa menaip.
-- **Muat turun:** satu PDF lengkap dengan muka depan, kandungan dan muka pembahagi, atau satu bahagian sahaja.
-- Gambar disimpan dalam pelayar peranti itu sahaja (IndexedDB). Guna **Simpan sandaran** sebelum menukar peranti. Fail sandaran mengandungi maklumat peribadi, jadi jangan letak dalam repo ini.
-- Pustaka: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) dan [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0).
+- **Letak buku pengurusan sekali:** PDF atau gambar. Peta, carta organisasi, takwim, senarai guru dan peraturan dicari, disemak oleh cikgu, kemudian dimasukkan ke helaian yang betul. Muka surat imbasan dibaca dengan OCR. Semuanya berlaku dalam pelayar; buku tidak dihantar ke mana-mana.
+- Nombor kad pengenalan dan telefon yang dikesan ditutup secara automatik. Alat *Tutup maklumat* menutup bahagian lain.
+- **Sunting terus pada helaian:** tekan teks, baris atau gambar untuk menukarnya.
+- **Reka bentuk Skrap** dengan lima pilihan warna. Gambar sekolah sendiri boleh dijadikan muka depan.
+- **Jurnal mingguan:** pilih isu, tanda perkara yang benar-benar berlaku, tekan *Bina draf*, kemudian sunting. Muat turun sebagai PDF atau Word. Tindakan susulan terus masuk ke F03.
+- **Muat turun:** satu PDF lengkap bernombor, satu bahagian, atau satu helaian.
+- Gambar dan halaman buku disimpan dalam pelayar peranti itu sahaja (IndexedDB). Guna **Simpan sandaran** sebelum menukar peranti. Fail sandaran mengandungi maklumat peribadi, jadi jangan letak dalam repo ini.
+- Pustaka: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), [PDF.js](https://github.com/mozilla/pdf.js) dan [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0). Fon tajuk: Permanent Marker (Apache 2.0).

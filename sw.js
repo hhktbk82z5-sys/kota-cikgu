@@ -1,9 +1,9 @@
 /* Kota Cikgu service worker: works offline once opened.
    App shell: cache first, refreshed in the background. Market data: network first, cached copy offline. */
-const V = 'kc-202701010918';
+const V = 'kc-202701011006';
 const SHELL = ['./', 'index.html', 'manifest.json',
-  'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/bbm.js', 'js/dskp.js', 'js/buku.js', 'js/bm.js', 'js/pk.js', 'js/rph.js', 'js/lib/qrcode.js', 'js/praktikum-data.js', 'js/praktikum-pdf.js', 'js/praktikum.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/pwa.js',
-  'img/bbm/index.json', 'data/saham.json', 'data/fcpo.json', 'data/fcpo_hist.json',
+  'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/bbm.js', 'js/dskp.js', 'js/buku.js', 'js/bm.js', 'js/pk.js', 'js/rph.js', 'js/lib/qrcode.js', 'js/praktikum-data.js', 'js/praktikum-pdf.js', 'js/praktikum-buku.js', 'js/praktikum.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/pwa.js',
+  'img/bbm/index.json', 'img/praktikum/kelas.jpg', 'data/saham.json', 'data/fcpo.json', 'data/fcpo_hist.json',
   ...['bm', 'bi', 'mt', 'sn', 'am', 'pi', 'pm', 'sj', 'rb', 'pj', 'sv', 'mz', 'ba', 'bc', 'bt'].map(k => `data/dskp/${k}.json`),
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
@@ -21,6 +21,7 @@ const fresh = async req => { // network first (market data)
 };
 const stale = async (req, e) => { // cache first, update behind
   const c = await caches.open(V), hit = await c.match(req, { ignoreSearch: true });
+  if (hit && req.url.includes('/js/lib/')) return hit; // large libraries only change with a new version
   const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => null);
   if (hit) { e.waitUntil(net); return hit; }
   return (await net) || (req.mode === 'navigate' ? c.match('index.html') : Response.error());

@@ -101,14 +101,14 @@ KC.toast = (msg, ms = 2600) => {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms);
 };
 KC.modal = ({ title, body = '', actions = [], onOpen }) => {
-  const m = $('#modal'), b = $('#mbox'); b.className = 'box';
+  const m = $('#modal'), b = $('#mbox'); b.className = 'box'; b.onclick = b.oninput = b.onchange = null;
   b.innerHTML = `<h2 style="margin-bottom:12px">${esc(title)}</h2><div class="mb">${body}</div><div class="row" style="justify-content:flex-end;margin-top:20px">${actions.map((a, i) => `<button class="btn ${a.pri ? 'pri' : ''} ${a.dang ? 'dang' : ''}" data-i="${i}">${esc(a.label)}</button>`).join('')}</div>`;
   m.classList.add('on');
   const close = () => m.classList.remove('on');
   $$('[data-i]', b).forEach(btn => btn.onclick = () => { const a = actions[+btn.dataset.i]; if (!a.fn || a.fn(b) !== false) close(); });
   m.onclick = e => { if (e.target === m) close(); };
   onOpen && onOpen(b);
-  setTimeout(() => (b.querySelector('input,select,textarea') || b.querySelector('.btn'))?.focus(), 60);
+  setTimeout(() => (b.querySelector('input,select,textarea') || b.querySelector('.btn'))?.focus({ preventScroll: !b.querySelector('input,select,textarea') }), 60);
   return close;
 };
 /* "1.2.3 teks\n(i) ...\n1.2.4 teks" → [{code, text}] */
