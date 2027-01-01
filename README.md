@@ -43,6 +43,12 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - `data/dskp/*.json` mengandungi SK dan SP 15 dokumen mata pelajaran (4,790 SP), versi Sekolah Kebangsaan: KSSR (Semakan 2017) Tahun 1–6 dan Kurikulum 2027 Tahun 1 (Bahasa Melayu, Bahasa Inggeris, Matematik, Alam dan Manusia, Pendidikan Jasmani).
 - Sumber: Bahagian Pembangunan Kurikulum, Kementerian Pendidikan Malaysia. Pendidikan Islam ditransliterasi daripada tulisan Jawi; semak ejaan dengan DSKP asal.
 
+## Buku teks (Bahasa Melayu dan Pendidikan Kesihatan)
+
+- `js/buku.js` ialah indeks buku teks KPM Tahun 1–5 (KSSR Semakan): unit, tema, tajuk, muka surat, SP yang diajar, perkataan dan muka surat Buku Aktiviti (BM Tahun 1–3). Selepas SP dipilih, halaman yang mengajar SP itu dipilih automatik dan boleh ditukar dalam borang.
+- RPH menggunakan tema dan tajuk buku, Langkah 1 membuka halaman itu, dan BBM menyebut muka suratnya. Pilih **Tanpa buku teks** jika tidak mahu.
+- Kandungan buku (petikan, gambar, PDF) tidak disimpan di sini kerana hak cipta KPM. Tahun 6 dan Bahasa Melayu Tahun 1 (Kurikulum 2027) belum ada dalam indeks.
+
 ## Foto BBM
 
 - `img/bbm/` ialah pustaka 101 foto sebenar daripada Wikimedia Commons (lesen bebas). Kredit setiap foto ada dalam `img/bbm/KREDIT.md` dan dicetak bersama lampiran BBM.

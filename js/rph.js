@@ -105,9 +105,10 @@ function tpl(f) {
 }
 
 const kitBaru = (f, d) => KC.bm.is(f) ? KC.bm.kit(KC.bbm.tpl(f, d), f) : KC.pk.kit(KC.bbm.tpl(f, d), f, d);
-const buat = f => { const d = KC.pk.is(f) ? KC.pk.tpl(f, flat) : KC.bm.is(f) ? KC.bm.tpl(f, tpl({ ...f, tajuk: KC.bm.topik(f) }), fit) : tpl(f); d.kit = kitBaru(f, d); return d; };
+const spBuku = f => KC.bm.is(f) ? KC.buku.sp(f) : f.sp;
+const buat = f => { const d = KC.pk.is(f) ? KC.pk.tpl(f, flat) : KC.bm.is(f) ? KC.bm.tpl(f, tpl({ ...f, sp: spBuku(f), tajuk: KC.bm.topik(f) }), fit) : tpl(f); d.kit = kitBaru(f, d); return d; };
 /* fields the Pendidikan Kesihatan paper shows but the form may leave empty */
-const lengkap = f => { if (KC.bm.is(f)) return KC.bm.lengkap(f); if (KC.pk.is(f)) { if (!f.tema) f.tema = KC.pk.bidang(f); if (!f.tajuk) { const b = KC.pk.topik(f) || KC.topik(f); f.tajuk = b.charAt(0).toUpperCase() + b.slice(1); } } return f; };
+const lengkap = f => { if (KC.bm.is(f)) return KC.bm.lengkap(f); if (KC.pk.is(f)) { if (!f.tema) f.tema = KC.pk.bidang(f); KC.buku.isiBorang(f); if (!f.tajuk) { const b = KC.pk.topik(f) || KC.topik(f); f.tajuk = b.charAt(0).toUpperCase() + b.slice(1); } } return f; };
 
 /* ---------- Claude ---------- */
 function prompt(f) {
@@ -122,14 +123,14 @@ Tempoh: ${f.tempoh} minit
 Tema: ${f.tema || '-'}
 Tajuk: ${f.tajuk || '-'}
 Kemahiran/aspek fokus: ${f.fokus || '-'}
-Standard Kandungan: ${f.sk}
+${KC.bm.is(f) ? `Rujukan buku teks: ${KC.buku.teks(f) || '-'}\n` : ''}Standard Kandungan: ${f.sk}
 Standard Pembelajaran: ${f.sp}
 Strategi/aktiviti utama yang guru mahu: ${f.strategi}
 Kaedah PBD: ${f.pbd}
 Catatan guru: ${f.nota || '-'}
 
 PERATURAN
-- Langkah mesti tepat lima: "Set Induksi", "Langkah 1", "Langkah 2", "Langkah 3", "Penutup". Jumlah minit = ${f.tempoh}.
+${KC.bm.is(f) && KC.buku.of(f) ? `- RPH mesti selaras dengan halaman buku teks di atas: guna tajuk dan kosa kata halaman itu, Langkah 1 bermula dengan "Murid membuka buku teks muka surat ...", dan BBM menyebut "${KC.buku.of(f).bbm}". Jangan petik ayat daripada buku atau reka kandungan halaman.\n` : ''}- Langkah mesti tepat lima: "Set Induksi", "Langkah 1", "Langkah 2", "Langkah 3", "Penutup". Jumlah minit = ${f.tempoh}.
 - Langkah 2 menggunakan strategi "${f.strategi}". Langkah 3 ialah latihan/PBD dengan aktiviti terbeza (bimbingan, pengukuhan, pengayaan).
 - "isi" Set Induksi: butir 1 = nama aktiviti yang menarik (cth. "Suluh apa itu?"), butir 2 = "Soalan guru: (i) ... (ii) ...", butir 3 = "Jangkaan jawapan: (i) ... (ii) ...".
 - Nama BBM pendek dan dipisahkan dengan koma, kerana gambar setiap BBM dilukis automatik. Pilih daripada: Kadbod "Suluh apa itu?", Kotak misteri, Gambar situasi, Kad gambar, Kad perkataan, Kad huruf, Carta ayat, Kad nota ringkas, Peta i-Think, Petikan, Buku teks, Roda soalan, Baju soalan, Kad soalan, Papan putih mini, Pen marker, Kertas mahjung, Nota lekat, Skrip ringkas, Prop ringkas, Kuiz digital, Rakaman, Lembaran kerja.
@@ -407,6 +408,7 @@ function tukar(f, was, now) {
   if (now) { f.strategi = KC.pk.AUTO; if (+f.tempoh === 60) f.tempoh = 30; } else { f.strategi = STRAT[0]; if (+f.tempoh === 30) f.tempoh = 60; if (f.auto && f.tema === f.auto.tema) f.tema = ''; }
 }
 /* picked standards go into the form; title and focus follow unless the teacher typed their own */
+const guna = f => new Set(S().recs.filter(r => r.form.subjek === f.subjek && String(r.form.tahun) === String(f.tahun) && r.form.kelas === f.kelas).map(r => r.form.buku));
 function usePick(p) {
   const f = readForm(), r = curRec(), auto = f.auto || {}, changed = p.sp !== f.sp;
   const mine = k => f[k] && f[k] !== auto[k] && !(changed && r && r.form[k] === f[k]);
@@ -417,10 +419,12 @@ function usePick(p) {
   if (KC.pk.is(p)) { if (!mine('tema')) f.tema = p.fokus; auto.tema = p.fokus; }
   tukar(f, KC.pk.is(f), KC.pk.is(p));
   Object.assign(f, { subjek: p.subjek, tahun: p.tahun, sk: p.sk, sp: p.sp, dskp: p.dskp, auto: { tajuk: p.tajuk, fokus: p.fokus, ...(KC.pk.is(p) ? { tema: p.fokus } : {}) } });
+  delete f.bukuK; KC.buku.sync(f, guna(f)); KC.buku.isiBorang(f);
   save(); KC.rerender(true); KC.toast('SK dan SP dimasukkan. Tekan Jana RPH sekarang.');
 }
 function render(el) {
   const s = S(), f = s.form, rec = curRec(), pk = KC.pk.is(f);
+  KC.buku.sync(f, guna(f));
   el.innerHTML = `
   <div class="head rv"><div><div class="eyebrow">01 — Bilik RPH</div><h1>SK masuk. <em>RPH siap.</em></h1><p>Pilih subjek, tahun, SK dan SP daripada DSKP. Tak perlu taip. Kota Cikgu menulis RPH lengkap mengikut format sekolah, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang sedia dicetak atau ditayang.</p></div>
    <div class="row"><span class="chip info">${s.recs.length} rekod</span>${s._contoh ? '<span class="chip wait">Contoh: RPH BM Tahun 2 cikgu</span>' : ''}</div></div>
@@ -428,6 +432,7 @@ function render(el) {
    <div class="stack sticky">
     <form class="card rv" id="rphForm" autocomplete="off">
      ${dskpCard(f)}
+     ${KC.buku.kotak(f)}
      ${pk ? '<p class="pk-nota">Templat khas Pendidikan Kesihatan digunakan untuk RPH ini.</p>' : ''}
      <div class="form">
       <label class="fld full"><span>Mata pelajaran</span><select class="in" id="rf-subjek">${opt(SUBJEK, f.subjek)}</select></label>
@@ -471,10 +476,18 @@ function render(el) {
   if (rec && pane === 'bbm') KC.bbm.prep(kitOf(rec)).then(ch => { if (ch && pane === 'bbm' && $('#kitWrap')) KC.rerender(true); });
 }
 
+/* redraw only the textbook box, so a tap on another button is never lost */
+function bukuBaru(f) {
+  KC.buku.sync(f, guna(f));
+  const el = $('#bukuBox'), h = KC.buku.kotak(f), op = $('#dskpOpen'), fk = document.activeElement?.id === 'rf-buku';
+  if (el) { if (h) el.outerHTML = h; else el.remove(); } else if (h && op) (($('#rphNow')) || op).insertAdjacentHTML('afterend', h);
+  if (fk) $('#rf-buku')?.focus({ preventScroll: true });
+}
 function readForm() {
   const g = id => $('#rf-' + id).value;
   const f = S().form;
   ['subjek', 'tahun', 'kelas', 'tarikh', 'mula', 'tempoh', 'murid', 'tema', 'tajuk', 'fokus', 'sk', 'sp', 'strategi', 'pbd', 'nota'].forEach(k => f[k] = g(k));
+  const bk = $('#rf-buku'); if (bk) f.buku = bk.value;
   const gu = $('#rf-guru'); if (gu) S().guru = f.guru = gu.value.trim();
   f.tempoh = +f.tempoh || 60; f.murid = Math.max(1, +f.murid || 30);
   return f;
@@ -544,7 +557,10 @@ function bind(el) {
   form.oninput = e => {
     const was = KC.pk.is(S().form), f = readForm(), now = KC.pk.is(f);
     if (e.target.id === 'rf-subjek' && was !== now) { tukar(f, was, now); save(); KC.rerender(true); $('#rf-subjek')?.focus({ preventScroll: true }); return; }
- clearTimeout(editT); editT = setTimeout(save, 600);
+    const id = e.target.id;
+    if (id === 'rf-buku') { KC.buku.isiBorang(f); $('#rf-tajuk').value = f.tajuk; $('#rf-tema').value = f.tema; }
+    if (/^rf-(buku|subjek|tahun|sp)$/.test(id)) bukuBaru(f);
+    clearTimeout(editT); editT = setTimeout(save, 600);
   };
   $('#dskpOpen', el).onclick = () => KC.dskp.open(readForm(), usePick);
   const nw = $('#rphNow', el); if (nw) nw.onclick = () => sampleFn ? runAI() : runTpl();
