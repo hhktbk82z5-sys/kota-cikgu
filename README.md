@@ -55,6 +55,14 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - Di laman penuh (GitHub Pages / aplikasi yang dipasang), perkataan yang tiada dalam pustaka dicari terus dari Wikipedia Melayu, dan butang **Cari foto** membuka carian Wikimedia Commons.
 - Butang **Muat naik** menggunakan foto cikgu sendiri (boleh terus dari kamera telefon). Foto ini disimpan dalam peranti itu sahaja.
 
+## Set induksi, aktiviti dan BBM yang sepadan
+
+- Setiap RPH memilih satu daripada 18 teknik set induksi (siapa saya, mitos atau fakta, cantum gambar, kotak misteri, cikgu tersilap, dua betul satu salah, pantun pembuka dan lain-lain) dan aktiviti kumpulan yang sesuai dengan SP. Teknik yang baru digunakan tidak diulang dalam RPH berikutnya.
+- Langkah 1 mengikut "saya buat, kita buat, kamu buat"; Penutup menggunakan tiket keluar.
+- **Cuba yang lain** pada RPH yang siap menukar set induksi atau aktiviti sahaja. Suntingan cikgu pada bahagian lain kekal, dan **Kembalikan** membatalkan pertukaran terakhir.
+- Kit BBM melukis bahan yang sepadan: kad klu, puzzle, kad betul / salah, kad padan, kad peranan, ayat gergasi, kad situasi, pinggan sihat dan token, tag nama, tiket keluar. Tayangan kelas membuka jawapan satu demi satu dan mempunyai pemasa.
+- Kandungan teknik ada dalam `js/pdpc.js`.
+
 ## RPH Bahasa Melayu bergambar
 
 - Foto sebenar terus di bawah "Isi Pelajaran", dan satu gambar bagi setiap BBM yang dinamakan dalam "Catatan" (kad perkataan, carta ayat, roda soalan, baju soalan, lembaran kerja dan lain-lain). Gambar ikut nama BBM: tukar nama, gambar bertukar.

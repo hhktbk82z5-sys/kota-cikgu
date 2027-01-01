@@ -43,6 +43,29 @@ const STOP = new Set('dan yang untuk dengan dalam pada atau serta oleh ini itu k
 
 /* BBM catalogue: how to use / prepare common teaching aids */
 const CAT = [
+  [/lampu suluh/, 'Maujud', 'Wakil murid menyuluh kadbod untuk mencari perkataan tersembunyi.', 'Guna lampu suluh telefon jika tiada lampu suluh.', ''],
+  [/kad klu/, 'Grafik', 'Baca satu klu, beri masa 10 saat untuk meneka, kemudian baca klu seterusnya.', 'Cetak dan potong tiga kad klu, atau tayang satu demi satu dengan butang Tayang.', 'klu'],
+  [/puzzle/, 'Grafik', 'Setiap kumpulan mencantum enam kepingan gambar dalam masa satu minit.', 'Cetak enam salinan, potong ikut garisan dan masukkan dalam sampul.', 'puzzle'],
+  [/mitos|dua betul|tersilap/, 'Grafik', 'Tampal di papan putih; murid memilih jawapan dahulu, kemudian memberikan sebab.', 'Cetak dan potong. Simpan kunci jawapan di bahagian bawah untuk guru.', 'bs'],
+  [/kad betul/, 'Grafik', 'Murid mengangkat kad serentak supaya guru dapat melihat jawapan seluruh kelas.', 'Cetak di atas kertas hijau dan merah, satu set bagi setiap murid.', 'bs'],
+  [/ganjil|bisikan|rahsia|tanpa suara/, 'Grafik', 'Guna semasa set induksi; pastikan murid meneka sendiri sebelum jawapan dibuka.', 'Cetak pada kad manila dan potong ikut garisan.', 'siKad'],
+  [/pantun pembuka/, 'Grafik', 'Tunjukkan dua baris pembayang dahulu, kemudian buka dua baris maksud.', 'Cetak A3 dan lipat bahagian maksud ke belakang.', 'pantun'],
+  [/^tag nama/, 'Maujud', 'Guru memakai tag nama dan bercakap mengikut watak.', 'Cetak, laminasi dan ikat dengan reben atau pin baju.', 'tag'],
+  [/^tag /, 'Maujud', 'Ketua kumpulan memakai tag semasa membentangkan hasil kumpulan.', 'Cetak enam tag, laminasi dan pasang pin baju.', 'tag'],
+  [/kain penutup/, 'Maujud', 'Tutup semua kad gambar sebaik sahaja masa 30 saat tamat.', 'Guna sehelai kain gelap atau kertas mahjung.', ''],
+  [/kad peranan/, 'Bercetak', 'Setiap ahli memegang satu kad supaya semua murid ada tugas.', 'Cetak enam set dan laminasi; boleh diguna semula setiap minggu.', 'peranan'],
+  [/kad padan/, 'Bercetak', 'Setiap murid mendapat satu kad dan mencari pasangannya di dalam kelas.', 'Cetak tiga set, potong dan kocok kad sebelum kelas.', 'padan'],
+  [/ayat gergasi/, 'Grafik', 'Setiap ahli memegang satu perkataan dan kumpulan berdiri mengikut susunan ayat.', 'Cetak A3 supaya besar, potong dan masukkan setiap ayat ke dalam satu sampul.', 'l2Kad'],
+  [/kad (pakar|misi|situasi|arahan)/, 'Bercetak', 'Edar mengikut kumpulan; murid membaca kad dahulu sebelum berbincang.', 'Cetak dan potong; laminasi jika mahu diguna semula.', 'l2Kad'],
+  [/dua pujian/, 'Bercetak', 'Kumpulan menulis dua pujian dan satu cadangan selepas setiap persembahan.', 'Cetak satu salinan bagi setiap kumpulan.', 'l2Kad'],
+  [/pasport/, 'Bercetak', 'Kumpulan membawa pasport ke setiap misi dan mengumpul bintang.', 'Lipat sekeping A4 dan tulis Misi 1, 2 dan 3.', ''],
+  [/kerusi panas/, 'Maujud', 'Murid yang duduk di kerusi menjawab sebagai watak dalam cerita.', 'Hias sebuah kerusi dengan reben atau kain merah.', ''],
+  [/kanta/, 'Maujud', 'Kumpulan detektif menggunakan kanta semasa mencari jawapan dalam buku teks.', 'Gunting kadbod bentuk kanta dan lekat plastik lut sinar.', ''],
+  [/alat muzik/, 'Maujud', 'Kumpulan mengiringi bacaan puisi dengan rentak perlahan.', 'Guna botol berisi beras, tin kosong atau kompang sekolah.', ''],
+  [/token|pinggan/, 'Maujud', 'Kumpulan membeli makanan dengan token dan menyusunnya di atas pinggan sihat.', 'Cetak enam salinan; gunting token dan laminasi pinggan.', 'pinggan'],
+  [/pasar mini/, 'Maujud', 'Susun gambar makanan seperti gerai supaya kumpulan boleh membeli-belah.', 'Guna meja dan kotak kasut; tampal gambar makanan dari kad gambar.', ''],
+  [/tiket keluar/, 'Bercetak', 'Murid menjawab satu soalan sebelum keluar; guru mengasingkan tiket untuk merancang bimbingan.', 'Cetak satu helaian bagi empat orang murid dan potong.', 'tiket'],
+  [/senarai semak/, 'Bercetak', 'Ketua menandakan setiap langkah yang dilakukan dengan betul.', 'Cetak satu salinan bagi setiap kumpulan.', ''],
   [/petikan/, 'Bercetak', 'Murid membaca petikan secara kelas, kumpulan dan individu.', 'Cetak petikan satu salinan seorang, atau tayang di papan putih.', ''],
   [/baju soalan/, 'Maujud', 'Gantung baju bernombor; murid mengambil soalan mengikut nombor pada roda.', 'Gunting kertas warna bentuk baju, tulis nombor dan soalan, sepit pada tali.', 'roda'],
   [/kotak/, 'Maujud', 'Murid mengeluarkan kad dari dalam kotak dan membacanya.', 'Balut kotak dengan kertas warna, tebuk lubang dan masukkan kad perkataan.', 'kata'],
@@ -50,8 +73,12 @@ const CAT = [
   [/kamus/, 'Bercetak', 'Murid mencari makna perkataan secara berkumpulan.', 'Pinjam kamus dari perpustakaan, satu bagi setiap kumpulan.', ''],
   [/kad (huruf|suku kata)/, 'Grafik', 'Imbas kad; murid menyebut bunyi huruf atau suku kata.', 'Cetak pada kad manila, laminasi dan potong.', 'kata'],
   [/kadbod|suluh/, 'Maujud', 'Tunjukkan di hadapan kelas untuk mencetus rasa ingin tahu murid.', 'Kadbod A3, kertas warna dan gam. Sediakan 30 minit lebih awal.', 'situasi'],
+  [/^kad gambar/, 'Grafik', 'Edar kepada kumpulan; murid menamakan dan membina ayat berdasarkan gambar.', 'Cetak kad gambar, laminasi dan potong ikut garisan.', 'gambar'],
   [/gambar situasi|gambar|poster|slaid|video|tayangan/, 'Grafik', 'Tayang atau tampal di papan putih; murid memerhati dan menjawab soalan guru.', 'Cetak gambar situasi A4/A3 berwarna, atau guna butang Tayang di kelas.', 'situasi'],
-  [/kad gambar/, 'Grafik', 'Edar kepada kumpulan; murid menamakan dan membina ayat berdasarkan gambar.', 'Cetak kad gambar, laminasi dan potong ikut garisan.', 'gambar'],
+  [/kad (peribahasa|pernyataan)/, 'Grafik', 'Edar kepada kumpulan; murid membaca, berbincang dan mengelaskan kad.', 'Cetak pada kad manila dan potong ikut garisan.', 'kata'],
+  [/pelekat|bahan amali/, 'Maujud', 'Edar kepada setiap kumpulan sebelum aktiviti bermula.', 'Asingkan satu set bagi setiap kumpulan di dalam beg plastik.', ''],
+  [/hasil kerja/, 'Maujud', 'Tampal di hadapan kelas semasa pembentangan.', 'Simpan gambar hasil kerja sebagai bukti PBD.', ''],
+  [/tidak/, 'Grafik', 'Murid mengangkat kad sambil berkata TIDAK dengan tegas.', 'Cetak dan potong dari halaman Kad Situasi.', 'l2Kad'],
   [/kad (perkataan|imbasan|kata)/, 'Grafik', 'Imbas kad satu demi satu; murid membaca dan menggunakan perkataan dalam ayat.', 'Cetak pada kad manila, laminasi supaya boleh diguna semula.', 'kata'],
   [/roda/, 'Maujud', 'Wakil kumpulan memutar roda; kumpulan menjawab soalan mengikut nombor.', 'Cetak roda A3, lekat pada kadbod, pasang paksi dengan pin tekan dan anak panah kertas.', 'roda'],
   [/kad soalan|kad tugasan|soalan/, 'Bercetak', 'Edar satu kad bagi setiap pasangan atau kumpulan.', 'Cetak kad soalan dan potong ikut garisan.', 'soalan'],
@@ -64,7 +91,7 @@ const CAT = [
   [/nota lekat/, 'Maujud', 'Murid menulis komen dan menampal pada hasil kumpulan lain.', 'Satu pek bagi setiap kumpulan.', '']
 ];
 /* Langkah 2 activity: Pendidikan Kesihatan picks its own by topic */
-const strat = f => KC.pk.is(f) ? KC.pk.aktiviti(f) : f.strategi, roda = f => /^Roda soalan/.test(strat(f));
+const strat = (f, k) => k && k.pd && k.pd.aktN || (KC.pk.is(f) ? KC.pk.aktiviti(f) : f.strategi), roda = (f, k) => /^Roda soalan/.test(strat(f, k));
 const catOf = s => CAT.find(c => c[0].test(String(s).toLowerCase()));
 
 /* ---------- template kit (no Claude needed) ---------- */
@@ -104,9 +131,9 @@ function tpl(f, d) {
 /* per-step suggestions from the RPH's own "BBM:" notes */
 function cadFrom(d, f) {
   const out = [], have = new Set();
-  (d?.langkah || []).forEach(l => (l.catatan || []).filter(c => /^\s*BBM\s*:/i.test(c)).forEach(c => c.replace(/^\s*BBM\s*:\s*/i, '').split(/,|;|\bdan\b/).map(s => s.trim()).filter(Boolean).forEach(nama => {
+  (d?.langkah || []).forEach(l => (l.catatan || []).filter(c => /^\s*BBM\s*:/i.test(c)).forEach(c => c.replace(/^\s*BBM\s*:\s*/i, '').split(/,|;|\bdan\b(?=\s+(?:kad|carta|papan|pen|buku|peta|roda|gambar|nota|lembaran|kertas|prop|kuiz|slaid|video|petikan|skrip))/i).map(s => s.trim()).filter(Boolean).forEach(nama => {
     const k = nama.toLowerCase(); if (have.has(k)) return; have.add(k);
-    const m = catOf(nama) || [0, 'Maujud', 'Guna semasa ' + l.nama.toLowerCase() + '.', 'Sediakan sebelum kelas bermula.', ''];
+    const m = KC.pdpc.RABA[k] ? [0, 'Maujud', 'Masukkan ke dalam kotak misteri; murid meraba dan meneka tanpa melihat.', 'Bawa objek sebenar yang bersih dan selamat disentuh.', ''] : catOf(nama) || [0, 'Maujud', 'Guna semasa ' + l.nama.toLowerCase() + '.', 'Sediakan sebelum kelas bermula.', ''];
     out.push({ langkah: l.nama, nama: nama.charAt(0).toUpperCase() + nama.slice(1), jenis: m[1], guna: m[2], sedia: m[3], gambar: m[4] });
   })));
   if (!out.some(c => c.gambar === 'lk')) out.push({ langkah: 'Langkah 3', nama: 'Lembaran kerja terbeza', jenis: 'Bercetak', guna: 'Edar mengikut tahap murid: A bimbingan, B pengukuhan, C pengayaan.', sedia: 'Fotostat satu salinan seorang.', gambar: 'lk' });
@@ -124,7 +151,8 @@ Tema: ${f.tema || '-'} · Tajuk: ${f.tajuk || '-'}
 SK: ${f.sk}
 SP: ${f.sp}
 Objektif: ${d.objektif}
-Strategi Langkah 2: ${strat(f)}
+Set induksi: ${d.pdpc ? KC.pdpc.nama(d.pdpc)[0] : d.langkah[0].isi[0]}
+Aktiviti Langkah 2: ${strat(f, { pd: d.pdpc })}
 Langkah: ${d.langkah.map(l => `${l.nama} [${l.isi.join('; ')}] (${l.catatan.filter(c => /^BBM/i.test(c)).join('; ')})`).join(' | ')}
 
 PERATURAN
@@ -133,7 +161,7 @@ PERATURAN
 - "situasi": gambar situasi untuk Set Induksi; 4 hingga 6 emoji yang membentuk satu adegan; kapsyen satu ayat; satu soalan pencetus.
 - "gambar": tepat 6 kad gambar {e: emoji, t: perkataan 1-2 patah}. Pilih kata nama konkrit yang boleh difoto (haiwan, benda, tempat, makanan), kerana kad akan dicetak dengan foto sebenar.
 - "kata": 6 hingga 8 kad perkataan pendek (1-3 patah) yang menjadi fokus pelajaran.
-- "soalan": tepat 8 soalan pendek (maksimum 14 patah perkataan) untuk ${roda(f) ? 'roda soalan' : 'kad soalan'}, dari mudah ke mencabar; soalan 8 ialah soalan bonus.
+- "soalan": tepat 8 soalan pendek (maksimum 14 patah perkataan) untuk ${roda(f, { pd: d.pdpc }) ? 'roda soalan' : 'kad soalan'}, dari mudah ke mencabar; soalan 8 ialah soalan bonus.
 - "nota": peta i-Think; "pusat" 1-3 patah; tepat 6 "isi", setiap satu maksimum 8 patah perkataan.
 - "lk": lembaran kerja terbeza; "a" 3 soalan bimbingan, "b" 3 soalan pengukuhan, "c" 2 soalan pengayaan; setiap soalan lengkap dan boleh dijawab terus atas kertas, maksimum 22 patah perkataan.
 
@@ -145,7 +173,7 @@ function norm(x, f, d) {
   const base = tpl(f, d), S = v => String(v ?? '').trim(), A = v => Array.isArray(v) ? v.map(S).filter(Boolean) : [];
   const emo = e => { e = S(e); return EMO.test(e) ? [...new Intl.Segmenter().segment(e)][0].segment : '⭐'; };
   const k = { ...base, ai: true };
-  if (Array.isArray(x.cadangan) && x.cadangan.length) k.cadangan = x.cadangan.map(c => ({ langkah: S(c.langkah), nama: S(c.nama), jenis: S(c.jenis) || 'Maujud', guna: S(c.guna), sedia: S(c.sedia), gambar: ['situasi', 'gambar', 'kata', 'roda', 'soalan', 'nota', 'lk'].includes(S(c.gambar)) ? S(c.gambar) : '' })).filter(c => c.nama);
+  if (Array.isArray(x.cadangan) && x.cadangan.length) k.cadangan = x.cadangan.map(c => ({ langkah: S(c.langkah), nama: S(c.nama), jenis: S(c.jenis) || 'Maujud', guna: S(c.guna), sedia: S(c.sedia), gambar: (KIND[S(c.gambar)] ? S(c.gambar) : '') || (catOf(S(c.nama)) || [])[4] || '' })).filter(c => c.nama);
   if (x.situasi) k.situasi = { tajuk: S(x.situasi.tajuk) || base.situasi.tajuk, emoji: A(x.situasi.emoji).map(emo).slice(0, 6), kapsyen: S(x.situasi.kapsyen), soalan: S(x.situasi.soalan) };
   if (!k.situasi.emoji.length) k.situasi.emoji = base.situasi.emoji;
   const g = (Array.isArray(x.gambar) ? x.gambar : []).map(p => ({ e: emo(p.e ?? p.emoji), t: S(p.t ?? p.label) })).filter(p => p.t);
@@ -350,7 +378,7 @@ function sSoalan(k, f) {
     const x = gx + (i % 2) * (cw + 40), y = gy + Math.floor(i / 2) * (ch + 16), c = PAL[i % PAL.length], L = wrap(s, cw - 50, 21).slice(0, 5);
     return cut(x - 6, y - 6, cw + 12, ch + 12, 24) + `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="18" fill="${SOFT(c)}" stroke="${c}" stroke-width="3"/><circle cx="${x + 34}" cy="${y + 34}" r="20" fill="${c}"/>` + tx(x + 34, y + 35, i + 1, { fs: 20, w: 700, a: 'middle', mid: true, c: '#fff' }) + lines(x + 25, y + 90 + (4 - L.length) * 7, L, { fs: 21, w: 700, lh: 27 });
   }).join('');
-  return svg(W, H, head(W, 'Kad Soalan', strat(f) + ' · potong ikut garisan', '#8fd3b6') + cards + foot(W, H, f, 'Kad soalan'));
+  return svg(W, H, head(W, 'Kad Soalan', strat(f, k) + ' · potong ikut garisan', '#8fd3b6') + cards + foot(W, H, f, 'Kad soalan'));
 }
 function sNota(k, f) {
   const W = 1123, H = 794, n = k.nota, isi = n.isi.slice(0, 8), cx = W / 2, cy = 420, rx = 380, ry = 220;
@@ -395,11 +423,92 @@ function sTeks(k, f) {
   else { const L = wrap(t.p, W - 150, 25); b += tx(W / 2, y, t.tajuk, { fs: 32, w: 700, a: 'middle' }) + lines(64, y + 56, L, { fs: 25, lh: 42 }); }
   return svg(W, H, b + foot(W, H, f, t.baris ? t.tajuk : 'Petikan'));
 }
-const KIND = { teks: ['Petikan', 'Langkah 1', 'port', sTeks], situasi: ['Gambar situasi', 'Set Induksi', 'land', sSituasi], gambar: ['Kad gambar', '6 kad', 'port', sGambar], kata: ['Kad perkataan', 'kad imbasan', 'land', sKata], roda: ['Roda soalan', 'Langkah 2', 'port', sRoda], soalan: ['Kad soalan', 'Langkah 2', 'port', sSoalan], nota: ['Peta i-Think', 'nota ringkas', 'land', sNota], lk: ['Lembaran kerja', 'PdP terbeza', 'port', sLK] };
+/* ---------- sheets for the chosen set induksi and Langkah 2 activity (k.pd, from js/pdpc.js) ---------- */
+/* biggest text that still fits a box */
+const muat = (s, w, h, max, min = 13) => { for (let fs = max; fs > min; fs -= 1) { const L = wrap(s, w, fs); if (L.length * fs * 1.25 <= h && L.every(l => l.length * fs * .58 <= w)) return [fs, L]; } return [min, wrap(s, w, min)]; };
+const tengah = (s, x, y, w, h, max, o = {}) => { const [fs, L] = muat(s, w - 28, h - 16, max); return lines(x + w / 2, y + h / 2 - (L.length - 1) * fs * .625 + fs * .35, L, { fs, lh: fs * 1.25, w: 700, a: 'middle', ...o }); };
+const papar = (x, y, w, h, s, c, max, no) => cut(x - 6, y - 6, w + 12, h + 12, 24) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${c}" stroke-width="6"/>` + (no ? `<circle cx="${x + 36}" cy="${y + h / 2}" r="22" fill="${c}"/>` + tx(x + 36, y + h / 2 + 1, no, { fs: 22, w: 700, a: 'middle', mid: true, c: '#fff' }) + tengah(s, x + 56, y, w - 62, h, max) : tengah(s, x, y, w, h, max));
+const kunci = (W, H, s) => { const L = wrap('Kunci jawapan (untuk guru): ' + s, W - 130, 14).slice(0, 3); return `<rect x="40" y="${H - 62 - L.length * 19}" width="${W - 80}" height="${L.length * 19 + 14}" rx="12" fill="#faf5f8"/>` + lines(58, H - 42 - L.length * 19, L, { fs: 14, lh: 19, c: '#6f5a69' }); };
+const bsOf = k => k.pd.bs.map(l => { const [a, t, b] = l.split('|').map(s => s.trim()); return { ok: /^b/i.test(a), t: t || a, b: b || '' }; });
+function sKlu(k, f) {
+  const W = 794, H = 1123, q = k.pd.klu.slice(0, 3), ans = (k.gambar[k.pd.foto] || {}).t || '';
+  return svg(W, H, head(W, 'Siapa Saya?', 'Buka satu klu, beri masa meneka, kemudian buka klu seterusnya', '#c7a6ee') + q.map((s, i) => { const y = 150 + i * 270, c = PAL[[4, 1, 2][i]]; return papar(47, y, 700, 236, s, c, 52) + `<rect x="47" y="${y}" width="120" height="44" rx="18" fill="${c}"/>` + tx(107, y + 23, 'Klu ' + (i + 1), { fs: 22, w: 700, a: 'middle', mid: true, c: '#fff' }); }).join('') + (ans ? kunci(W, H, ans) : '') + foot(W, H, f, 'Set Induksi'));
+}
+/* six interlocking pieces over one photo */
+const GIGI = (() => {
+  const t = (x1, y1, x2, y2, s) => { const dx = x2 - x1, dy = y2 - y1, P = (a, b) => `${(x1 + dx * a - dy * b * s).toFixed(1)} ${(y1 + dy * a + dx * b * s).toFixed(1)}`; return `M${x1} ${y1} L${P(.38, 0)} C${P(.44, .04)} ${P(.3, .22)} ${P(.5, .22)} C${P(.7, .22)} ${P(.56, .04)} ${P(.62, 0)} L${x2} ${y2}`; };
+  return (x, y, w, h) => [1, 2].flatMap(i => [0, 1].map(j => t(x + w * i / 3, y + h * j / 2, x + w * i / 3, y + h * (j + 1) / 2, (i + j) % 2 ? 1 : -1))).concat([0, 1, 2].map(i => t(x + w * i / 3, y + h / 2, x + w * (i + 1) / 3, y + h / 2, i % 2 ? 1 : -1)));
+})();
+function puzel(k, x, y, w, h) {
+  const g = k.gambar[k.pd.foto] || k.gambar[0], p = ofItem(k, k.gambar.indexOf(g)), id = 'pz' + (++seq);
+  const pic = p ? `<defs><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/></clipPath></defs>${img(p.src, x, y, w, h, id)}` : bx(x, y, w, h, '#e4f2fb', 14) + tx(x + w / 2, y + h / 2, g.e || '⭐', { fs: h * .6, emoji: true, a: 'middle', mid: true });
+  const L = GIGI(x, y, w, h).map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="7"/><path d="${d}" fill="none" stroke="#2e1f2c" stroke-width="2" stroke-dasharray="9 6"/>`).join('');
+  return pic + L + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#2e1f2c" stroke-width="2" stroke-dasharray="9 6"/>`;
+}
+function sPuzzle(k, f) {
+  const W = 1123, H = 794, g = k.gambar[k.pd.foto] || k.gambar[0], p = ofItem(k, k.gambar.indexOf(g));
+  return svg(W, H, head(W, 'Cantum Gambar', 'Cetak enam salinan, potong ikut garisan dan masukkan dalam sampul', '#8cc8ef') + puzel(k, 161, 134, 800, 560) + (p && p.cr !== 'Foto guru' ? tx(961, 712, 'Foto: ' + p.cr, { fs: 10.5, c: '#9a8796', a: 'end' }) : '') + tx(161, 716, 'Jawapan (untuk guru): ' + g.t, { fs: 14, c: '#6f5a69' }) + foot(W, H, f, 'Set Induksi'));
+}
+function sBS(k, f) {
+  const W = 794, H = 1123, B = bsOf(k).slice(0, 4), T = k.pd.bsT || 'Betul atau Salah?', m = /mitos/i.test(T), h = m ? 190 : B.length > 1 ? 232 : 330;
+  const kad2 = (x, c, t, d) => cut(x - 6, 586, 352, 332, 24) + `<rect x="${x}" y="592" width="340" height="320" rx="22" fill="${c}"/>${d}` + tx(x + 170, 876, t, { fs: 46, w: 700, a: 'middle', c: '#fff' });
+  return svg(W, H, head(W, T, m ? 'Murid mengangkat kad serentak, kemudian memberikan sebab' : B.length > 1 ? 'Tampal di papan putih; murid menunjukkan nombor dengan jari' : 'Tampal di papan putih; murid mencari dan membetulkan kesilapan', '#ffc56b') +
+    B.map((b, i) => papar(47, 150 + i * (h + 24), 700, h, b.t, PAL[[1, 3, 4, 2][i]], B.length > 1 ? 40 : 58, B.length > 1 ? i + 1 : 0)).join('') +
+    (B.length === 1 ? tx(47, 560, 'Ayat yang betul:', { fs: 26, w: 700 }) + [640, 730].map(y => `<path d="M47 ${y} H747" stroke="#8a7a86" stroke-width="2" stroke-dasharray="3 7"/>`).join('') : '') +
+    (m ? kad2(47, '#4fae7b', 'BETUL', '<path d="M140 720 l54 58 l104 -116" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>') + kad2(407, '#e2695f', 'SALAH', '<path d="M517 670 l120 120 M637 670 l-120 120" stroke="#fff" stroke-width="30" stroke-linecap="round"/>') : '') +
+    kunci(W, H, B.map((b, i) => B.length > 1 ? `(${i + 1}) ${b.ok ? 'Betul' : 'Salah'}${b.b ? ': ' + b.b : ''}` : b.b).join(' ')) + foot(W, H, f, 'Set Induksi'));
+}
+/* plain cards: 1-4 big ones, up to 8 small ones */
+function kadPage(f, T, sub, A, col, label, no) {
+  const W = 1123, H = 794, n = Math.min(8, A.length), cols = n > 1 ? 2 : 1, rows = Math.ceil(n / cols), h = (570 - (rows - 1) * 26) / rows, w = cols > 1 ? 500 : 1029;
+  return svg(W, H, head(W, T, sub, col) + A.slice(0, 8).map((s, i) => papar(47 + (i % cols) * (w + 29), 142 + Math.floor(i / cols) * (h + 26), w, h, s, PAL[(i + 1) % PAL.length], rows > 3 ? 42 : 60, no && !/^TIDAK!/.test(s) ? i + 1 : 0)).join('') + foot(W, H, f, label));
+}
+const sSiKad = (k, f) => kadPage(f, k.pd.siT || 'Kad Set Induksi', 'Cetak pada kad manila dan potong ikut garisan', k.pd.siKad, '#ff9f87', 'Set Induksi');
+function sL2Kad(k, f) {
+  if (!k.pd.gg) return kadPage(f, k.pd.l2T || 'Kad Aktiviti', 'Cetak dan potong; edar mengikut kumpulan', k.pd.l2Kad.map(s => s.replace(/^\d+\.\s*/, '')), '#8fd3b6', 'Langkah 2', /pakar|misi|stesen|situasi/i.test(k.pd.l2T || ''));
+  /* giant sentence: one word per card, one colour per sentence */
+  const W = 794, H = 1123, S = k.pd.l2Kad.slice(0, 4).map(s => s.trim().split(/\s+/).slice(0, 12)), rows = S.reduce((a, s) => a + Math.ceil(s.length / 4), 0), ch = Math.min(118, (830 - S.length * 30) / rows - 14); let y = 168;
+  const b = S.map((ws, j) => { const c = PAL[[1, 3, 2, 4][j]], top = y; const g = ws.map((w, i) => papar(47 + (i % 4) * 178, top + Math.floor(i / 4) * (ch + 14), 166, ch, w, c, 34)).join(''); y += Math.ceil(ws.length / 4) * (ch + 14) + 30; return tx(47, top - 10, 'Sampul ' + (j + 1), { fs: 14, w: 700, c: '#6f5a69' }) + g; }).join('');
+  return svg(W, H, head(W, 'Ayat Gergasi', 'Cetak A3, potong dan masukkan setiap ayat ke dalam satu sampul', '#8fd3b6') + b + kunci(W, H, k.pd.l2Kad.join(' ')) + foot(W, H, f, 'Langkah 2'));
+}
+function sPantun(k, f) {
+  const W = 794, H = 1123, L = k.pd.pt.slice(0, 4);
+  return svg(W, H, head(W, 'Pantun Pembuka', 'Tunjuk pembayang dahulu; lipat bahagian maksud ke belakang', '#f49ac1') + [[160, 'Pembayang', L.slice(0, 2), '#8cc8ef'], [600, 'Maksud', L.slice(2), '#f49ac1']].map(([y, t, l, c]) => `<rect x="47" y="${y}" width="700" height="390" rx="28" fill="${SOFT(c)}" stroke="${c}" stroke-width="5"/>` + tx(W / 2, y + 62, t, { fs: 24, w: 700, a: 'middle', c: '#6f5a69' }) + l.map((s, i) => tengah(s, 60, y + 90 + i * 130, 674, 120, 40)).join('')).join('') + `<path d="M30 575 H764" stroke="#2e1f2c" stroke-width="2" stroke-dasharray="12 8"/>` + foot(W, H, f, 'Set Induksi'));
+}
+const NMT = ['#8fd3b6', '#8cc8ef', '#ffc56b', '#f49ac1'];
+function sPeranan(k, f) {
+  const W = 794, H = 1123;
+  return svg(W, H, head(W, k.pd.perT || 'Kad Peranan Kumpulan', 'Setiap ahli memegang satu kad supaya semua murid ada tugas', '#a7d676') + k.pd.per.slice(0, 4).map((s, i) => { const m = s.match(/^([^:]{2,24}):\s*(.*)$/) || [0, 'Ahli ' + (i + 1), s], x = 47 + (i % 2) * 360, y = 150 + Math.floor(i / 2) * 452, c = NMT[i]; return cut(x - 6, y - 6, 352, 440, 26) + `<rect x="${x}" y="${y}" width="340" height="428" rx="22" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M${x} ${y + 150} V${y + 22} a22 22 0 0 1 22 -22 H${x + 318} a22 22 0 0 1 22 22 V${y + 150} Z" fill="${c}"/>` + tengah(m[1], x, y + 12, 340, 130, 46) + tengah(m[2].charAt(0).toUpperCase() + m[2].slice(1), x, y + 158, 340, 262, 34); }).join('') + foot(W, H, f, 'Langkah 2'));
+}
+function sPadan(k, f) {
+  const W = 794, H = 1123, P = k.pd.pad.slice(0, 8).map(s => { const i = s.lastIndexOf(' = '); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 3)]; }), h = Math.min(132, (880 - P.length * 20) / P.length);
+  return svg(W, H, head(W, 'Kad Padan', 'Potong, kocok dan edar: setiap murid mencari pasangan kadnya', '#8cc8ef') + P.map(([a, b], i) => { const y = 150 + i * (h + 20); return papar(47, y, 420, h, a, '#8cc8ef', 28) + papar(497, y, 250, h, b, '#ffc56b', 34); }).join('') + foot(W, H, f, 'Langkah 2'));
+}
+function sTiket(k, f) {
+  const W = 794, H = 1123, q = k.pd.tk;
+  const t = i => { const x = 32 + (i % 2) * 374, y = 44 + Math.floor(i / 2) * 520, w = 356, h = 498, [fs, L] = muat(q, w - 44, 92, 21); return cut(x, y, w, h, 20) + `<path d="M${x + 4} ${y + 62} V${y + 24} a20 20 0 0 1 20 -20 H${x + w - 24} a20 20 0 0 1 20 20 V${y + 62} Z" fill="#ff9f87"/>` + tx(x + w / 2, y + 36, 'TIKET KELUAR', { fs: 22, w: 700, a: 'middle', mid: true, c: '#fff', ls: 2 }) + tx(x + 20, y + 96, 'Nama:', { fs: 15, w: 700 }) + `<path d="M${x + 72} ${y + 99} H${x + w - 20}" stroke="#2e1f2c" stroke-width="1.2"/>` + lines(x + 20, y + 134, L, { fs, w: 700, lh: fs * 1.25 }) + [0, 1, 2, 3].map(j => `<path d="M${x + 20} ${y + 262 + j * 38} H${x + w - 20}" stroke="#cbbdc6" stroke-width="1.3" stroke-dasharray="2 5"/>`).join('') + tx(x + w / 2, y + 412, 'Warnakan satu bulatan', { fs: 13, a: 'middle', c: '#6f5a69' }) + [['#4fae7b', 'Saya faham'], ['#e9b94a', 'Hampir faham'], ['#e2695f', 'Perlu bantuan']].map(([c, n], j) => `<circle cx="${x + 62 + j * 116}" cy="${y + 442}" r="17" fill="#fff" stroke="${c}" stroke-width="5"/>` + tx(x + 62 + j * 116, y + 480, n, { fs: 13, w: 700, a: 'middle' })).join(''); };
+  return svg(W, H, [0, 1, 2, 3].map(t).join('') + foot(W, H, f, 'Penutup'));
+}
+function sTag(k, f) {
+  const W = 794, H = 1123, g = k.pd.tag, m = k.pd.tagK; let y = 150, b = '';
+  const tag = (x, y, w, h, s, c, sub) => cut(x - 6, y - 6, w + 12, h + 12, 26) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="#fff" stroke="${c}" stroke-width="9"/><rect x="${x + w / 2 - 34}" y="${y + 16}" width="68" height="14" rx="7" fill="#e9e2e6" stroke="#b9a9b4"/>` + tengah(s, x + 10, y + 36, w - 20, h - (sub ? 84 : 50), 96) + (sub ? tx(x + w / 2, y + h - 30, sub, { fs: 18, a: 'middle', c: '#6f5a69' }) : '');
+  if (g) { b += tag(47, y, 700, m ? 280 : 420, g, '#ff9f87', 'Tag nama guru'); y += m ? 316 : 460; }
+  if (m) { const n = g ? 4 : 6, h = g ? 262 : 268; for (let i = 0; i < n; i++) b += tag(47 + (i % 2) * 362, y + Math.floor(i / 2) * (h + 26), 338, h, m, PAL[(i + 2) % PAL.length], 'Ketua kumpulan'); }
+  return svg(W, H, head(W, 'Tag Nama', m ? 'Laminasi dan pasang pin baju; cetak mengikut bilangan kumpulan' : 'Guru memakai tag ini semasa set induksi', '#ffb38a') + b + foot(W, H, f, 'Tag nama'));
+}
+function sPinggan(k, f) {
+  const W = 794, H = 1123, cx = W / 2, cy = 440, R = 268, T = (a, x, y) => a.map((s, i) => tx(x, y + i * 30, s, { fs: i ? 18 : 25, w: i ? 400 : 700, a: 'middle' })).join('');
+  return svg(W, H, head(W, 'Pinggan Sihat dan Token', 'Lekatkan makanan pada bahagian yang betul: suku, suku, separuh', '#a7d676') + `<circle cx="${cx}" cy="${cy}" r="${R + 26}" fill="#fff" stroke="#b9a9b4" stroke-width="5"/><path d="M${cx} ${cy} V${cy - R} A${R} ${R} 0 0 0 ${cx - R} ${cy} Z" fill="#ffe2ad"/><path d="M${cx} ${cy} H${cx - R} A${R} ${R} 0 0 0 ${cx} ${cy + R} Z" fill="#f9c9bd"/><path d="M${cx} ${cy - R} A${R} ${R} 0 0 1 ${cx} ${cy + R} Z" fill="#cfeaba"/><path d="M${cx} ${cy - R} V${cy + R} M${cx - R} ${cy} H${cx}" stroke="#fff" stroke-width="9"/>` + T(['Suku', 'nasi, roti, mi'], cx - 112, cy - 110) + T(['Suku', 'ikan, ayam, telur'], cx - 112, cy + 96) + T(['Separuh', 'sayur-sayuran', 'dan buah-buahan'], cx + 126, cy - 24) +
+    [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 132 + (i % 4) * 177, y = 840 + Math.floor(i / 4) * 158; return `<circle cx="${x}" cy="${y}" r="72" fill="none" stroke="#b9a9b4" stroke-width="1.5" stroke-dasharray="8 6"/><circle cx="${x}" cy="${y}" r="62" fill="#ffc56b"/><circle cx="${x}" cy="${y}" r="50" fill="none" stroke="#fff" stroke-width="4"/>` + tx(x, y - 4, '1', { fs: 50, w: 700, a: 'middle', mid: true }) + tx(x, y + 32, 'token', { fs: 15, w: 700, a: 'middle' }); }).join('') + foot(W, H, f, 'Langkah 2'));
+}
+/* which extra sheets this kit has: id -> shown before (1) or after (2) the question page */
+const ADA = { klu: k => k.klu?.length, puzzle: k => k.puz, bs: k => k.bs?.length, siKad: k => k.siKad?.length, pantun: k => k.pt?.length > 3, tag: k => k.tag || k.tagK, peranan: k => k.per?.length, padan: k => k.pad?.length, l2Kad: k => k.l2Kad?.length, tiket: k => !!k.tk, pinggan: k => k.pgn };
+const ada = (k, id) => !ADA[id] || !!(k.pd && ADA[id](k.pd));
+const namaKad = { siKad: k => k.pd.siT, l2Kad: k => k.pd.l2T, bs: k => k.pd.bsT, peranan: k => k.pd.perT };
+const KIND = { klu: ['Kad klu "Siapa saya?"', 'Set Induksi', 'port', sKlu], puzzle: ['Puzzle gambar', 'Set Induksi', 'land', sPuzzle], bs: ['Kad betul / salah', 'Set Induksi', 'port', sBS], siKad: ['Kad set induksi', 'Set Induksi', 'land', sSiKad], pantun: ['Pantun pembuka', 'Set Induksi', 'port', sPantun], tag: ['Tag nama', 'watak dan ketua', 'port', sTag], peranan: ['Kad peranan', 'Langkah 2', 'port', sPeranan], padan: ['Kad padan', 'Langkah 2', 'port', sPadan], l2Kad: ['Kad aktiviti', 'Langkah 2', 'land', sL2Kad], tiket: ['Tiket keluar', 'Penutup', 'port', sTiket], pinggan: ['Pinggan sihat dan token', 'Langkah 2', 'port', sPinggan], teks: ['Petikan', 'Langkah 1', 'port', sTeks], situasi: ['Gambar situasi', 'Set Induksi', 'land', sSituasi], gambar: ['Kad gambar', '6 kad', 'port', sGambar], kata: ['Kad perkataan', 'kad imbasan', 'land', sKata], roda: ['Roda soalan', 'Langkah 2', 'port', sRoda], soalan: ['Kad soalan', 'Langkah 2', 'port', sSoalan], nota: ['Peta i-Think', 'nota ringkas', 'land', sNota], lk: ['Lembaran kerja', 'PdP terbeza', 'port', sLK] };
+const idHelaian = (k, f) => ['situasi', 'klu', 'puzzle', 'bs', 'siKad', 'pantun', 'tag', 'teks', 'gambar', 'kata', roda(f, k) ? 'roda' : 'soalan', 'peranan', 'padan', 'l2Kad', 'pinggan', 'nota', 'tiket', 'lk'].filter(id => id === 'teks' ? k.teks : ada(k, id));
 function sheets(k, f) {
-  const ids = ['situasi', 'gambar', 'kata', roda(f) ? 'roda' : 'soalan', 'nota', 'lk'];
-  if (k.teks) ids.splice(1, 0, 'teks');
-  return ids.map(id => { const [t, sub, o, fn] = KIND[id]; return { id, t, sub, o, svg: fn(k, f) }; });
+  return idHelaian(k, f).map(id => { const [t, sub, o, fn] = KIND[id]; return { id, t: namaKad[id] && namaKad[id](k) || t, sub, o: id === 'l2Kad' && k.pd.gg ? 'port' : o, svg: fn(k, f) }; });
 }
 
 /* ---------- raster (PNG) ---------- */
@@ -426,6 +535,16 @@ const kad = (t, x, y, w, h, c, rot = 0) => `<g transform="rotate(${rot} ${x + w 
 const kotakFoto = (k, i, x, y, w, h, rot = 0) => { const p = ofItem(k, i), g = i < 0 ? { e: k.situasi.emoji[0], t: '' } : k.gambar[i]; if (!g) return ''; const id = 'z' + (++seq), ih = h - 26; return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})">${bx(x, y, w, h, '#fff', 8, 'stroke="#d9cbd4" stroke-width="2"')}${p ? `<defs><clipPath id="${id}"><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${ih - 6}" rx="5"/></clipPath></defs>${img(p.src, x + 6, y + 6, w - 12, ih - 6, id)}` : tx(x + w / 2, y + ih / 2 + 4, g.e || '⭐', { fs: ih * .7, emoji: true, a: 'middle', mid: true })}${tx(x + w / 2, y + h - 13, g.t, { fs: Math.min(15, w * 1.5 / Math.max(4, g.t.length)), w: 700, a: 'middle', mid: true })}</g>`; };
 const kertas = (x, y, w, h, n, c = '#cbbdc6') => bx(x, y, w, h, '#fff', 4, 'stroke="#b9a9b4" stroke-width="2"') + Array.from({ length: n }, (_, i) => bx(x + 14, y + 18 + i * ((h - 30) / n), (w - 28) * (i % 3 === 2 ? .6 : 1), 4, c, 2)).join('');
 const THUMB = [
+  [/lampu suluh/, () => `<path d="M178 92 L306 20 V220 L178 148 Z" fill="#ffe9a3"/>` + bx(16, 96, 116, 48, '#3c4250', 12) + `<path d="M126 92 L182 68 V172 L126 148 Z" fill="#20242d"/>` + bx(56, 88, 34, 12, '#e2574c', 5)],
+  [/kad klu/, 'klu'], [/puzzle/, k => ada(k, 'puzzle') ? puzel(k, 14, 12, 292, 216) : puzel({ ...k, pd: { foto: 0 } }, 14, 12, 292, 216)],
+  [/mitos|dua betul|tersilap/, 'bs'], [/ganjil|bisikan|rahsia|tanpa suara/, 'siKad'], [/pantun pembuka/, 'pantun'], [/^tag /, 'tag'],
+  [/kad betul/, () => bx(20, 34, 132, 172, '#4fae7b', 16) + bx(168, 34, 132, 172, '#e2695f', 16) + '<path d="M50 122 l28 32 l50 -64" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M202 88 l64 64 M266 88 l-64 64" stroke="#fff" stroke-width="17" stroke-linecap="round"/>'],
+  [/token|pinggan/, 'pinggan'], [/tidak/, () => bx(20, 50, 280, 140, '#e2695f', 20) + tx(160, 122, 'TIDAK!', { fs: 66, w: 700, c: '#fff', a: 'middle', mid: true })], [/kad peranan/, 'peranan'], [/kad padan/, 'padan'], [/gergasi|dua pujian|kad (pakar|misi|situasi|arahan)/, 'l2Kad'], [/tiket/, 'tiket'],
+  [/kain penutup/, k => kotakFoto(k, 0, 30, 20, 86, 84) + kotakFoto(k, 1, 118, 20, 86, 84) + kotakFoto(k, 2, 206, 20, 86, 84) + '<path d="M14 84 Q60 66 108 84 T206 84 T306 80 L300 222 Q258 206 214 222 T124 222 T22 220 Z" fill="#7a5ba6"/><path d="M70 92 Q62 150 74 214 M160 92 Q150 150 166 216 M248 90 Q240 150 254 212" stroke="#5f4488" stroke-width="5" fill="none"/>'],
+  [/kerusi/, () => bx(92, 14, 136, 112, '#e2695f', 16) + bx(104, 26, 112, 88, '#f08a80', 10) + bx(80, 122, 160, 34, '#c94f46', 12) + bx(90, 154, 16, 74, '#8a5a34', 4) + bx(214, 154, 16, 74, '#8a5a34', 4) + tx(160, 72, '★', { fs: 54, c: '#ffe27a', a: 'middle', mid: true })],
+  [/kanta/, () => '<path d="M196 158 L276 224" stroke="#8a5a34" stroke-width="26" stroke-linecap="round"/><circle cx="138" cy="102" r="82" fill="#d9eefb" stroke="#3c4250" stroke-width="16"/>' + tx(138, 104, 'Aa', { fs: 64, w: 700, a: 'middle', mid: true }) + '<path d="M90 62 Q110 40 138 40" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>'],
+  [/alat muzik/, () => '<ellipse cx="116" cy="88" rx="82" ry="30" fill="#f5dfbd" stroke="#8a5a34" stroke-width="7"/><path d="M34 88 V160 Q116 214 198 160 V88 Q116 142 34 88 Z" fill="#c9702a"/><path d="M196 30 L140 78 M238 44 L158 92" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/>' + bx(232, 96, 56, 112, '#8cc8ef', 16) + bx(246, 78, 28, 24, '#2f6fd0', 5) + bx(238, 150, 44, 50, '#f0d79a', 8)],
+  [/pasport|senarai semak/, () => kertas(70, 12, 180, 214, 4) + [0, 1, 2].map(i => tx(226, 50 + i * 58, ['★', '★', '☆'][i], { fs: 34, c: '#e9b94a', a: 'middle', mid: true })).join('')],
   [/suluh|kadbod(?!.*carta)/, (k) => bx(14, 14, 292, 212, '#33373f', 8) + bx(14, 14, 292, 46, '#e9b94a', 8) + tx(160, 39, 'SULUH APA ITU?', { fs: 27, w: 700, a: 'middle', mid: true }) + `<path d="M84 186 L262 74 L296 168 Z" fill="#ffe9a3" opacity=".9"/><g transform="rotate(-24 62 186)">${bx(22, 172, 62, 30, '#d8a24a', 6)}<path d="M84 166 L106 156 V218 L84 208 Z" fill="#c98f34"/></g>` + tx(238, 134, k.kata.item[0], { fs: Math.min(34, 190 / Math.max(3, k.kata.item[0].length)), w: 700, a: 'middle', mid: true }) + tx(88, 92, '?', { fs: 42, w: 700, c: '#7f8794', a: 'middle', mid: true }) + tx(226, 206, '?', { fs: 30, w: 700, c: '#7f8794', a: 'middle', mid: true })],
   [/kotak/, k => kad(k.kata.item[0], 92, 22, 104, 62, '#ff9f87', -9) + kad(k.kata.item[1] || '?', 158, 34, 100, 58, '#8cc8ef', 12) + `<path d="M58 92 H262 L246 222 H74 Z" fill="#c7a6ee"/><path d="M48 76 H272 V104 H48 Z" fill="#a884d6"/><ellipse cx="160" cy="90" rx="70" ry="9" fill="#4a3361"/>` + tx(160, 164, '?', { fs: 84, w: 700, c: '#fff', a: 'middle', mid: true })],
   [/baju/, () => `<path d="M8 34 Q160 62 312 34" stroke="#8a7a86" stroke-width="3" fill="none"/><path d="M8 138 Q160 166 312 138" stroke="#8a7a86" stroke-width="3" fill="none"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 18 + (i % 4) * 74, y = (i < 4 ? 42 : 146) + [0, 7, 7, 0][i % 4]; return `<g transform="translate(${x} ${y})"><path d="M14 4 L26 0 Q32 8 38 0 L50 4 L64 22 L52 32 L48 26 V70 H16 V26 L12 32 L0 22 Z" fill="${PAL[i]}"/>${bx(27, -8, 10, 14, '#c98f34', 2)}${tx(32, 46, i + 1, { fs: 28, w: 700, c: '#fff', a: 'middle', mid: true })}</g>`; }).join('')],
@@ -456,9 +575,11 @@ const THUMB = [
 ];
 const foto1 = k => { const p = ofItem(k, -1), id = 'y' + (++seq); return p ? `<defs><clipPath id="${id}"><rect x="6" y="6" width="308" height="228" rx="10"/></clipPath></defs>${img(p.src, 6, 6, 308, 228, id)}` : bx(6, 6, 308, 228, '#e4f2fb', 10) + k.situasi.emoji.slice(0, 3).map((e, i) => tx([160, 72, 250][i], [112, 168, 168][i], e, { fs: [96, 62, 62][i], emoji: true, a: 'middle', mid: true })).join(''); };
 function thumb(nama, k, f) {
-  const m = THUMB.find(t => t[0].test(String(nama).toLowerCase())); if (!m) return null;
+  const n = String(nama).toLowerCase().trim(), i = k.gambar.findIndex(g => (g.ph || g.t).toLowerCase() === n); // a real object: show its photo
+  if (i >= 0 && ofItem(k, i)) return { svg: svg(TW, TH, kotakFoto(k, i, 34, 8, 252, 224)) };
+  const m = THUMB.find(t => t[0].test(n) && (typeof t[1] !== 'string' || ada(k, t[1]))); if (!m) return null;
   let b = typeof m[1] === 'string' ? m[1] : m[1](k, f);
-  if (KIND[b]) return { svg: KIND[b][3](k, f), port: KIND[b][2] === 'port' };
+  if (KIND[b]) return { svg: KIND[b][3](k, f), port: b === 'l2Kad' && k.pd.gg ? true : KIND[b][2] === 'port' };
   return { svg: svg(TW, TH, b) };
 }
 /* kit pictures that are real photos (library, search result or upload), for the "Isi Pelajaran" column */
@@ -468,28 +589,51 @@ const printCSS = '.pg{page-break-before:always;break-before:page;padding-top:10p
 /* ---------- classroom slideshow ---------- */
 function slides(k, f) {
   const out = [{ id: 'situasi', t: 'Gambar situasi', html: `<div class="sl-svg">${sheets(k, f)[0].svg.replace(/width="\d+" height="\d+"/, '')}</div>` }];
+  const D = k.pd || {}, st = (i, h, t = 'div') => `<${t} class="st" data-st="${i}">${h}</${t}>`, svgS = s => s.replace(/width="\d+" height="\d+"/, '');
+  const L = (id, t, sub, body, cls = '') => out.push({ id, t, html: `<div class="sl-pd ${cls}"><h3>${esc(t)}</h3>${sub ? `<p>${esc(sub)}</p>` : ''}${body}</div>` });
+  const fo = k.gambar[D.foto], fp = fo && ofItem(k, k.gambar.indexOf(fo)), jaw = fo ? `<div class="sl-ans">${fp ? `<img src="${fp.src}" alt="">` : `<span class="e">${esc(fo.e)}</span>`}<b>${esc(fo.t)}</b></div>` : '';
+  if (ada(k, 'klu')) L('klu', 'Siapa saya?', 'Teka selepas setiap klu', `<ol>${D.klu.map((x, i) => st(i, `<b>${esc(x)}</b>`, 'li')).join('')}</ol>` + st(D.klu.length, jaw), 'sebelah');
+  if (ada(k, 'puzzle')) out.push({ id: 'puzzle', t: 'Cantum gambar', html: `<div class="sl-svg">${svgS(svg(900, 640, puzel(k, 20, 20, 860, 600)))}</div>` });
+  if (ada(k, 'bs')) { const B = bsOf(k); L('bs', D.bsT || 'Betul atau salah?', B.length > 1 ? 'Pilih jawapan dahulu, kemudian berikan sebab' : 'Cari kesilapan dalam ayat ini', `<ol>${B.map((b, i) => `<li><b>${esc(b.t)}</b></li>`).join('')}</ol>` + B.map((b, i) => st(i, `<span class="${b.ok ? 'ok' : 'no'}">${B.length > 1 ? (i + 1) + '. ' + (b.ok ? 'Betul' : 'Salah') : 'Pembetulan'}</span> ${esc(b.b)}`, 'p')).join('')); }
+  if (ada(k, 'siKad')) { const rahsia = /tanpa suara|lukis|bisik/i.test(D.siT || ''); if (!rahsia) L('siKad', D.siT, '', `<div class="kd">${D.siKad.map((x, i) => /lima/i.test(D.siT || '') ? st(i, `<b>${esc(x)}</b>`) : `<div><b>${esc(x)}</b></div>`).join('')}</div>`); }
+  if (ada(k, 'pantun')) L('pantun', 'Pantun pembuka', 'Teka dua baris maksud', `<div class="pt">${D.pt.slice(0, 2).map(x => `<b>${esc(x)}</b>`).join('')}${st(0, D.pt.slice(2, 4).map(x => `<b>${esc(x)}</b>`).join(''))}</div>`);
   if (k.teks) out.push({ id: 'teks', t: 'Petikan', html: `<div class="sl-svg port">${sTeks(k, f).replace(/width="\d+" height="\d+"/, '')}</div>` });
   k.gambar.forEach((p, i) => { const ph = ofItem(k, i); out.push({ id: i ? '' : 'gambar', t: 'Kad gambar ' + (i + 1), html: ph ? `<div class="sl-card photo" style="--c:${PAL[i % PAL.length]}"><img src="${ph.src}" alt="${esc(p.t)}"><b>${esc(p.t)}</b>${ph.cr !== 'Foto guru' ? `<small>Foto: ${esc(ph.cr)}</small>` : ''}</div>` : `<div class="sl-card" style="--c:${PAL[i % PAL.length]}"><span class="e">${esc(p.e)}</span><b>${esc(p.t)}</b></div>` }); });
   k.kata.item.forEach((w, i) => out.push({ id: i ? '' : 'kata', t: 'Kad perkataan ' + (i + 1), html: `<div class="sl-card word" style="--c:${PAL[(i + 3) % PAL.length]}"><b>${esc(w)}</b></div>` }));
-  if (roda(f)) out.push({ id: 'roda', t: 'Roda soalan', roda: true, html: `<div class="sl-roda"><div class="wl"><div class="wh" id="whl"><svg viewBox="-310 -310 620 620">${wheel(k.soalan.length, 300)}</svg></div><i class="ptr"></i></div><div class="wq"><button class="btn pri" id="spin">Putar roda</button><div id="wans" class="wans"></div></div></div>` });
+  if (roda(f, k)) out.push({ id: 'roda', t: 'Roda soalan', roda: true, html: `<div class="sl-roda"><div class="wl"><div class="wh" id="whl"><svg viewBox="-310 -310 620 620">${wheel(k.soalan.length, 300)}</svg></div><i class="ptr"></i></div><div class="wq"><button class="btn pri" id="spin">Putar roda</button><div id="wans" class="wans"></div></div></div>` });
   else k.soalan.forEach((q, i) => out.push({ id: i ? '' : 'soalan', t: 'Soalan ' + (i + 1), html: `<div class="sl-card q" style="--c:${PAL[i % PAL.length]}"><span class="n">${i + 1}</span><b>${esc(q)}</b></div>` }));
+  if (ada(k, 'peranan')) L('peranan', D.perT || 'Peranan saya', 'Pilih satu peranan bagi setiap ahli', `<ol>${D.per.map(x => `<li><b>${esc(x)}</b></li>`).join('')}</ol>`, 'kecil');
+  if (ada(k, 'padan')) L('padan', 'Kad padan', 'Semak pasangan kad', `<ul class="pd2">${D.pad.map((x, i) => { const j = x.lastIndexOf(' = '); return `<li><span>${esc(x.slice(0, j))}</span>${st(i, esc(x.slice(j + 3)), 'b')}</li>`; }).join('')}</ul>`, 'kecil');
+  if (ada(k, 'l2Kad')) { const T = D.l2T || 'Kad aktiviti'; if (D.gg) D.l2Kad.forEach((x, i) => { const w = x.split(/\s+/), a = w.map((v, j) => [v.replace(/[.?!]$/, '').toLowerCase(), (j * 7 + 3) % w.length + j / 99]).sort((p, q) => p[1] - q[1]); L(i ? '' : 'l2Kad', T + ' ' + (i + 1), 'Susun perkataan menjadi ayat yang betul', `<div class="kd kc2">${a.map(v => `<div><b>${esc(v[0])}</b></div>`).join('')}</div>` + st(0, esc(x), 'p')); }); else L('l2Kad', T, '', `<ol>${D.l2Kad.map(x => `<li><b>${esc(x.replace(/^\d+\.\s*/, ''))}</b></li>`).join('')}</ol>`, 'kecil'); }
   out.push({ id: 'nota', t: 'Peta i-Think', html: `<div class="sl-svg">${sNota(k, f).replace(/width="\d+" height="\d+"/, '')}</div>` });
+  if (ada(k, 'tiket')) L('tiket', 'Tiket keluar', 'Jawab sebelum keluar dari kelas', `<div class="kd satu"><div><b>${esc(D.tk)}</b></div></div>`);
   out.push({ id: 'lk', t: 'Lembaran kerja', html: `<div class="sl-svg port">${sLK(k, f).replace(/width="\d+" height="\d+"/, '')}</div>` });
   return out;
 }
 function show(k, f, start = 0) {
-  const S = slides(k, f); if (typeof start === 'string') start = Math.max(0, S.findIndex(s => s.id === start));
+  const S = slides(k, f); if (typeof start === 'string') start = Math.max(0, S.findIndex(s => s.id === ({ siKad: 'siKad', tag: 'situasi' }[start] || start)));
   let i = Math.max(0, Math.min(start, S.length - 1)), rot = 0;
   const el = document.createElement('div'); el.className = 'show'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Tayangan BBM');
-  el.innerHTML = `<div class="sh-top"><span id="shT"></span><span class="mono" id="shN"></span><button class="btn sm" id="shX" aria-label="Tutup">Tutup ✕</button></div><div class="sh-stage" id="shS"></div><div class="sh-nav"><button class="btn" id="shP" aria-label="Sebelum">←</button><div class="sh-dots" id="shD"></div><button class="btn" id="shF" aria-label="Seterusnya">→</button></div>`;
+  el.innerHTML = `<div class="sh-top"><span id="shT"></span><span class="mono" id="shN"></span><span class="sh-tm"><button class="btn sm" id="shM" aria-label="Pemasa: tekan untuk menukar masa">Pemasa</button><button class="btn sm pri" id="shG" hidden>Mula</button></span><button class="btn sm" id="shX" aria-label="Tutup">Tutup ✕</button></div><div class="sh-stage" id="shS"></div><div class="sh-nav"><button class="btn" id="shP" aria-label="Sebelum">←</button><div class="sh-dots" id="shD"></div><button class="btn" id="shF" aria-label="Seterusnya">→</button></div>`;
   document.body.appendChild(el); document.body.style.overflow = 'hidden';
   const $ = s => el.querySelector(s);
+  /* next: first open the hidden parts of this slide, then move on */
+  const maju = () => { const h = $('#shS .st:not(.on)'); if (h) { h.classList.add('on'); tanda(); } else go(i + 1, 1); };
+  const tanda = () => { $('#shF').textContent = $('#shS .st:not(.on)') ? 'Buka' : '→'; };
+  /* classroom timer */
+  const MASA = [30, 60, 180, 300, 480]; let mi = -1, baki = 0, tk = null;
+  const jam = s => s < 60 ? s + ' s' : Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const henti = () => { clearInterval(tk); tk = null; $('#shG').textContent = 'Mula'; };
+  const bunyi = () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.25, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t + .3); o.connect(g).connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + .3); }); setTimeout(() => c.close(), 1500); } catch { } };
+  $('#shM').onclick = () => { henti(); mi = (mi + 1) % MASA.length; baki = MASA[mi]; $('#shM').textContent = jam(baki); $('#shM').classList.remove('habis'); $('#shG').hidden = false; };
+  $('#shG').onclick = () => { if (tk) return henti(); if (!baki) baki = MASA[mi]; $('#shM').classList.remove('habis'); $('#shG').textContent = 'Henti'; const tamat = Date.now() + baki * 1000; tk = setInterval(() => { baki = Math.max(0, Math.round((tamat - Date.now()) / 1000)); $('#shM').textContent = baki ? jam(baki) : 'Masa tamat'; if (!baki) { henti(); $('#shM').classList.add('habis'); bunyi(); } }, 250); };
   const go = (n, dir = 1) => {
     i = (n + S.length) % S.length; const s = S[i];
     $('#shT').textContent = s.t; $('#shN').textContent = (i + 1) + ' / ' + S.length;
     $('#shS').innerHTML = `<div class="sh-sl" style="--d:${dir}">${s.html}</div>`;
     $('#shD').innerHTML = S.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('');
     if (s.roda) { rot = 0; $('#spin').onclick = spin; }
+    tanda();
   };
   const spin = () => {
     const n = k.soalan.length, pick = Math.floor(Math.random() * n), seg = 360 / n, w = $('#whl'), b = $('#spin'), a = $('#wans');
@@ -499,11 +643,11 @@ function show(k, f, start = 0) {
     w.style.transform = `rotate(${rot}deg)`;
     setTimeout(() => { a.innerHTML = `<span class="n" style="background:${PAL[pick % PAL.length]}">${pick + 1}</span><b>${esc(k.soalan[pick])}</b>`; a.classList.add('on'); b.disabled = false; b.textContent = 'Putar lagi'; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 4300);
   };
-  const close = () => { el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
-  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === 'PageDown') go(i + 1, 1); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1, -1); };
+  const close = () => { clearInterval(tk); el.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' || e.key === 'PageDown') maju(); else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1, -1); };
   document.addEventListener('keydown', key);
-  $('#shX').onclick = close; $('#shP').onclick = () => go(i - 1, -1); $('#shF').onclick = () => go(i + 1, 1);
-  let x0 = null; $('#shS').addEventListener('pointerdown', e => x0 = e.clientX); $('#shS').addEventListener('pointerup', e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) go(i + (e.clientX < x0 ? 1 : -1), e.clientX < x0 ? 1 : -1); x0 = null; });
+  $('#shX').onclick = close; $('#shP').onclick = () => go(i - 1, -1); $('#shF').onclick = maju;
+  let x0 = null; $('#shS').addEventListener('pointerdown', e => x0 = e.clientX); $('#shS').addEventListener('pointerup', e => { if (x0 != null && Math.abs(e.clientX - x0) > 50) e.clientX < x0 ? maju() : go(i - 1, -1); x0 = null; });
   try { el.requestFullscreen && el.requestFullscreen().catch(() => {}); } catch { }
   go(i); $('#shX').focus();
 }
@@ -512,6 +656,8 @@ function show(k, f, start = 0) {
 const FIELDS = [
   ['situasi.emoji', 'Gambar situasi: emoji adegan (satu baris satu emoji)'], ['situasi.soalan', 'Gambar situasi: soalan pencetus'], ['situasi.kapsyen', 'Gambar situasi: kapsyen'],
   ['gambar', 'Kad gambar (format: emoji perkataan, satu baris satu kad)'], ['kata.item', 'Kad perkataan (satu baris satu kad)'], ['soalan', 'Soalan roda / kad soalan (satu baris satu soalan)'],
+  ['pd.klu', 'Siapa saya: tiga klu (satu baris satu klu)'], ['pd.bs', 'Kad betul / salah (format: B | ayat, atau S | ayat | pembetulan)'], ['pd.siKad', 'Kad set induksi (satu baris satu kad)'], ['pd.pt', 'Pantun pembuka (empat baris)'],
+  ['pd.per', 'Kad peranan (format: Peranan: tugas)'], ['pd.pad', 'Kad padan (format: soalan = jawapan)'], ['pd.l2Kad', 'Kad aktiviti Langkah 2 (satu baris satu kad)'], ['pd.tk', 'Tiket keluar: soalan'],
   ['nota.pusat', 'Peta i-Think: tajuk tengah'], ['nota.isi', 'Peta i-Think: isi (satu baris satu buih)'],
   ['lk.a', 'Lembaran kerja A: bimbingan'], ['lk.b', 'Lembaran kerja B: pengukuhan'], ['lk.c', 'Lembaran kerja C: pengayaan']
 ];
@@ -520,8 +666,8 @@ const setF = (k, p, txt) => {
   const L = txt.split('\n').map(s => s.trim()).filter(Boolean);
   if (p === 'gambar') { const old = k.gambar; k.gambar = L.map(l => { const seg = [...new Intl.Segmenter().segment(l)][0]?.segment || ''; return EMO.test(seg) ? { e: seg, t: l.slice(seg.length).trim() || '...' } : { e: '⭐', t: l }; }).slice(0, 6).map((g, i) => old[i] && old[i].t === g.t ? { ...old[i], ...g } : g); return; }
   const ps = p.split('.'), o = ps.length > 1 ? k[ps[0]] : k, key = ps[ps.length - 1];
-  o[key] = /pusat|soalan$|kapsyen/.test(p) && !Array.isArray(o[key]) ? txt.trim() : L;
+  o[key] = /pusat|soalan$|kapsyen|tk$/.test(p) && !Array.isArray(o[key]) ? txt.trim() : L;
 };
 
-KC.bbm = { tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib, thumb, adaFoto, atas: src => TOP.has(src) };
+KC.bbm = { bil: (k, f) => idHelaian(k, f).length, cad: cadFrom, tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib, thumb, adaFoto, atas: src => TOP.has(src) };
 }

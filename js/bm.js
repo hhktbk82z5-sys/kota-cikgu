@@ -118,6 +118,13 @@ const S = [
   [/bertutur|menyebut|menyampaikan|menjelaskan|soal jawab|bersoal/, 'bertutur', t => ({ l1: [`Berbual tentang "${t.tajuk}"`, ['Murid memerhati gambar dan menyatakan perkara yang dilihat', 'Murid membaca kad perkataan yang berkaitan', 'Murid mendengar contoh ujaran guru', 'Murid bersoal jawab secara berpasangan', 'Murid menyampaikan maklumat di hadapan kelas dengan sebutan yang jelas'], 'Kad gambar, kad perkataan'], kk: ['Murid dapat menyatakan 3 maklumat berdasarkan gambar', 'Murid dapat bersoal jawab dengan ayat yang lengkap', 'Murid dapat bertutur dengan sebutan yang jelas, intonasi yang betul dan sopan'], no: ['Bertutur dengan Baik', ['Sebutan jelas', 'Intonasi yang betul', 'Ayat lengkap', 'Bahasa yang sopan', 'Pandang pendengar', 'Beri alasan: kerana, supaya']], rum: 'Dapat bertutur untuk menyampaikan maklumat dengan sopan', lsn: 1 })],
   [/membaca|./, 'membaca dan memahami petikan', t => ({})]
 ].map(([r, n, fn]) => ({ r, n, fn }));
+/* contoh guru di hadapan dan semakan kefahaman semua murid di hujung setiap Langkah 1 */
+const CONTOH = [[/jawi|abjad|bunyi/, 'menyebut satu contoh dan murid mengikutinya'], [/imlak/, 'menulis satu perkataan sambil menyebut setiap suku kata'], [/mekanis/, 'menulis satu perkataan sambil menerangkan arah pergerakan pensel'], [/mengedit/, 'membetulkan satu ayat sambil menerangkan simbol mengedit'], [/penulisan/, 'mengembangkan satu isi menjadi dua ayat di papan putih'], [/maklumat/, 'mencari satu isi penting dan menulisnya dalam peta i-Think'], [/pemahaman/, 'menggariskan kata kunci dalam satu soalan dan mencari jawapannya dalam bahan bacaan'], [/membina/, 'membina satu ayat daripada dua kad perkataan sambil menerangkan susunannya'], [/cerita/, 'menceritakan satu babak dengan suara dan mimik muka watak'], [/kamus/, 'mencari satu perkataan dalam kamus langkah demi langkah'], [/sopan/, 'melakonkan satu ucapan yang sopan bersama-sama seorang murid'], [/mendengar/, 'menunjukkan cara mencatat kata kunci semasa mendengar'], [/bertutur/, 'menyampaikan satu maklumat dengan sebutan dan intonasi yang jelas'], [/peribahasa/, 'menggunakan satu peribahasa dalam satu situasi yang dilakonkan'], [/./, 'melafazkan satu baris dengan nada dan jeda yang sesuai']];
+function semak([a, b, c], n) {
+  const L = b.slice(), C = CONTOH.find(x => x[0].test(n))[1];
+  if (!L.some(x => /^Saya buat/.test(x))) L.splice(Math.min(2, L.length - 1), 0, `Saya buat: guru menunjuk cara dengan ${C}`);
+  return [a, [...L, 'Semakan kefahaman: semua murid menunjukkan ibu jari ke atas, ke tepi atau ke bawah, dan guru mengulang bahagian yang belum jelas'], c];
+}
 function puisi(t, n, baris, ciri) {
   if (t.bk) { /* the poem is in the textbook: point to it, do not write another one */
     const kerja = n === 'lagu' ? 'menyanyikan lagu' : n === 'sajak' ? 'mendeklamasikan sajak' : n === 'syair' ? 'melagukan syair' : 'melafazkan ' + n, di = `dalam buku teks muka surat ${t.bk.ms}`;
@@ -204,28 +211,29 @@ function isiAsas(f) {
     const kata = gilir(top.map(x => x.k), 8), I = gilir(top.map(x => x.i), 6), Y = gilir(top.map(x => x.y), 4);
     const pair = ([q, a, b], j) => q + `  ( ${j % 2 ? b + ' / ' + a : a + ' / ' + b} )`;
     const kenal = y => ayat ? `Baca ayat ini dengan kuat: ${y}` : `Kenal pasti ${g.n}: ${polos(y)}`;
-    const SI = [['Suluh apa itu?', 'Apakah perkataan yang muncul apabila disuluh?', 'Kadbod "Suluh apa itu?"', 'Murid ditayangkan satu kadbod yang diberi nama "Suluh apa itu?"', 'Murid menyuluh ke kiri atau ke kanan untuk mencari perkataan'], ['Kotak misteri', 'Apakah perkataan pada kad yang kamu keluarkan?', 'Kotak misteri', 'Murid ditunjukkan sebuah kotak misteri', 'Beberapa orang murid mengeluarkan kad dari dalam kotak dan membacanya']][hash(f.sp + g.n) % 2 ? 1 : 0];
-    return { t, n, nahu: 1, kata, gambar: (g4 => [...t.pic.filter(p => !g4.some(y => y[1] === p[1])).slice(0, 2), ...g4])(gilir(top.map(x => x.g), 4).map(foto)),
-      si: [SI[0], SI[1], ayat ? 'Apakah jenis ayat yang boleh dibina dengan perkataan ini?' : 'Perkataan-perkataan ini tergolong dalam kata apa?', kata.slice(0, 3).join(', '), n, SI[2]],
-      sa: [SI[3], 'Murid memberi fokus dengan memikirkan perkara yang ingin disampaikan', SI[4], 'Murid memerhati gambar dan disoal jawab mengenai perkataan yang ada', 'Guru mengaitkan set induksi dengan isi pelajaran'],
+    /* saya buat, kita buat, kamu buat: contoh Langkah 1 berbeza daripada soalan latihan */
+    const C = ayat ? [] : gilir(top.map(x => x.y.map(y => { const m = y.match(/\*([^*]+)\*/); return m && [y.replace(/\*[^*]+\*/, '___').replace(/\*/g, ''), m[1]]; }).filter(Boolean)), 3), J = C.length === 3 ? C : I, nx = (top[1] || g).n;
+    const buatan = ayat ? [`Saya buat: guru membaca "${polos(Y[0])}" dan menunjukkan ciri yang menjadikannya ${g.n}`, top.length > 1 ? `Kita buat: murid menyatakan jenis ayat bagi "${polos(Y[1])}" (${nx}) bersama-sama guru` : `Kita buat: murid menentukan sama ada "${g.x}" ialah ${g.n} atau bukan, serta memberikan sebab`, `Kamu buat: setiap pasangan menulis satu ${g.n} di papan putih mini`]
+      : [`Saya buat: guru melengkapkan "${J[0][0]}" dengan "${J[0][1]}" sambil menerangkan sebabnya`, `Kita buat: murid melengkapkan "${J[1][0]}" bersama-sama guru (jawapan: ${J[1][1]})`, `Kamu buat: murid menulis jawapan bagi "${J[2][0]}" di papan putih mini (jawapan: ${J[2][1]})`];
+    return { t, n, top, nahu: 1, kata, gambar: (g4 => [...t.pic.filter(p => !g4.some(y => y[1] === p[1])).slice(0, 2), ...g4])(gilir(top.map(x => x.g), 4).map(foto)),
+      si: ['Gambar situasi', 'Apakah yang kamu lihat dalam gambar ini?', '', '', '', 'Gambar situasi'],
       kk: [`Murid dapat menerangkan maksud ${n}`, `Murid dapat mengenal pasti 4 daripada 5 ${ayat ? n : n + ' dalam ayat'}`, ayat ? `Murid dapat membina 3 ${n} berdasarkan gambar` : `Murid dapat membina 3 ayat menggunakan ${n} yang betul`],
-      l1: [`Penerangan ${n}`, [`Murid diberi penerangan mengenai ${n}`, `Murid membaca contoh pada carta: ${polos(Y[0]).replace(/\.$/, '')}`, ayat ? `Murid diterangkan mengenai ciri-ciri ${n}` : `Murid menggariskan ${g.n} dalam ayat pada carta`, 'Murid meletakkan kad perkataan yang sesuai pada tempat kosong dalam carta ayat', 'Murid memadankan contoh dengan gambar', 'Murid menyalin nota ringkas dalam peta i-Think'], top.length > 1 ? 'Kad perkataan, carta ayat, kad nota ringkas' : `Kad perkataan ${g.n}, carta ayat, kad nota ringkas`],
+      l1: [`Penerangan ${n}`, [`Guru menerangkan maksud ${n} berpandukan gambar dan kad perkataan`, ...buatan, 'Murid mengangkat papan putih mini serentak dan guru menerangkan semula bahagian yang masih keliru', 'Murid menyalin nota ringkas dalam peta i-Think'], (top.length > 1 ? 'Kad perkataan' : `Kad perkataan ${g.n}`) + ', carta ayat, papan putih mini, kad nota ringkas'],
       nota1: top.map(x => (top.length > 1 ? cap(x.n) + ': ' : 'Maksud: ') + x.d).concat('Contoh: ' + kata.slice(0, 4).join(', ')),
       l3: ['Soalan latih tubi', [`Murid diberikan lembaran kerja ${n} mengikut tahap`, 'Murid boleh berbincang untuk menyelesaikan latihan tersebut', 'Bimbingan: murid melengkapkan ayat berpandukan gambar dan pilihan jawapan', 'Pengukuhan: murid mengisi tempat kosong dan membetulkan ayat', `Pengayaan: murid membina ayat sendiri`, 'Murid yang salah membuat pembetulan dalam buku latihan'], top.length > 1 ? 'Lembaran kerja' : 'Lembaran kerja ' + n],
       rum: `Dapat mengenal pasti dan menggunakan ${n} dengan betul`, tb: `${n} (${kata.slice(0, 4).join(', ')})`,
       soalan: [`Isi tempat kosong: ${I[0][0]}`, kenal(Y[0]), `Berikan dua contoh ${g.n}.`, `Isi tempat kosong: ${I[1][0]}`, `Betulkan ayat: ${g.s[0]}`, ayat ? `Bina satu ${g.n} tentang ${t.pic[0][0]}.` : `Bina satu ayat menggunakan "${kata[1]}".`, `Isi tempat kosong: ${I[2][0]}`, `Bonus: ceritakan tentang ${t.pic[0][0]} menggunakan ${g.n}!`],
       nota: [cap(top.length > 1 ? (/^kata/.test(g.n) ? 'Golongan kata' : 'Jenis ayat') : g.n), top.length > 1 ? top.flatMap(x => [cap(x.n) + ': ' + x.k.slice(0, 3).join(', '), polos(x.y[0]), ...(top.length < 3 ? [polos(x.y[1])] : [])]).slice(0, 6) : [g.d.split(/(?<=[a-z)])\.\s/)[0], kata.slice(0, 4).join(' · '), kata.slice(4, 8).join(' · '), polos(g.y[0]), polos(g.y[1]), `Betul: ${g.s[1]}`]],
       lk: { a: [ayat ? `Tandakan (/) jika ${g.n}: ${polos(g.y[0])}  (     )` : `Bulatkan ${g.n}: ${polos(Y[0])}`, ayat ? `Tandakan (/) jika ${g.n}: ${g.x}  (     )` : `Bulatkan ${(top[1] || g).n}: ${polos(Y[1])}`, 'Pilih jawapan: ' + pair(I[0], 0)], b: ['Pilih jawapan: ' + pair(I[1], 1), 'Isi tempat kosong: ' + I[2][0], `Betulkan ayat: ${g.s[0]}`], c: [ayat ? `Bina dua ${g.n} berdasarkan gambar.` : `Bina dua ayat menggunakan "${kata[0]}" dan "${kata[2]}".`, `Tulis tiga ayat tentang ${tj(t)}. Gariskan ${g.n}${ayat ? '' : ' yang digunakan'}.`] },
-      carta: I.slice(0, 3).map(x => [x[0], x[1]]), psa: `Murid sudah biasa menggunakan ${n} dalam perbualan harian.` };
+      carta: J.slice(0, 3).map(x => [x[0], x[1]]), psa: `Murid sudah biasa menggunakan ${n} dalam perbualan harian.` };
   }
   /* kemahiran */
   const x = g.fn(t), q = t.q, kata = (x.ka || t.kosa).slice(0, 8), ayat = P5(t);
   const so = x.so || [...tq(t), `Apakah maksud perkataan "${kata[0]}"?`, `Bina satu ayat menggunakan "${kata[1]}".`, 'Apakah nilai murni yang kamu pelajari?', `Bonus: ceritakan semula "${t.tajuk}" dengan ayat kamu sendiri!`];
   const si = x.si || ['Gambar situasi', 'Apakah yang kamu lihat dalam gambar ini?', `Apakah yang kamu tahu tentang ${lc(t.pic[0][0])}?`, t.pic.slice(0, 2).map(p => p[0]).join(', '), 'murid menyatakan pengalaman masing-masing', 'Gambar situasi'];
-  return { t, n: g.n, kata, teks: x.puisi ? { tajuk: cap(g.n), baris: x.puisi } : t.p ? { tajuk: t.tajuk, p: t.p } : null, gambar: x.g ? x.g.map(s => foto(s).reverse()) : t.pic.slice(0, 6), si,
-    sa: [/misteri|Kadbod/.test(si[5]) ? `Murid ditunjukkan ${lc(si[5])}` : /Rakaman/.test(si[5]) ? 'Murid mendengar rakaman yang dimainkan oleh guru' : `Murid ditayangkan ${lc(si[5])} yang berkaitan dengan "${t.tajuk}"`, 'Murid memerhati dan memikirkan perkara yang ingin disampaikan', 'Murid disoal jawab oleh guru', 'Murid menyatakan jawapan dengan ayat yang lengkap', 'Guru mengaitkan set induksi dengan isi pelajaran'],
+  return { t, n: g.n, kata, ayatT: P5({ p: temaOf(f).p }), teks: x.puisi ? { tajuk: cap(g.n), baris: x.puisi } : t.p ? { tajuk: t.tajuk, p: t.p } : null, gambar: x.g ? x.g.map(s => foto(s).reverse()) : t.pic.slice(0, 6), si,
     kk: x.kk || ['Murid dapat membaca petikan dengan sebutan yang betul dan intonasi yang sesuai', 'Murid dapat menyatakan maksud 4 daripada 5 kosa kata', 'Murid dapat menjawab 3 daripada 4 soalan berdasarkan petikan'],
-    l1: x.l1 || [`Bacaan teks "${t.tajuk}"`, ['Murid membaca petikan bersama-sama guru', 'Murid dibimbing membaca dengan sebutan, nada dan intonasi yang sesuai', 'Murid mengenal pasti perkataan baharu dan membincangkan maksudnya', 'Murid mencari isi penting yang terdapat dalam petikan', 'Murid bersoal jawab tentang kandungan petikan'], 'Petikan, kad perkataan'],
+    l1: semak(x.l1 || [`Bacaan teks "${t.tajuk}"`, [`Murid membaca kad perkataan baharu dan meneka maksudnya: ${t.kosa.slice(0, 4).join(', ')}`, 'Saya buat: guru membaca satu bahagian dengan kuat dan menyuarakan cara mencari isi penting', 'Kita buat: murid membaca bahagian seterusnya bersama-sama guru dan menggariskan kata kunci', 'Kamu buat: murid membaca secara berpasangan, seorang membaca dan seorang menyemak sebutan serta intonasi', 'Murid bersoal jawab tentang kandungan petikan: siapa, apa, di mana, mengapa'], 'Petikan, kad perkataan'], g.n),
     nota1: ['Kosa kata: ' + t.kosa.slice(0, 4).join(', ')],
     l3: x.l3 || (x.lsn ? ['Cuba sendiri', ['Murid menjawab soalan secara lisan dan bertulis dalam lembaran kerja', 'Bimbingan: murid menjawab dengan bantuan gambar dan perkataan', 'Pengukuhan: murid menjawab dengan ayat yang lengkap', 'Pengayaan: murid menyampaikan idea sendiri di hadapan kelas', 'Guru memberikan pujian dan membetulkan sebutan'], 'Lembaran kerja'] : ['Lembaran kerja', ['Murid diberikan lembaran kerja mengikut tahap', 'Murid menyiapkan lembaran kerja dengan merujuk petikan', 'Bimbingan: murid menjawab dengan bantuan gambar dan perkataan', 'Pengayaan: murid menulis jawapan dengan idea sendiri', 'Murid membuat pembetulan dalam buku latihan'], 'Lembaran kerja']),
     rum: x.rum || 'Dapat membaca petikan dan menyatakan isi penting', tb: x.tb, soalan: so.slice(0, 8),
@@ -235,29 +243,29 @@ function isiAsas(f) {
 }
 
 /* ---------- RPH ---------- */
-function tpl(f, base, fit) {
-  const L = isi(f), bk = L.t.bk, d = base, n = String(+f.murid || 30), t = +f.tempoh || 60, st = base.langkah[2], roda = /^Roda soalan/.test(f.strategi);
+function tpl(f, base, fit, P) {
+  const L = isi(f), bk = L.t.bk, d = base, n = String(+f.murid || 30), t = +f.tempoh || 60, s0 = KC.pdpc.setInduksi(f, P), l2 = KC.pdpc.aktiviti(f, P, Math.round(t / 4)), pn = KC.pdpc.penutup(f, P);
   const sb = s => s.split(', ');
-  const l2 = roda ? { isi: ['Roda soalan', L.nahu ? 'Soalan mengandungi ' + L.n : 'Soalan berkaitan ' + (L.teks ? `"${L.t.tajuk}"` : L.n)], aktiviti: ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan diberikan satu papan putih mini', 'Murid memutarkan roda soalan', 'Murid mengambil soalan pada baju soalan mengikut nombor roda itu berhenti', 'Murid menyiapkan soalan tersebut di atas papan putih mini yang diberikan', 'Murid yang berjaya menjawab diberikan peneguhan positif'], bbm: 'Papan putih mini, roda soalan, baju soalan' } : { isi: st.isi, aktiviti: st.aktiviti, bbm: st.catatan[0].replace(/^BBM:\s*/, '') };
   d.kriteria = L.kk;
   d.sistemBahasa = ['Tatabahasa: ' + (L.tb || 'kata nama, kata kerja'), 'Kosa kata: ' + L.t.kosa.slice(0, 5).join(', ')];
-  d.emk = ['Nilai Murni: ' + L.t.v, /Alam|Pertanian/.test(L.t.n) ? 'Kelestarian Alam Sekitar: menjaga alam dan sumber makanan' : /Ekonomi/.test(L.t.n) ? 'Keusahawanan: mengurus wang dengan cermat' : /Jati|Perpaduan|budaya/.test(L.t.n) ? 'Patriotisme dan Kewarganegaraan: menyayangi negara dan warisan' : 'Kreativiti dan Inovasi: menjana idea melalui aktiviti ' + lc(f.strategi), 'Teknologi Maklumat dan Komunikasi (TMK): tayangan gambar'];
+  d.emk = ['Nilai Murni: ' + L.t.v, /Alam|Pertanian/.test(L.t.n) ? 'Kelestarian Alam Sekitar: menjaga alam dan sumber makanan' : /Ekonomi/.test(L.t.n) ? 'Keusahawanan: mengurus wang dengan cermat' : /Jati|Perpaduan|budaya/.test(L.t.n) ? 'Patriotisme dan Kewarganegaraan: menyayangi negara dan warisan' : 'Kreativiti dan Inovasi: menjana idea melalui aktiviti ' + lc(P.aktN), 'Teknologi Maklumat dan Komunikasi (TMK): tayangan gambar'];
   d.strategi = ['KB: menghubung kait pengalaman, memproses maklumat', 'KP: verbal linguistik, interpersonal', 'BCB: mengumpul dan memproses maklumat tentang ' + L.n, 'Pembelajaran Kontekstual: menghubung kait ' + (L.nahu ? L.n : tj(L.t)) + ' dengan kehidupan seharian murid', 'Pembelajaran Konstruktivisme: membina kefahaman melalui bacaan dan latihan'];
   d.psa = L.psa;
   const steps = [
-    { nama: 'Set Induksi', minit: 5, isi: [L.si[0], `Soalan guru: (i) ${L.si[1]} (ii) ${L.si[2]}`, `Jangkaan jawapan: (i) ${L.si[3]} (ii) ${L.si[4]}`], aktiviti: L.sa, catatan: ['BBM: ' + L.si[5], 'KP: Verbal linguistik', 'KB: Menghubung kait pengalaman'] },
+    { nama: 'Set Induksi', minit: 5, isi: s0.isi, aktiviti: s0.aktiviti, catatan: s0.catatan },
     { nama: 'Langkah 1', minit: 20, isi: [L.l1[0], ...L.nota1], aktiviti: L.l1[1], catatan: ['BBM: ' + L.l1[2], 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik'] },
-    { nama: 'Langkah 2', minit: 15, isi: l2.isi, aktiviti: l2.aktiviti, catatan: ['BBM: ' + l2.bbm, 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Koperatif', 'KP: Interpersonal, verbal linguistik', 'Nilai Murni: Kerjasama, kerajinan'] }
+    { nama: 'Langkah 2', minit: 15, isi: l2.isi, aktiviti: l2.aktiviti, catatan: l2.catatan }
   ];
   const akhir = { isi: [L.l3[0]], aktiviti: L.l3[1], catatan: ['BBM: ' + L.l3[2], 'KP: Verbal linguistik, interpersonal', 'EK: EK1:1.4', 'Kaedah: Pembelajaran Konstruktivisme', 'Nilai: Kerjasama', `Penilaian KK(iii): ${f.pbd} – ${lc(L.kk[2].replace(/^Murid dapat /, ''))}`] };
   if (t >= 90) {
-    const mah = /mahjung/.test(l2.bbm + L.l3[2]);
+    const mah = /mahjung/i.test(l2.catatan[0] + L.l3[2]);
     steps.push({ nama: 'Langkah 3', minit: 20, isi: mah ? ['Cerita daripada gambar'] : ['Peta i-Think kumpulan'], aktiviti: mah ? ['Setiap kumpulan mendapat satu set kad gambar', 'Murid berbincang dan membina ayat bagi setiap gambar', 'Murid menulis ayat di papan putih mini', 'Wakil kumpulan membacakan ayat di hadapan kelas', 'Guru dan murid membetulkan ayat bersama-sama'] : ['Murid diberi kertas mahjung dan pen marker', `Murid berbincang di dalam kumpulan tentang ${L.n}`, 'Setiap kumpulan menghasilkan peta i-Think', 'Wakil kumpulan membentangkan hasil mereka', 'Murid lain memberi perhatian dan menyemak maklumat'], catatan: ['BBM: ' + (mah ? 'Kad gambar, papan putih mini' : 'Kertas mahjung, pen marker'), 'KP: Verbal linguistik, interpersonal', 'Kaedah: Pembelajaran Konstruktivisme', 'Nilai: Kerjasama'] }, { nama: 'Langkah 4', minit: 25, ...akhir });
   } else steps.push({ nama: 'Langkah 3', minit: 15, ...akhir });
-  steps.push({ nama: 'Penutup', minit: 5, isi: ['Kognitif: Rumusan isi pelajaran', '(i) ' + L.rum, 'Sosial: Penerapan nilai ' + L.t.v.split(',')[0]], aktiviti: ['Murid dan guru bersoal jawab berkaitan topik yang dipelajari', 'Murid menyatakan kefahaman dengan membuat rumusan', 'Murid dan guru merumus isi pelajaran yang telah dipelajari'], catatan: ['KB: Menghubung kait pengalaman', 'KP: Verbal linguistik'] });
+  steps.push({ nama: 'Penutup', minit: 5, isi: ['Kognitif: Rumusan isi pelajaran', '(i) ' + L.rum, 'Sosial: Penerapan nilai ' + L.t.v.split(',')[0]], aktiviti: pn.aktiviti, catatan: ['BBM: Kad tiket keluar', 'KB: Menilai kefahaman sendiri', 'KP: Intrapersonal, verbal linguistik'] });
   steps.forEach(l => { l.catatan[0] = l.catatan[0].replace(/^BBM: (.*)$/, (_, b) => 'BBM: ' + b.split(', ').map(cap).join(', ')); });
   d.langkah = fit(steps, t);
-  const jum = x => /buku teks|buku aktiviti|lembaran|petikan|nota ringkas/i.test(x) ? n : /papan putih|marker|mahjung|skrip|tugasan kumpulan/i.test(x) ? '6' : /nota lekat/i.test(x) ? n : '1';
+  const JM = Object.fromEntries([...s0.bbm, ...l2.bbm].filter(x => x[1]).map(x => [x[0].toLowerCase(), x[1]]));
+  const jum = x => JM[x.toLowerCase()] || (/buku teks|buku aktiviti|lembaran|petikan|nota ringkas|tiket/i.test(x) ? n : /papan putih|marker|mahjung|skrip|tugasan kumpulan/i.test(x) ? '6' : /nota lekat/i.test(x) ? n : '1');
   const seen = new Set(), B = [];
   [bk ? `${bk.nama} (${bk.jilid ? `Jilid ${bk.jilid}, ` : ''}ms ${bk.ms})` : 'Buku teks Bahasa Melayu', 'Gambar situasi', ...d.langkah.flatMap(l => l.catatan.filter(c => /^BBM:/.test(c)).flatMap(c => sb(c.slice(4).trim())))].forEach((p, i) => { const k = p.toLowerCase(); if (!seen.has(k) && !(bk && i && p === bk.bbm)) { seen.add(k); B.push({ perkara: cap(p), jumlah: jum(p) }); } });
   if (/papan putih/i.test(B.map(b => b.perkara).join()) && !seen.has('pen marker')) B.push({ perkara: 'Pen marker', jumlah: '6' });
@@ -283,5 +291,5 @@ function lengkap(f) {
   if (jAuto) au.tajuk = f.tajuk = temaOf({ ...f, tajuk: '' }).t;
   return f;
 }
-KC.bm = { is, tpl, kit, isi, lengkap, TEMA: TEMA.map(t => t.n), HAVE, topik: f => isi(f).n };
+KC.bm = { PERI: TEMA.flatMap(t => t.b), is, tpl, kit, isi, lengkap, TEMA: TEMA.map(t => t.n), HAVE, topik: f => isi(f).n };
 }
