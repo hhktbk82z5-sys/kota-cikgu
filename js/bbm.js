@@ -43,10 +43,16 @@ const STOP = new Set('dan yang untuk dengan dalam pada atau serta oleh ini itu k
 
 /* BBM catalogue: how to use / prepare common teaching aids */
 const CAT = [
+  [/petikan/, 'Bercetak', 'Murid membaca petikan secara kelas, kumpulan dan individu.', 'Cetak petikan satu salinan seorang, atau tayang di papan putih.', ''],
+  [/baju soalan/, 'Maujud', 'Gantung baju bernombor; murid mengambil soalan mengikut nombor pada roda.', 'Gunting kertas warna bentuk baju, tulis nombor dan soalan, sepit pada tali.', 'roda'],
+  [/kotak/, 'Maujud', 'Murid mengeluarkan kad dari dalam kotak dan membacanya.', 'Balut kotak dengan kertas warna, tebuk lubang dan masukkan kad perkataan.', 'kata'],
+  [/rakaman/, 'Audio', 'Mainkan rakaman dua kali; murid mendengar dan memberikan respons.', 'Uji pembesar suara sebelum kelas.', ''],
+  [/kamus/, 'Bercetak', 'Murid mencari makna perkataan secara berkumpulan.', 'Pinjam kamus dari perpustakaan, satu bagi setiap kumpulan.', ''],
+  [/kad (huruf|suku kata)/, 'Grafik', 'Imbas kad; murid menyebut bunyi huruf atau suku kata.', 'Cetak pada kad manila, laminasi dan potong.', 'kata'],
   [/kadbod|suluh/, 'Maujud', 'Tunjukkan di hadapan kelas untuk mencetus rasa ingin tahu murid.', 'Kadbod A3, kertas warna dan gam. Sediakan 30 minit lebih awal.', 'situasi'],
   [/gambar situasi|gambar|poster|slaid|video|tayangan/, 'Grafik', 'Tayang atau tampal di papan putih; murid memerhati dan menjawab soalan guru.', 'Cetak gambar situasi A4/A3 berwarna, atau guna butang Tayang di kelas.', 'situasi'],
   [/kad gambar/, 'Grafik', 'Edar kepada kumpulan; murid menamakan dan membina ayat berdasarkan gambar.', 'Cetak kad gambar, laminasi dan potong ikut garisan.', 'gambar'],
-  [/kad (perkataan|imbasan|kata)|kad nota/, 'Grafik', 'Imbas kad satu demi satu; murid membaca dan menggunakan perkataan dalam ayat.', 'Cetak pada kad manila, laminasi supaya boleh diguna semula.', 'kata'],
+  [/kad (perkataan|imbasan|kata)/, 'Grafik', 'Imbas kad satu demi satu; murid membaca dan menggunakan perkataan dalam ayat.', 'Cetak pada kad manila, laminasi supaya boleh diguna semula.', 'kata'],
   [/roda/, 'Maujud', 'Wakil kumpulan memutar roda; kumpulan menjawab soalan mengikut nombor.', 'Cetak roda A3, lekat pada kadbod, pasang paksi dengan pin tekan dan anak panah kertas.', 'roda'],
   [/kad soalan|kad tugasan|soalan/, 'Bercetak', 'Edar satu kad bagi setiap pasangan atau kumpulan.', 'Cetak kad soalan dan potong ikut garisan.', 'soalan'],
   [/carta|peta|i-think|nota|mahjung/, 'Grafik', 'Bina peta i-Think bersama murid sebagai nota ringkas.', 'Cetak peta i-Think, atau lukis semula pada kertas mahjung.', 'nota'],
@@ -68,7 +74,7 @@ function tpl(f, d) {
   const bahasa = /Bahasa/i.test(f.subjek), math = /Matematik/i.test(f.subjek);
   const seen = new Set(), pics = [];
   LEX.forEach(([re, e, w]) => { if (new RegExp('(^|[^\\p{L}])(?:' + re.source + ')', 'u').test(text) && !seen.has(e)) { seen.add(e); pics.push({ e, t: w }); } });
-  (SUBJ[f.subjek] || (f.subjek === 'Alam dan Manusia' && SUBJ.Sains) || GEN).forEach(([e, w]) => { if (pics.length < 6 && !seen.has(e)) { seen.add(e); pics.push({ e, t: w }); } });
+  (SUBJ[f.subjek] || (f.subjek === 'Alam dan Manusia' && SUBJ.Sains) || GEN).forEach(([e, w]) => { if (pics.length < 6 && !seen.has(e)) { seen.add(e); pics.push({ e, t: w, am: 1 }); } });
   const words = [];
   [f.tajuk, f.tema, strip(f.sp)].join(' ').split(/[^\p{L}-]+/u).map(w => w.toLowerCase()).forEach(w => { if (w.length > 3 && !STOP.has(w) && !words.includes(w)) words.push(w); });
   pics.forEach(p => { if (words.length < 8 && !words.includes(p.t)) words.push(p.t); });
@@ -103,8 +109,8 @@ function cadFrom(d, f) {
     const m = catOf(nama) || [0, 'Maujud', 'Guna semasa ' + l.nama.toLowerCase() + '.', 'Sediakan sebelum kelas bermula.', ''];
     out.push({ langkah: l.nama, nama: nama.charAt(0).toUpperCase() + nama.slice(1), jenis: m[1], guna: m[2], sedia: m[3], gambar: m[4] });
   })));
-  if (!out.some(c => c.gambar === 'lk')) out.push({ langkah: 'Langkah 3', nama: 'Lembaran kerja terbeza', jenis: 'Bercetak', guna: CAT[7][2], sedia: CAT[7][3], gambar: 'lk' });
-  if (!out.some(c => c.gambar === 'nota')) out.push({ langkah: 'Penutup', nama: 'Peta i-Think rumusan', jenis: 'Grafik', guna: 'Murid melengkapkan peta bersama guru sebagai rumusan.', sedia: CAT[6][3], gambar: 'nota' });
+  if (!out.some(c => c.gambar === 'lk')) out.push({ langkah: 'Langkah 3', nama: 'Lembaran kerja terbeza', jenis: 'Bercetak', guna: 'Edar mengikut tahap murid: A bimbingan, B pengukuhan, C pengayaan.', sedia: 'Fotostat satu salinan seorang.', gambar: 'lk' });
+  if (!out.some(c => c.gambar === 'nota')) out.push({ langkah: 'Penutup', nama: 'Peta i-Think rumusan', jenis: 'Grafik', guna: 'Murid melengkapkan peta bersama guru sebagai rumusan.', sedia: 'Cetak peta i-Think, atau lukis semula pada kertas mahjung.', gambar: 'nota' });
   return out;
 }
 
@@ -168,6 +174,7 @@ function libKey(t) {
 /* which photo an item uses: its own choice, else the library, else a Wikipedia search on its word */
 function refOf(it, word) {
   if (it.img) return it.img === 'none' ? null : it.img;
+  if (it.ph) return LIBX && LIBX[it.ph] ? 'lib:' + it.ph : null; // photo named by the lesson bank
   if (it.x) return LIBX && LIBX[word] ? 'lib:' + word : null; // exact photo or none: never a near match
   const k = libKey(word); if (k) return 'lib:' + k;
   return ONLINE() && word ? 'q:' + String(word).toLowerCase().trim() : null;
@@ -175,7 +182,7 @@ function refOf(it, word) {
 const sitWord = k => k.situasi.q || k.situasi.tajuk;
 function sitRef(k) {
   const s = k.situasi; if (s.img) return s.img === 'none' ? null : s.img;
-  const r = refOf({ x: s.x }, sitWord(k)); if (r && (r.startsWith('lib:') || !k.gambar[0])) return r;
+  const r = refOf({ x: s.x, ph: s.ph }, sitWord(k)); if (r && (r.startsWith('lib:') || !k.gambar[0])) return r;
   const refs = k.gambar.map(g => refOf(g, g.t)).filter(Boolean);
   const wide = refs.find(x => { const e = x.startsWith('lib:') && LIBX[x.slice(4)]; return e && e.w >= e.h * 1.25; });
   return wide || refs[0] || r;
@@ -235,7 +242,7 @@ async function resolve(ref) {
   PH.set(ref, { src: null, pending: true });
   let v = null;
   try {
-    if (ref.startsWith('lib:')) { const e = LIBX[ref.slice(4)]; if (e) v = { src: await blobURL(await (await fetch('img/bbm/' + e.f)).blob()), cr: e.a + ' · ' + e.l, u: e.u }; }
+    if (ref.startsWith('lib:')) { const e = LIBX[ref.slice(4)]; if (e) v = { src: await blobURL(await (await fetch('img/bbm/' + e.f)).blob()), cr: e.a + ' · ' + e.l, u: e.u }, e.h > e.w * 1.05 && TOP.add(v.src); }
     else if (ref.startsWith('up:')) { const s = localStorage.getItem('kc-foto-' + ref.slice(3)); if (s) v = { src: s, cr: 'Foto guru' }; }
     else if (ref.startsWith('wm:') || ref.startsWith('q:')) {
       v = await idb.get(ref);
@@ -265,7 +272,9 @@ async function upload(file) {
 }
 const wmRef = hit => 'wm:' + [hit.url, hit.cr, hit.u].join('\u0001');
 const credits = k => { const out = []; [-1, ...k.gambar.map((_, i) => i)].forEach(i => { const p = ofItem(k, i); if (p && p.cr && p.cr !== 'Foto guru') out.push([i < 0 ? 'Gambar situasi' : 'Kad ' + (i + 1) + ' (' + k.gambar[i].t + ')', p.cr, p.u]); }); return out; };
-const img = (src, x, y, w, h, clip) => `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"${clip ? ` clip-path="url(#${clip})"` : ''}/>`;
+/* upright photos keep their top (heads, faces) when a card crops them */
+const TOP = new Set();
+const img = (src, x, y, w, h, clip) => `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMid${TOP.has(src) ? 'YMin' : 'YMid'} slice"${clip ? ` clip-path="url(#${clip})"` : ''}/>`;
 
 /* ---------- SVG drawing ---------- */
 let seq = 0;
@@ -378,9 +387,18 @@ function sLK(k, f) {
   body += `<rect x="40" y="${H - 108}" width="${W - 80}" height="56" rx="16" fill="#faf5f8"/>` + tx(60, H - 74, `Markah: ____ / ${no}`, { fs: 17, w: 700 }) + tx(W - 250, H - 74, 'Perasaan saya:', { fs: 15, c: '#6f5a69', a: 'end' }) + tx(W - 60, H - 80, '😀  🙂  😐', { fs: 26, emoji: true, a: 'end', mid: true });
   return svg(W, H, body + foot(W, H, f, 'Lembaran kerja'));
 }
-const KIND = { situasi: ['Gambar situasi', 'Set Induksi', 'land', sSituasi], gambar: ['Kad gambar', '6 kad', 'port', sGambar], kata: ['Kad perkataan', 'kad imbasan', 'land', sKata], roda: ['Roda soalan', 'Langkah 2', 'port', sRoda], soalan: ['Kad soalan', 'Langkah 2', 'port', sSoalan], nota: ['Peta i-Think', 'nota ringkas', 'land', sNota], lk: ['Lembaran kerja', 'PdP terbeza', 'port', sLK] };
+function sTeks(k, f) {
+  const W = 794, H = 1123, t = k.teks, ph = ofItem(k, -1), id = 't' + (++seq);
+  let y = 190, b = head(W, t.baris ? t.tajuk : 'Petikan', t.baris ? 'Baca dengan sebutan dan intonasi yang betul' : 'Baca petikan dengan sebutan dan intonasi yang betul', '#8cc8ef');
+  if (ph) { b += `<defs><clipPath id="${id}"><rect x="40" y="140" width="${W - 80}" height="380" rx="24"/></clipPath></defs>` + img(ph.src, 40, 140, W - 80, 380, id) + tx(W - 56, 508, ph.cr === 'Foto guru' ? '' : 'Foto: ' + ph.cr, { fs: 11, c: '#fff', a: 'end' }); y = 580; }
+  if (t.baris) b += lines(W / 2, y + 30, t.baris, { fs: 30, lh: 58, a: 'middle', w: 700 });
+  else { const L = wrap(t.p, W - 150, 25); b += tx(W / 2, y, t.tajuk, { fs: 32, w: 700, a: 'middle' }) + lines(64, y + 56, L, { fs: 25, lh: 42 }); }
+  return svg(W, H, b + foot(W, H, f, t.baris ? t.tajuk : 'Petikan'));
+}
+const KIND = { teks: ['Petikan', 'Langkah 1', 'port', sTeks], situasi: ['Gambar situasi', 'Set Induksi', 'land', sSituasi], gambar: ['Kad gambar', '6 kad', 'port', sGambar], kata: ['Kad perkataan', 'kad imbasan', 'land', sKata], roda: ['Roda soalan', 'Langkah 2', 'port', sRoda], soalan: ['Kad soalan', 'Langkah 2', 'port', sSoalan], nota: ['Peta i-Think', 'nota ringkas', 'land', sNota], lk: ['Lembaran kerja', 'PdP terbeza', 'port', sLK] };
 function sheets(k, f) {
   const ids = ['situasi', 'gambar', 'kata', roda(f) ? 'roda' : 'soalan', 'nota', 'lk'];
+  if (k.teks) ids.splice(1, 0, 'teks');
   return ids.map(id => { const [t, sub, o, fn] = KIND[id]; return { id, t, sub, o, svg: fn(k, f) }; });
 }
 
@@ -402,11 +420,55 @@ function printPages(k, f) {
   const crd = cr.length ? `<p class="cap" style="margin-top:14px"><b>Kredit foto</b> (Wikimedia Commons, lesen bebas):<br>${cr.map(([w, c, u]) => `${esc(w)}: ${esc(c)}${u ? ' — ' + esc(u) : ''}`).join('<br>')}</p>` : '';
   return cad.replace('</table></div>', '</table>' + crd + '</div>') + sh.map((s, i) => `<div class="pg ${s.o}"><p class="cap">Lampiran BBM ${i + 1}: ${esc(s.t)}</p>${s.svg.replace(/width="\d+" height="\d+"/, 'width="100%"')}</div>`).join('');
 }
+/* ---------- small pictures for the RPH itself: one for every BBM named in "Catatan" ---------- */
+const TW = 320, TH = 240, bx = (x, y, w, h, fill, r = 10, more = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${more}/>`;
+const kad = (t, x, y, w, h, c, rot = 0) => `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})">${bx(x, y, w, h, '#fff', 8, `stroke="${c}" stroke-width="5"`)}${tx(x + w / 2, y + h / 2 + 1, t, { fs: Math.min(h * .5, w * 1.55 / Math.max(3, String(t).length)), w: 700, a: 'middle', mid: true })}</g>`;
+const kotakFoto = (k, i, x, y, w, h, rot = 0) => { const p = ofItem(k, i), g = i < 0 ? { e: k.situasi.emoji[0], t: '' } : k.gambar[i]; if (!g) return ''; const id = 'z' + (++seq), ih = h - 26; return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})">${bx(x, y, w, h, '#fff', 8, 'stroke="#d9cbd4" stroke-width="2"')}${p ? `<defs><clipPath id="${id}"><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${ih - 6}" rx="5"/></clipPath></defs>${img(p.src, x + 6, y + 6, w - 12, ih - 6, id)}` : tx(x + w / 2, y + ih / 2 + 4, g.e || '⭐', { fs: ih * .7, emoji: true, a: 'middle', mid: true })}${tx(x + w / 2, y + h - 13, g.t, { fs: Math.min(15, w * 1.5 / Math.max(4, g.t.length)), w: 700, a: 'middle', mid: true })}</g>`; };
+const kertas = (x, y, w, h, n, c = '#cbbdc6') => bx(x, y, w, h, '#fff', 4, 'stroke="#b9a9b4" stroke-width="2"') + Array.from({ length: n }, (_, i) => bx(x + 14, y + 18 + i * ((h - 30) / n), (w - 28) * (i % 3 === 2 ? .6 : 1), 4, c, 2)).join('');
+const THUMB = [
+  [/suluh|kadbod(?!.*carta)/, (k) => bx(14, 14, 292, 212, '#33373f', 8) + bx(14, 14, 292, 46, '#e9b94a', 8) + tx(160, 39, 'SULUH APA ITU?', { fs: 27, w: 700, a: 'middle', mid: true }) + `<path d="M84 186 L262 74 L296 168 Z" fill="#ffe9a3" opacity=".9"/><g transform="rotate(-24 62 186)">${bx(22, 172, 62, 30, '#d8a24a', 6)}<path d="M84 166 L106 156 V218 L84 208 Z" fill="#c98f34"/></g>` + tx(238, 134, k.kata.item[0], { fs: Math.min(34, 190 / Math.max(3, k.kata.item[0].length)), w: 700, a: 'middle', mid: true }) + tx(88, 92, '?', { fs: 42, w: 700, c: '#7f8794', a: 'middle', mid: true }) + tx(226, 206, '?', { fs: 30, w: 700, c: '#7f8794', a: 'middle', mid: true })],
+  [/kotak/, k => kad(k.kata.item[0], 92, 22, 104, 62, '#ff9f87', -9) + kad(k.kata.item[1] || '?', 158, 34, 100, 58, '#8cc8ef', 12) + `<path d="M58 92 H262 L246 222 H74 Z" fill="#c7a6ee"/><path d="M48 76 H272 V104 H48 Z" fill="#a884d6"/><ellipse cx="160" cy="90" rx="70" ry="9" fill="#4a3361"/>` + tx(160, 164, '?', { fs: 84, w: 700, c: '#fff', a: 'middle', mid: true })],
+  [/baju/, () => `<path d="M8 34 Q160 62 312 34" stroke="#8a7a86" stroke-width="3" fill="none"/><path d="M8 138 Q160 166 312 138" stroke="#8a7a86" stroke-width="3" fill="none"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 18 + (i % 4) * 74, y = (i < 4 ? 42 : 146) + [0, 7, 7, 0][i % 4]; return `<g transform="translate(${x} ${y})"><path d="M14 4 L26 0 Q32 8 38 0 L50 4 L64 22 L52 32 L48 26 V70 H16 V26 L12 32 L0 22 Z" fill="${PAL[i]}"/>${bx(27, -8, 10, 14, '#c98f34', 2)}${tx(32, 46, i + 1, { fs: 28, w: 700, c: '#fff', a: 'middle', mid: true })}</g>`; }).join('')],
+  [/roda/, k => `<path d="M124 190 L92 234 H112 L142 196 Z M196 190 L228 234 H208 L178 196 Z" fill="#c98f34"/>` + wheel(Math.max(4, Math.min(10, k.soalan.length)), 98, 160, 116) + '<path d="M144 2 H176 L160 34 Z" fill="#2e1f2c" stroke="#fff" stroke-width="2"/>'],
+  [/burger/, () => `<path d="M70 84 Q160 -14 250 84 Z" fill="#e39a45"/>` + bx(70, 92, 180, 22, '#fff', 3, 'stroke="#ccc"') + bx(70, 118, 180, 22, '#fff', 3, 'stroke="#ccc"') + bx(64, 144, 192, 14, '#7cc24a', 7) + bx(68, 162, 184, 20, '#8a4b2a', 9) + bx(70, 188, 180, 30, '#e39a45', 14)],
+  [/papan putih/, k => [0, 1, 2].map(i => bx(14 + i * 100, 58, 92, 122, '#fff', 8, `stroke="${PAL[i * 2]}" stroke-width="7"`) + bx(44 + i * 100, 48, 32, 14, '#6d7480', 4) + tx(60 + i * 100, 118, k.kata.item[i] || '', { fs: Math.min(22, 120 / Math.max(4, (k.kata.item[i] || '').length)), a: 'middle', mid: true, w: 700, c: '#3c5f9b' })).join('') + bx(110, 200, 92, 12, '#2f5fb3', 6) + bx(196, 199, 20, 14, '#1d3c73', 4)],
+  [/marker|\bpen\b|pensel warna/, () => ['#e2574c', '#2f6fd0', '#3aa35c', '#2e1f2c'].map((c, i) => `<g transform="translate(${34 + i * 66} 24) rotate(${i * 4 - 6} 26 96)">${bx(0, 52, 50, 130, '#fff', 8, 'stroke="#c9c0c6" stroke-width="2"')}${bx(0, 0, 50, 62, c, 8)}${bx(0, 140, 50, 30, c, 4)}${bx(36, 8, 7, 44, '#fff', 3, 'opacity=".4"')}</g>`).join('')],
+  [/mahj/, () => `<g transform="rotate(-16 160 120)">${bx(44, 62, 210, 40, '#fdfdfd', 20, 'stroke="#b9a9b4" stroke-width="2"')}${bx(58, 104, 214, 40, '#f4f4f4', 20, 'stroke="#b9a9b4" stroke-width="2"')}${bx(40, 146, 220, 44, '#fff', 22, 'stroke="#b9a9b4" stroke-width="2"')}<ellipse cx="252" cy="168" rx="12" ry="20" fill="#e9e2e6" stroke="#b9a9b4" stroke-width="2"/><ellipse cx="252" cy="168" rx="5" ry="9" fill="#b9a9b4"/></g>` + tx(160, 224, 'Kertas mahjung', { fs: 20, w: 700, a: 'middle' })],
+  [/nota lekat/, () => [[40, 40, '#ffe27a', -5], [140, 30, '#f9b6cf', 4], [84, 118, '#a9dcf7', 3], [186, 112, '#c5e8a5', -4]].map(([x, y, c, r]) => `<g transform="rotate(${r} ${x + 46} ${y + 46})">${bx(x, y, 94, 94, c, 3)}${bx(x + 12, y + 24, 66, 4, '#0003', 2)}${bx(x + 12, y + 40, 70, 4, '#0003', 2)}${bx(x + 12, y + 56, 46, 4, '#0003', 2)}</g>`).join('')],
+  [/kamus/, () => bx(84, 16, 156, 208, '#2f6fa8', 8) + bx(84, 16, 20, 208, '#1f4f7c', 8) + tx(172, 90, 'KAMUS', { fs: 32, w: 700, c: '#fff', a: 'middle' }) + tx(172, 122, 'A – Z', { fs: 24, c: '#ffe27a', w: 700, a: 'middle' }) + bx(118, 150, 108, 5, '#fff', 2, 'opacity=".6"')],
+  [/buku (cerita|latihan)/, k => `<path d="M160 66 Q96 34 24 54 V204 Q96 184 160 212 Q224 184 296 204 V54 Q224 34 160 66 Z" fill="#fff" stroke="#8a7a86" stroke-width="4"/><path d="M160 66 V212" stroke="#8a7a86" stroke-width="3"/>` + kotakFoto(k, 0, 42, 70, 100, 92) + [0, 1, 2, 3, 4].map(i => bx(180, 80 + i * 20, i % 2 ? 78 : 96, 5, '#cbbdc6', 2)).join('')],
+  [/buku teks|buku/, (k, f) => bx(88, 10, 158, 220, '#f39a4d', 8) + bx(88, 10, 16, 220, '#c9702a', 8) + bx(112, 26, 124, 62, '#fff', 6) + wrap(f.subjek, 122, 17).slice(0, 2).map((l, i, a) => tx(174, 62 - (a.length - 1) * 11 + i * 22, l, { fs: 17, w: 700, a: 'middle', mid: true })).join('') + kotakFoto(k, 0, 122, 98, 104, 88) + tx(174, 212, 'TAHUN ' + f.tahun, { fs: 20, w: 700, c: '#fff', a: 'middle', mid: true })],
+  [/kad (huruf|suku kata)/, k => k.kata.item.slice(0, 6).map((w, i) => { const a = /\+|[\u0600-\u06ff]/.test(w) ? w.split(/\s/)[0] : w[0]; return kad(a, 20 + (i % 3) * 98, 24 + Math.floor(i / 3) * 102, 84, 86, PAL[i]); }).join('')],
+  [/kad gambar|gambar bersiri/, k => kotakFoto(k, 0, 10, 46, 128, 128, -7) + kotakFoto(k, 2, 182, 46, 128, 128, 7) + kotakFoto(k, 1, 92, 62, 136, 140)],
+  [/kad (perkataan|imbasan|kata|ucapan|peribahasa)/, k => k.kata.item.slice(0, 4).map((w, i) => kad(w, 50, 10 + i * 57, 220, 47, PAL[(i + 3) % PAL.length])).join('')],
+  [/kad (soalan|tugasan|jawapan)|lembaran tugasan/, k => [0, 1, 2].map(i => `<g transform="rotate(${(i - 1) * 9} 160 200)">${bx(38 + i * 62, 42, 118, 158, '#fff', 10, `stroke="${PAL[i + 1]}" stroke-width="6"`)}${tx(97 + i * 62, 88, '?', { fs: 54, w: 700, c: PAL[i + 1], a: 'middle', mid: true })}${lines(97 + i * 62, 138, wrap(k.soalan[i] || '', 100, 11).slice(0, 4), { fs: 11, lh: 14, a: 'middle' })}</g>`).join('')],
+  [/carta/, k => k.teks && k.teks.baris ? bx(20, 12, 280, 216, '#fffaf0', 8, 'stroke="#c98f34" stroke-width="7"') + lines(160, 62, k.teks.baris.slice(0, 5), { fs: 16, lh: 36, a: 'middle', w: 700 }) : bx(10, 10, 300, 220, '#33373f', 8) + (k.carta && k.carta.some(c => c[1]) ? k.carta.slice(0, 3).map(([q, a], i) => { const y = 24 + i * 68; return bx(22, y, 196, 54, '#a5d65c', 5) + lines(32, y + 23, wrap(q, 180, 13.5).slice(0, 2), { fs: 13.5, lh: 18, w: 700 }) + bx(226, y, 74, 54, '#ffc845', 5) + tx(263, y + 28, a, { fs: Math.min(18, 104 / Math.max(3, a.length)), w: 700, a: 'middle', mid: true }); }).join('') : k.kata.item.slice(0, 6).map((w, i) => { const x = 24 + (i % 2) * 140, y = 26 + Math.floor(i / 2) * 66; return bx(x, y, 130, 54, i % 2 ? '#ffc845' : '#a5d65c', 5) + tx(x + 65, y + 28, w, { fs: Math.min(20, 190 / Math.max(4, w.length)), w: 700, a: 'middle', mid: true }); }).join(''))],
+  [/peta|i-think|nota/, 'nota'],
+  [/petikan|\bteks\b/, k => k.teks ? 'teks' : kertas(84, 10, 152, 220, 10)],
+  [/lembaran|latihan|kerja/, 'lk'],
+  [/skrip/, () => kertas(64, 12, 150, 210, 9) + kertas(110, 22, 150, 210, 9)],
+  [/prop|topeng/, () => [[88, '#ffc56b', 1], [226, '#8cc8ef', 0]].map(([x, c, s]) => `<path d="M${x - 62} 46 Q${x} 74 ${x + 62} 46 V130 Q${x + 50} 206 ${x} 206 Q${x - 50} 206 ${x - 62} 130 Z" fill="${c}"/><ellipse cx="${x - 26}" cy="104" rx="13" ry="9" fill="#2e1f2c"/><ellipse cx="${x + 26}" cy="104" rx="13" ry="9" fill="#2e1f2c"/><path d="M${x - 28} ${s ? 142 : 172} Q${x} ${s ? 186 : 130} ${x + 28} ${s ? 142 : 172}" stroke="#2e1f2c" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')],
+  [/rakaman|audio|pembesar suara|radio/, () => bx(70, 24, 180, 192, '#3c4250', 18) + `<circle cx="160" cy="148" r="48" fill="#20242d"/><circle cx="160" cy="148" r="20" fill="#8cc8ef"/><circle cx="160" cy="62" r="20" fill="#20242d"/>` + tx(36, 84, '♪', { fs: 48, w: 700, c: '#ff9f87', a: 'middle' }) + tx(284, 132, '♫', { fs: 50, w: 700, c: '#c7a6ee', a: 'middle' })],
+  [/gambar situasi|poster/, k => foto1(k)],
+  [/komputer|projektor|kuiz|wordwall|quizizz/, k => bx(52, 24, 216, 146, '#2e1f2c', 10) + bx(62, 34, 196, 126, '#fff', 4) + lines(160, 62, wrap(k.soalan[0], 180, 14).slice(0, 2), { fs: 14, w: 700, lh: 18, a: 'middle' }) + [0, 1, 2, 3].map(i => bx(72 + (i % 2) * 90, 96 + Math.floor(i / 2) * 30, 84, 24, PAL[i], 5) + tx(114 + (i % 2) * 90, 109 + Math.floor(i / 2) * 30, 'ABCD'[i], { fs: 15, w: 700, c: '#fff', a: 'middle', mid: true })).join('') + '<path d="M28 178 H292 L306 204 H14 Z" fill="#8a8f9a"/>'],
+  [/slaid|video|tayangan|animasi/, k => foto1(k) + '<circle cx="160" cy="120" r="34" fill="#000" opacity=".55"/><path d="M149 102 L180 120 L149 138 Z" fill="#fff"/>'],
+  [/gambar|foto/, k => foto1(k)]
+];
+const foto1 = k => { const p = ofItem(k, -1), id = 'y' + (++seq); return p ? `<defs><clipPath id="${id}"><rect x="6" y="6" width="308" height="228" rx="10"/></clipPath></defs>${img(p.src, 6, 6, 308, 228, id)}` : bx(6, 6, 308, 228, '#e4f2fb', 10) + k.situasi.emoji.slice(0, 3).map((e, i) => tx([160, 72, 250][i], [112, 168, 168][i], e, { fs: [96, 62, 62][i], emoji: true, a: 'middle', mid: true })).join(''); };
+function thumb(nama, k, f) {
+  const m = THUMB.find(t => t[0].test(String(nama).toLowerCase())); if (!m) return null;
+  let b = typeof m[1] === 'string' ? m[1] : m[1](k, f);
+  if (KIND[b]) return { svg: KIND[b][3](k, f), port: KIND[b][2] === 'port' };
+  return { svg: svg(TW, TH, b) };
+}
+/* kit pictures that are real photos (library, search result or upload), for the "Isi Pelajaran" column */
+const adaFoto = k => k.gambar.map((g, i) => i).filter(i => { const g = k.gambar[i]; if (g.am && !g.img) return false; /* general subject picture, not this lesson's */ const r = g.img === 'none' ? null : LIBX ? refOf(g, g.t) : 'x'; return r && !r.startsWith('q:'); });
 const printCSS = '.pg{page-break-before:always;break-before:page;padding-top:10px}.pg svg{display:block;width:100%;height:auto;border:1px solid #ddd}.pg.land svg{max-height:640px}.cap{font-size:10pt;color:#666;margin:0 0 6px}.cad th{background:#000;color:#fff;font-weight:400}.cad td,.cad th{font-size:10pt}@media print{.pg svg{border:0}}';
 
 /* ---------- classroom slideshow ---------- */
 function slides(k, f) {
   const out = [{ id: 'situasi', t: 'Gambar situasi', html: `<div class="sl-svg">${sheets(k, f)[0].svg.replace(/width="\d+" height="\d+"/, '')}</div>` }];
+  if (k.teks) out.push({ id: 'teks', t: 'Petikan', html: `<div class="sl-svg port">${sTeks(k, f).replace(/width="\d+" height="\d+"/, '')}</div>` });
   k.gambar.forEach((p, i) => { const ph = ofItem(k, i); out.push({ id: i ? '' : 'gambar', t: 'Kad gambar ' + (i + 1), html: ph ? `<div class="sl-card photo" style="--c:${PAL[i % PAL.length]}"><img src="${ph.src}" alt="${esc(p.t)}"><b>${esc(p.t)}</b>${ph.cr !== 'Foto guru' ? `<small>Foto: ${esc(ph.cr)}</small>` : ''}</div>` : `<div class="sl-card" style="--c:${PAL[i % PAL.length]}"><span class="e">${esc(p.e)}</span><b>${esc(p.t)}</b></div>` }); });
   k.kata.item.forEach((w, i) => out.push({ id: i ? '' : 'kata', t: 'Kad perkataan ' + (i + 1), html: `<div class="sl-card word" style="--c:${PAL[(i + 3) % PAL.length]}"><b>${esc(w)}</b></div>` }));
   if (roda(f)) out.push({ id: 'roda', t: 'Roda soalan', roda: true, html: `<div class="sl-roda"><div class="wl"><div class="wh" id="whl"><svg viewBox="-310 -310 620 620">${wheel(k.soalan.length, 300)}</svg></div><i class="ptr"></i></div><div class="wq"><button class="btn pri" id="spin">Putar roda</button><div id="wans" class="wans"></div></div></div>` });
@@ -456,10 +518,10 @@ const FIELDS = [
 const getF = (k, p) => { const v = p.split('.').reduce((o, x) => o?.[x], k); return p === 'gambar' ? k.gambar.map(g => g.e + ' ' + g.t).join('\n') : Array.isArray(v) ? v.join('\n') : (v || ''); };
 const setF = (k, p, txt) => {
   const L = txt.split('\n').map(s => s.trim()).filter(Boolean);
-  if (p === 'gambar') { const old = k.gambar; k.gambar = L.map(l => { const seg = [...new Intl.Segmenter().segment(l)][0]?.segment || ''; return EMO.test(seg) ? { e: seg, t: l.slice(seg.length).trim() || '...' } : { e: '⭐', t: l }; }).slice(0, 6).map((g, i) => old[i] && old[i].img && old[i].t === g.t ? { ...g, img: old[i].img } : g); return; }
+  if (p === 'gambar') { const old = k.gambar; k.gambar = L.map(l => { const seg = [...new Intl.Segmenter().segment(l)][0]?.segment || ''; return EMO.test(seg) ? { e: seg, t: l.slice(seg.length).trim() || '...' } : { e: '⭐', t: l }; }).slice(0, 6).map((g, i) => old[i] && old[i].t === g.t ? { ...old[i], ...g } : g); return; }
   const ps = p.split('.'), o = ps.length > 1 ? k[ps[0]] : k, key = ps[ps.length - 1];
   o[key] = /pusat|soalan$|kapsyen/.test(p) && !Array.isArray(o[key]) ? txt.trim() : L;
 };
 
-KC.bbm = { tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib };
+KC.bbm = { tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib, thumb, adaFoto, atas: src => TOP.has(src) };
 }

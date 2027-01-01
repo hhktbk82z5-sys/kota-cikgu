@@ -18,8 +18,8 @@ const EX_DOC = {
   psa: 'Murid sudah biasa menggunakan ayat majmuk dalam kehidupan seharian.',
   langkah: [
     { nama: 'Set Induksi', minit: 5, isi: ['Suluh apa itu?', 'Soalan guru: (i) Apakah perkataan yang muncul apabila disuluh? (ii) Perkataan-perkataan ini kita sebut sebagai kata apa?', 'Jangkaan jawapan: (i) dan, lalu (ii) kata hubung'], aktiviti: ['Murid ditayangkan satu kadbod yang diberi nama "Suluh apa itu?"', 'Murid memberi fokus dengan memikirkan apa yang ingin disampaikan daripada kadbod tersebut', 'Murid diminta untuk menyuluh ke kiri atau kanan', 'Murid disoal jawab mengenai perkataan-perkataan yang ada', 'Murid menyatakan apa yang ingin disampaikan dalam gambar tersebut', 'Guru mengaitkan set induksi dengan isi pelajaran'], catatan: ['BBM: Kadbod', 'KP: Verbal linguistik', 'KB: Menghubung kait pengalaman'] },
-    { nama: 'Langkah 1', minit: 20, isi: ['Penerangan ayat majmuk'], aktiviti: ['Murid diberi penerangan mengenai ayat majmuk', 'Murid memberi fokus mendengar penerangan guru di hadapan', 'Murid diterangkan mengenai kata hubung beserta penggunaan yang tepat bagi setiap kata hubung', 'Murid diberi contoh ayat majmuk di hadapan', 'Murid ditunjukkan carta ayat tunggal yang perlu digabungkan menjadi ayat majmuk', 'Murid meletakkan kata hubung yang sesuai bagi ayat tunggal tersebut supaya membentuk ayat majmuk', 'Murid diberikan kertas burger untuk menyalin nota mengenai ayat majmuk'], catatan: ['BBM: Kad perkataan kata hubung, kadbod carta ayat majmuk, kad nota ringkas', 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik'] },
-    { nama: 'Langkah 2', minit: 15, isi: ['Roda soalan'], aktiviti: ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan diberikan satu papan putih mini', 'Murid memutarkan roda soalan sebanyak dua kali', 'Murid mengambil soalan mengikut nombor pada roda soalan itu berhenti', 'Murid menyiapkan soalan tersebut di atas papan putih mini yang diberikan', 'Murid yang berjaya menjawab diberikan peneguhan positif'], catatan: ['BBM: Papan putih mini, roda soalan, baju soalan', 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik', 'Nilai Murni: Kerjasama, kerajinan'] },
+    { nama: 'Langkah 1', minit: 20, isi: ['Penerangan ayat majmuk'], aktiviti: ['Murid diberi penerangan mengenai ayat majmuk', 'Murid memberi fokus mendengar penerangan guru di hadapan', 'Murid diterangkan mengenai kata hubung beserta penggunaan yang tepat bagi setiap kata hubung', 'Murid diberi contoh ayat majmuk di hadapan', 'Murid ditunjukkan carta ayat tunggal yang perlu digabungkan menjadi ayat majmuk', 'Murid meletakkan kata hubung yang sesuai bagi ayat tunggal tersebut supaya membentuk ayat majmuk', 'Murid diberikan kertas burger untuk menyalin nota mengenai ayat majmuk'], catatan: ['BBM: Kad perkataan kata hubung, Kadbod carta ayat majmuk, Kad nota ringkas', 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik'] },
+    { nama: 'Langkah 2', minit: 15, isi: ['Roda soalan'], aktiviti: ['Murid dibahagikan kepada enam kumpulan', 'Setiap kumpulan diberikan satu papan putih mini', 'Murid memutarkan roda soalan sebanyak dua kali', 'Murid mengambil soalan mengikut nombor pada roda soalan itu berhenti', 'Murid menyiapkan soalan tersebut di atas papan putih mini yang diberikan', 'Murid yang berjaya menjawab diberikan peneguhan positif'], catatan: ['BBM: Papan putih mini, Roda soalan, Baju soalan', 'KB: Memproses maklumat', 'Kaedah: Pembelajaran Kontekstual', 'KP: Interpersonal, verbal linguistik', 'Nilai Murni: Kerjasama, kerajinan'] },
     { nama: 'Langkah 3', minit: 15, isi: ['Soalan latih tubi'], aktiviti: ['Murid diberikan soalan latihan bina ayat majmuk', 'Murid boleh berbincang untuk menyelesaikan latihan tersebut', 'Murid diberi bimbingan untuk membina ayat dengan betul dan tepat', 'Murid yang salah membuat pembetulan dalam buku latihan'], catatan: ['BBM: Lembaran kerja', 'KP: Verbal linguistik, interpersonal', 'EK: EK1:1.4', 'Kaedah: Pembelajaran Konstruktivisme', 'Nilai: Kerjasama', 'Penilaian KK(iii): Penulisan – menulis idea yang dijana'] },
     { nama: 'Penutup', minit: 5, isi: ['Kognitif: Rumusan isi pelajaran', '(i) Dapat mengenal pasti ayat majmuk'], aktiviti: ['Murid dan guru bersoal jawab berkaitan topik yang dipelajari', 'Murid menyatakan kefahaman dengan membuat rumusan', 'Murid dan guru merumus isi pelajaran yang telah dipelajari'], catatan: ['KB: Menghubung kait pengalaman', 'KP: Verbal linguistik'] }
   ],
@@ -104,9 +104,10 @@ function tpl(f) {
   return d;
 }
 
-const buat = f => { const d = KC.pk.is(f) ? KC.pk.tpl(f, flat) : tpl(f); d.kit = KC.pk.kit(KC.bbm.tpl(f, d), f, d); return d; };
+const kitBaru = (f, d) => KC.bm.is(f) ? KC.bm.kit(KC.bbm.tpl(f, d), f) : KC.pk.kit(KC.bbm.tpl(f, d), f, d);
+const buat = f => { const d = KC.pk.is(f) ? KC.pk.tpl(f, flat) : KC.bm.is(f) ? KC.bm.tpl(f, tpl({ ...f, tajuk: KC.bm.topik(f) }), fit) : tpl(f); d.kit = kitBaru(f, d); return d; };
 /* fields the Pendidikan Kesihatan paper shows but the form may leave empty */
-const lengkap = f => { if (KC.pk.is(f)) { if (!f.tema) f.tema = KC.pk.bidang(f); if (!f.tajuk) { const b = KC.pk.topik(f) || KC.topik(f); f.tajuk = b.charAt(0).toUpperCase() + b.slice(1); } } return f; };
+const lengkap = f => { if (KC.bm.is(f)) return KC.bm.lengkap(f); if (KC.pk.is(f)) { if (!f.tema) f.tema = KC.pk.bidang(f); if (!f.tajuk) { const b = KC.pk.topik(f) || KC.topik(f); f.tajuk = b.charAt(0).toUpperCase() + b.slice(1); } } return f; };
 
 /* ---------- Claude ---------- */
 function prompt(f) {
@@ -130,6 +131,8 @@ Catatan guru: ${f.nota || '-'}
 PERATURAN
 - Langkah mesti tepat lima: "Set Induksi", "Langkah 1", "Langkah 2", "Langkah 3", "Penutup". Jumlah minit = ${f.tempoh}.
 - Langkah 2 menggunakan strategi "${f.strategi}". Langkah 3 ialah latihan/PBD dengan aktiviti terbeza (bimbingan, pengukuhan, pengayaan).
+- "isi" Set Induksi: butir 1 = nama aktiviti yang menarik (cth. "Suluh apa itu?"), butir 2 = "Soalan guru: (i) ... (ii) ...", butir 3 = "Jangkaan jawapan: (i) ... (ii) ...".
+- Nama BBM pendek dan dipisahkan dengan koma, kerana gambar setiap BBM dilukis automatik. Pilih daripada: Kadbod "Suluh apa itu?", Kotak misteri, Gambar situasi, Kad gambar, Kad perkataan, Kad huruf, Carta ayat, Kad nota ringkas, Peta i-Think, Petikan, Buku teks, Roda soalan, Baju soalan, Kad soalan, Papan putih mini, Pen marker, Kertas mahjung, Nota lekat, Skrip ringkas, Prop ringkas, Kuiz digital, Rakaman, Lembaran kerja.
 - Setiap aktiviti 3 hingga 7 butir, ayat pendek bermula "Murid ..." atau "Guru ...".
 - "catatan" untuk setiap langkah: BBM, KB (kemahiran berfikir), KP (kecerdasan pelbagai), kaedah, nilai, dan penilaian jika ada, format "Label: isi".
 - Objektif bermula "Pada akhir pengajaran dan pembelajaran ini, murid dapat ...", boleh diukur, selari dengan SP.
@@ -165,7 +168,7 @@ let pane = 'rph', kitGen = null;
 function kitOf(rec) {
   if (!rec.doc.kit) {
     const ex = rec.form.tajuk === EX_FORM.tajuk && String(rec.form.sp).startsWith('5.3.2');
-    rec.doc.kit = ex ? clone(EX_DOC.kit) : KC.pk.kit(KC.bbm.tpl(rec.form, rec.doc), rec.form, rec.doc);
+    rec.doc.kit = ex ? clone(EX_DOC.kit) : kitBaru(rec.form, rec.doc);
     if (!S()._contoh) store.save(KEY);
   }
   return rec.doc.kit;
@@ -219,13 +222,35 @@ function kitView(rec) {
 const ed = (k, v, tag = 'span') => `<${tag} contenteditable="true" spellcheck="false" data-k="${k}">${esc(v)}</${tag}>`;
 const list = (k, arr, ordered) => `<${ordered ? 'ol' : 'ul'} data-list="${k}">${(arr.length ? arr : ['']).map((t, i) => `<li>${ed(k + '.' + i, t)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`;
 const H = { toMin, range, hari };
+/* ---- pictures inside the general paper (Bahasa Melayu and the rest) ----
+   photos sit under "Isi Pelajaran"; every BBM named in "Catatan" gets its own picture */
+const ISBBM = /^\s*BBM\s*:\s*/i, bbmSplit = c => c.replace(ISBBM, '').split(/[,;]/).map(x => x.trim()).filter(Boolean);
+const fotoStep = (kit, i, n) => { const u = KC.bbm.adaFoto(kit), last = i === n - 1; return last ? [] : [u.slice(0, 2), u.slice(2, 4), u.slice(4, 6)][i] || []; };
+function gambar(rec, key) {
+  const kit = kitOf(rec), [jenis, i, nama] = key.split('|');
+  if (jenis === 'b') { const t = KC.bbm.thumb(nama, kit, rec.form); return t ? `<span class="${t.port ? 'pt' : ''}">${svgFit(t.svg)}</span>` : ''; }
+  return fotoStep(kit, +i, rec.doc.langkah.length).map(g => { const it = kit.gambar[g], p = KC.bbm.ofItem(kit, g); return p ? `<span><img src="${p.src}" alt="${esc(it.t)}"${KC.bbm.atas(p.src) ? ' style="object-position:top"' : ''}><small>${esc(it.t)}</small></span>` : ''; }).join('');
+}
+const slot = (rec, key) => `<span class="gb ${key[0]}" contenteditable="false" data-gb="${esc(key)}">${gambar(rec, key)}</span>`;
+const isiGambar = (el, rec) => $$('[data-gb]', el).forEach(s => { s.innerHTML = gambar(rec, s.dataset.gb); });
+const gbCSS = '.lt th,.cad th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lt{table-layout:fixed}.lt td:first-child{font-size:12px;padding:5px 3px}.lt td:first-child{width:auto}.lt th:nth-child(1){width:18%}.lt th:nth-child(2){width:26%}.lt th:nth-child(3){width:31%}.lt ul.bb{list-style:disc}.gb{display:block}.gb:empty{display:none}.gb svg,.gb img{display:block;width:100%;height:auto}.gb.b{margin:4px 0 10px}.gb.b>span{display:block;max-width:170px;border:1px solid #ddd;border-radius:4px;overflow:hidden}.gb.b>span.pt{max-width:112px}.gb.g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}.gb.g:empty{display:none}.gb.g>span:only-child{grid-column:1/-1;max-width:170px;margin:0 auto}.gb.g img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}.gb small{display:block;text-align:center;font-size:11px;color:#444;line-height:1.3;margin-top:2px}.lt li.tj{list-style:none;font-weight:700;text-align:center;margin:0 0 6px -1.2em}.lt li.lb{list-style:none;margin-left:-1.2em}.lt li{margin-bottom:4px}.lt .ro{display:block;padding-left:1.6em;text-indent:-1.6em}.lt ul.bb{margin:2px 0 6px;padding-left:1.2em}.garis{white-space:pre-wrap;line-height:24px;margin:6px 0 20px;background-image:repeating-linear-gradient(#0000 0 22px,#555 22px 23px,#0000 23px 24px);-webkit-print-color-adjust:exact;print-color-adjust:exact}.ruang>b{display:block;margin-top:18px}';
+/* bold "KB:" / "Soalan guru:" and (i) (ii) on their own lines; the saved text stays plain */
+const hias = v => { const m = String(v).match(/^([^:()]{2,26}(?:\([ivx]+\))?)(:)(\s*)([\s\S]*)$/); const ro = t => /\(i\)[\s\S]*\(ii\)/.test(t) ? t.split(/(?=\([ivx]+\))/).map(x => /^\(/.test(x) ? `<span class="ro">${esc(x)}</span>` : esc(x)).join('') : esc(t); return m ? `<b>${esc(m[1])}</b>${m[2]}${m[3]}${ro(m[4])}` : ro(v); };
+const edH = (k, v) => `<span contenteditable="true" spellcheck="false" data-k="${k}">${hias(v)}</span>`;
+function senarai(rec, k, arr, i, jenis) {
+  return `<ul data-list="${k}">${(arr.length ? arr : ['']).map((t, j) => {
+    if (jenis === 'catatan' && ISBBM.test(t)) { const N = bbmSplit(t); return `<li class="lb"><b>BBM</b><ul class="bb">${(N.length ? N : ['']).map((nm, n) => `<li>${ed(`b.${i}.${j}.${n}`, nm)}${slot(rec, `b|${i}|${nm}`)}</li>`).join('')}</ul></li>`; }
+    return `<li class="${jenis === 'isi' && !j && !/:/.test(t) ? 'tj' : ''}">${edH(k + '.' + j, t)}</li>`;
+  }).join('')}</ul>${jenis === 'isi' ? slot(rec, 'g|' + i) : ''}`;
+}
+const RUANG = [['ulasan', 'Ulasan Guru Pembimbing / Pensyarah Penyelia:', 9], ['kuat', 'Kekuatan:', 5], ['lemah', 'Kelemahan:', 5], ['baiki', 'Cadangan Penambahbaikan:', 5]];
 function paper(rec) {
   if (rec.doc.pk) return KC.pk.paper(rec, H, kitOf(rec));
   const f = rec.form, d = rec.doc;
   let t = toMin(f.mula); const start = t;
   const rows = d.langkah.map((l, i) => {
     const a = t, b = t + (+l.minit || 0); t = b;
-    return `<tr><td>${ed('d.langkah.' + i + '.nama', l.nama, 'b')}<br>(${ed('d.langkah.' + i + '.minit', l.minit)} minit)<br><b>${range(a, b)}</b></td><td>${list('d.langkah.' + i + '.isi', l.isi)}</td><td>${list('d.langkah.' + i + '.aktiviti', l.aktiviti)}</td><td>${list('d.langkah.' + i + '.catatan', l.catatan)}</td></tr>`;
+    return `<tr><td>${ed('d.langkah.' + i + '.nama', l.nama, 'b')}<br>(${ed('d.langkah.' + i + '.minit', l.minit)} minit)<br><b>${range(a, b)}</b></td><td>${senarai(rec, 'd.langkah.' + i + '.isi', l.isi, i, 'isi')}</td><td>${list('d.langkah.' + i + '.aktiviti', l.aktiviti)}</td><td>${senarai(rec, 'd.langkah.' + i + '.catatan', l.catatan, i, 'catatan')}</td></tr>`;
   }).join('');
   const sb = d.sistemBahasa && d.sistemBahasa.length;
   let n = 8;
@@ -253,8 +278,7 @@ function paper(rec) {
   ${sec('Pengetahuan Sedia Ada', ed('d.psa', d.psa))}
   <table class="lt" style="margin-top:22px"><thead><tr><th>Langkah / Masa</th><th>Isi Pelajaran</th><th>Aktiviti Pengajaran dan Pembelajaran</th><th>Catatan</th></tr></thead>
   <tbody><tr><td>PENGURUSAN BILIK DARJAH</td><td><ul><li>Persediaan murid untuk belajar</li></ul></td><td><ul><li>Murid memastikan kelas bersih dan bersedia untuk belajar</li></ul></td><td>Peralatan yang sesuai</td></tr>${rows}</tbody></table>
-  <div class="sec" style="margin-top:22px"><b>Refleksi</b><div>${ed('d.refleksi', d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran. ___ murid perlu bimbingan lanjut.', 'div')}</div></div>
-  <div class="sec"><b>Ulasan Guru Pembimbing / Pentadbir:</b><div style="border-bottom:1px solid #444;height:26px"></div><div style="border-bottom:1px solid #444;height:26px"></div></div>`;
+  <div class="ruang">${RUANG.map(([k, t, n], i) => `${i === 1 ? `<b>Penulisan Refleksi:</b>${d.refleksi ? `<div>${ed('d.refleksi', d.refleksi, 'div')}</div>` : ''}` : ''}<b>${t}</b><div class="garis gl" contenteditable="true" spellcheck="false" data-k="d.${k}" style="min-height:${n * 24}px">${esc(d[k] || '')}</div>`).join('')}</div>`;
 }
 function setPath(obj, path, val) {
   const p = path.split('.'); let o = obj;
@@ -268,12 +292,12 @@ function plain(rec) {
   if (rec.doc.pk) return KC.pk.plain(rec, H);
   const f = rec.form, d = rec.doc; let t = toMin(f.mula), s = t;
   const L = d.langkah.map(l => { const a = t; t += +l.minit; return `\n${l.nama} (${l.minit} minit) ${range(a, t)}\nIsi: ${l.isi.join('; ')}\nAktiviti:\n${l.aktiviti.map(x => '• ' + x).join('\n')}\nCatatan: ${l.catatan.join('; ')}`; }).join('\n');
-  return `RANCANGAN PENGAJARAN HARIAN\nMata Pelajaran: ${f.subjek}\nTahun: ${f.tahun} ${f.kelas}\nBil. Murid: ___/${f.murid}\nTarikh: ${fmtD(f.tarikh)} (${hari(f.tarikh)})\nMasa: ${range(s, t)}\nTema: ${f.tema}\nTajuk: ${f.tajuk}\nKemahiran/Aspek Fokus: ${f.fokus}\nSK: ${f.sk}\nSP: ${f.sp}\nObjektif: ${d.objektif}\nKriteria Kejayaan:\n${d.kriteria.map((x, i) => (i + 1) + '. ' + x).join('\n')}\n${d.sistemBahasa.length ? 'Sistem Bahasa: ' + d.sistemBahasa.join('; ') + '\n' : ''}EMK: ${d.emk.join('; ')}\nStrategi: ${d.strategi.join('; ')}\nBBM: ${d.bbm.map(b => b.perkara + ' (' + b.jumlah + ')').join(', ')}\nPengetahuan Sedia Ada: ${d.psa}\n${L}\n\nRefleksi: ${d.refleksi || ''}`;
+  return `RANCANGAN PENGAJARAN HARIAN\nMata Pelajaran: ${f.subjek}\nTahun: ${f.tahun} ${f.kelas}\nBil. Murid: ___/${f.murid}\nTarikh: ${fmtD(f.tarikh)} (${hari(f.tarikh)})\nMasa: ${range(s, t)}\nTema: ${f.tema}\nTajuk: ${f.tajuk}\nKemahiran/Aspek Fokus: ${f.fokus}\nSK: ${f.sk}\nSP: ${f.sp}\nObjektif: ${d.objektif}\nKriteria Kejayaan:\n${d.kriteria.map((x, i) => (i + 1) + '. ' + x).join('\n')}\n${d.sistemBahasa.length ? 'Sistem Bahasa: ' + d.sistemBahasa.join('; ') + '\n' : ''}EMK: ${d.emk.join('; ')}\nStrategi: ${d.strategi.join('; ')}\nBBM: ${d.bbm.map(b => b.perkara + ' (' + b.jumlah + ')').join(', ')}\nPengetahuan Sedia Ada: ${d.psa}\n${L}${RUANG.map(([k, t]) => d[k] ? '\n\n' + t + ' ' + d[k] : '').join('')}${d.refleksi ? '\n\nRefleksi: ' + d.refleksi : ''}`;
 }
 function htmlDoc(rec) {
   const p = document.createElement('div'); p.innerHTML = paper(rec);
   $$('[contenteditable]', p).forEach(e => e.removeAttribute('contenteditable'));
-  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>${KC.bbm.printCSS}${rec.doc.pk ? KC.pk.css : ''}body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}tr{page-break-inside:avoid}}</style></head><body>${p.innerHTML}${KC.bbm.printPages(kitOf(rec), rec.form)}</body></html>`;
+  return `<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>RPH ${esc(rec.form.subjek)} ${esc(rec.form.tarikh)}</title><style>${KC.bbm.printCSS}${rec.doc.pk ? KC.pk.css : gbCSS}body{font:12pt/1.45 Arial,sans-serif;color:#000;max-width:780px;margin:30px auto;padding:0 20px}h4{text-align:center;font-size:13pt}.ol{display:grid;grid-template-columns:2.2em 9em 1fr}.sec{margin-top:12px}.sec>b{display:block}.bd{padding-left:1.6em}ul,ol{margin:2px 0;padding-left:1.6em}ol{list-style:lower-roman}table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px 6px;vertical-align:top;font-size:11pt}.lt th{background:#000;color:#fff;font-weight:400}.lt td:first-child{text-align:center;font-weight:700;width:17%}.bbm td:nth-child(1),.bbm td:nth-child(3){text-align:center;width:4em}@media print{body{margin:0}.bbm tr,li,.gb{page-break-inside:avoid}.lt thead{display:table-header-group}}</style></head><body>${p.innerHTML}${KC.bbm.printPages(kitOf(rec), rec.form)}</body></html>`;
 }
 /* tiny ZIP writer (stored, no compression) — enough for a .docx */
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -294,10 +318,10 @@ function zip(files) {
   return new Blob([...parts, ...cen, e], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
 }
 /* 4:3 crop of a photo, as JPEG bytes for Word */
-async function crop(src) {
+async function crop(src, atas) {
   const im = new Image(); im.src = src; await im.decode();
   const c = document.createElement('canvas'), W = im.naturalWidth, Hh = im.naturalHeight, w = Math.min(W, Hh * 4 / 3), h = w * .75; c.width = 480; c.height = 360;
-  c.getContext('2d').drawImage(im, (W - w) / 2, (Hh - h) / 2, w, h, 0, 0, 480, 360);
+  c.getContext('2d').drawImage(im, (W - w) / 2, atas ? 0 : (Hh - h) / 2, w, h, 0, 0, 480, 360);
   return new Uint8Array(await (await new Promise(ok => c.toBlob(ok, 'image/jpeg', .85))).arrayBuffer());
 }
 async function docx(rec) {
@@ -311,10 +335,11 @@ async function docx(rec) {
   const f = rec.form, d = rec.doc; let t = toMin(f.mula); const s0 = t; d.langkah.forEach(l => t += +l.minit);
   const body = [], media = [], kit = kitOf(rec); await KC.bbm.prep(kit).catch(() => {});
   const draw = (n, cx, cy) => `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="BBM ${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="bbm${n}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+  const shots = {}, guna = d.pk ? d.langkah.flatMap(l => l.gi || []) : d.langkah.flatMap((l, i) => fotoStep(kit, i, d.langkah.length));
+  for (const i of new Set(guna)) { const ph = kit.gambar[i] && KC.bbm.ofItem(kit, i); if (ph) try { shots[i] = await crop(ph.src, !d.pk && KC.bbm.atas(ph.src)); } catch { } }
+  const pics = (k, gi) => { const g = gi.filter(i => shots[i]); if (!g.length) return ''; const cx = d.pk ? (g.length > 1 ? 940000 : 1300000) : (g.length > 1 ? 640000 : 1200000); return P(g.map(i => { const n = media.length + 1; media.push(['word/media/bbm' + n + '.jpg', shots[i]]); return draw(n, cx, Math.round(cx * .75)); }).join(R(' ')), { ctr: true, bf: 60 }) + P(R(g.map(i => kit.gambar[i].t).join('   ·   '), { sz: 16 }), { ctr: true }); };
+  const raster = async nama => { const t = KC.bbm.thumb(nama, kit, f); if (!t) return ''; try { const w = +t.svg.match(/width="(\d+)"/)[1], h = +t.svg.match(/height="(\d+)"/)[1], n = media.length + 1, cx = t.port ? 800000 : 1180000; media.push(['word/media/bbm' + n + '.jpg', new Uint8Array(await (await KC.bbm.png(t.svg, 520 / w, 'image/jpeg')).arrayBuffer())]); return P(draw(n, cx, Math.round(cx * h / w)), { ind: 240, af: 100 }); } catch { return ''; } };
   if (d.pk) {
-    const shots = {};
-    for (const i of new Set(d.langkah.flatMap(l => l.gi || []))) { const ph = kit.gambar[i] && KC.bbm.ofItem(kit, i); if (ph) try { shots[i] = await crop(ph.src); } catch { } }
-    const pics = (k, gi) => { const g = gi.filter(i => shots[i]); if (!g.length) return ''; const cx = g.length > 1 ? 940000 : 1300000; return P(g.map(i => { const n = media.length + 1; media.push(['word/media/bbm' + n + '.jpg', shots[i]]); return draw(n, cx, Math.round(cx * .75)); }).join(R(' ')), { ctr: true, bf: 60 }) + P(R(g.map(i => kit.gambar[i].t).join('   ·   '), { sz: 16 }), { ctr: true }); };
     body.push(...KC.pk.docx(rec, { toMin, range, hari }, { P, R, C, T, pics }, kit));
   } else {
   let n = 8; const H = x => P(R(++n + '. ' + x, { b: true }), { bf: 160 });
@@ -330,12 +355,20 @@ async function docx(rec) {
   body.push(H('Strategi Pengajaran dan Pembelajaran'), ...d.strategi.map(x => B(x)));
   body.push(H('Bahan Bantu Mengajar'), T(`<w:tr>${C(P(R('Bil.', { b: true }), { ctr: true }), 700)}${C(P(R('Perkara', { b: true })), 5200)}${C(P(R('Jumlah', { b: true }), { ctr: true }), 1200)}</w:tr>` + d.bbm.map((b, i) => `<w:tr>${C(P(R(i + 1), { ctr: true }), 700)}${C(P(R(b.perkara)), 5200)}${C(P(R(b.jumlah), { ctr: true }), 1200)}</w:tr>`).join(''), [700, 5200, 1200]));
   body.push(H('Pengetahuan Sedia Ada'), P(R(d.psa), { ind: 360 }), P(''));
-  const W = [1600, 2300, 3300, 2400];
+  const W = [1720, 2400, 3120, 2398];
   const hd = `<w:tr><w:trPr><w:tblHeader/></w:trPr>${['Langkah / Masa', 'Isi Pelajaran', 'Aktiviti Pengajaran dan Pembelajaran', 'Catatan'].map((x, i) => C(P(R(x, { c: 'FFFFFF', sz: 20 }), { ctr: true }), W[i], { fill: '000000' })).join('')}</w:tr>`;
   let tt = toMin(f.mula);
-  const rows = `<w:tr>${C(P(R('PENGURUSAN BILIK DARJAH', { b: true, sz: 20 }), { ctr: true }), W[0])}${C(B('Persediaan murid untuk belajar', 240), W[1])}${C(B('Murid memastikan kelas bersih dan bersedia untuk belajar', 240), W[2])}${C(P(R('Peralatan yang sesuai', { sz: 20 })), W[3])}</w:tr>` + d.langkah.map(l => { const a = tt; tt += +l.minit; return `<w:tr>${C(P(R(l.nama, { b: true, sz: 20 }), { ctr: true }) + P(R('(' + l.minit + ' minit)', { b: true, sz: 20 }), { ctr: true }) + P(R(range(a, tt), { b: true, sz: 20 }), { ctr: true }), W[0])}${C(l.isi.map(x => B(x, 240)).join(''), W[1])}${C(l.aktiviti.map(x => B(x, 240)).join(''), W[2])}${C(l.catatan.map(x => B(x, 240)).join(''), W[3])}</w:tr>`; }).join('');
+  /* "KB: …" → bold label; (i) (ii) on their own lines */
+  const LB = (x, tj) => { const m = String(x).match(/^([^:()]{2,26}(?:\([ivx]+\))?):\s*([\s\S]*)$/), bahagi = m && /\(i\)[\s\S]*\(ii\)/.test(m[2]); if (tj) return P(R(x, { b: true, sz: 20 }), { ctr: true, af: 80 }); if (!m) return P(R('•\t' + x, { sz: 20 }), { ind: 240, h: 240 }); return P(R('•\t') + R(m[1] + ':' + (bahagi ? '' : ' '), { b: true, sz: 20 }) + (bahagi ? '' : R(m[2], { sz: 20 })), { ind: 240, h: 240 }) + (bahagi ? m[2].split(/(?=\([ivx]+\))/).map(y => P(R(y.trim(), { sz: 20 }), { ind: 560, h: 320 })).join('') : ''); };
+  let baris = '';
+  for (const [i, l] of d.langkah.entries()) {
+    const a = tt; tt += +l.minit; let cat = '';
+    for (const c of l.catatan) { if (!ISBBM.test(c)) { cat += LB(c); continue; } cat += P(R('BBM', { b: true, sz: 20 })); for (const nm of bbmSplit(c)) cat += P(R('•\t' + nm, { sz: 20 }), { ind: 240, h: 240 }) + await raster(nm); }
+    baris += `<w:tr>${C(P(R(l.nama, { b: true, sz: 20 }), { ctr: true }) + P(R('(' + l.minit + ' minit)', { b: true, sz: 20 }), { ctr: true }) + P(R(range(a, tt), { b: true, sz: 20 }), { ctr: true }), W[0])}${C(l.isi.map((x, j) => LB(x, !j && !/:/.test(x))).join('') + pics(kit, fotoStep(kit, i, d.langkah.length)) + P(''), W[1])}${C(l.aktiviti.map(x => P(R('•\t' + x, { sz: 20 }), { ind: 240, h: 240, af: 80 })).join(''), W[2])}${C(cat, W[3])}</w:tr>`;
+  }
+  const rows = `<w:tr>${C(P(R('PENGURUSAN BILIK DARJAH', { b: true, sz: 20 }), { ctr: true }), W[0])}${C(P(R('•\tPersediaan murid untuk belajar', { sz: 20 }), { ind: 240, h: 240 }), W[1])}${C(P(R('•\tMurid memastikan kelas bersih dan bersedia untuk belajar', { sz: 20 }), { ind: 240, h: 240 }), W[2])}${C(P(R('Peralatan yang sesuai', { sz: 20 })), W[3])}</w:tr>` + baris;
   body.push(T(hd + rows, W));
-  body.push(P(R('Refleksi', { b: true }), { bf: 240 }), P(R(d.refleksi || '___ / ' + f.murid + ' murid mencapai objektif pembelajaran.')), P(R('Ulasan Guru Pembimbing / Pentadbir:', { b: true }), { bf: 200 }), P(R('_______________________________________________________________')), P(R('_______________________________________________________________')));
+  RUANG.forEach(([k, x, n], i) => { if (i === 1) { body.push(P(R('Penulisan Refleksi:', { b: true }), { bf: 240 })); if (d.refleksi) body.push(P(R(d.refleksi))); } body.push(P(R(x, { b: true }), { bf: 200 })); if (d[k]) body.push(...d[k].split('\n').map(y => P(R(y)))); else for (let j = 0; j < n; j++) body.push(P(R('_'.repeat(74)))); });
   }
   /* Lampiran: BBM suggestions + the BBM pictures as PNG */
   const BRK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>', CW = [1500, 2300, 1100, 2400, 2338];
@@ -405,7 +438,7 @@ function render(el) {
       <label class="fld"><span>Tempoh (minit)</span><select class="in" id="rf-tempoh">${opt([30, 60, 90], f.tempoh)}</select></label>
       <label class="fld"><span>Bilangan murid</span><input class="in" type="number" inputmode="numeric" min="1" id="rf-murid" value="${esc(f.murid)}"></label>
       ${pk ? `<label class="fld full"><span>Nama guru</span><input class="in" id="rf-guru" value="${esc(s.guru || f.guru || '')}" placeholder="Tulis sekali sahaja; disimpan dalam peranti ini"></label>` : ''}
-      <label class="fld full"><span>${pk ? 'Bidang' : 'Tema'}</span><input class="in" id="rf-tema" value="${esc(f.tema)}"></label>
+      <label class="fld full"><span>${pk ? 'Bidang' : 'Tema'}</span><input class="in" id="rf-tema" value="${esc(f.tema)}" ${KC.bm.is(f) ? 'list="temaBM" placeholder="Kosongkan untuk pilihan automatik"' : ''}>${KC.bm.is(f) ? `<datalist id="temaBM">${KC.bm.TEMA.map(t => `<option value="${esc(t)}">`).join('')}</datalist>` : ''}</label>
       <label class="fld ${pk ? 'full' : ''}"><span>${pk ? 'Topik' : 'Tajuk'}</span><input class="in" id="rf-tajuk" value="${esc(f.tajuk)}"></label>
       <label class="fld" ${pk ? 'hidden' : ''}><span>Kemahiran / aspek fokus</span><input class="in" id="rf-fokus" value="${esc(f.fokus)}"></label>
       <label class="fld full"><span>Standard Kandungan (SK)</span><textarea class="in" id="rf-sk" dir="auto" rows="3" placeholder="cth. 5.3 Memahami dan membina ayat mengikut konteks">${esc(f.sk)}</textarea></label>
@@ -424,7 +457,7 @@ function render(el) {
     </div>
    </div>
    <div class="stack">
-    ${rec ? `<div class="tabs rv" role="tablist" style="margin-bottom:4px"><button role="tab" class="${pane === 'rph' ? 'on' : ''}" data-pane="rph">Kertas RPH</button><button role="tab" class="${pane === 'bbm' ? 'on' : ''}" data-pane="bbm">Kit BBM · 6 gambar</button></div>` : ''}
+    ${rec ? `<div class="tabs rv" role="tablist" style="margin-bottom:4px"><button role="tab" class="${pane === 'rph' ? 'on' : ''}" data-pane="rph">Kertas RPH</button><button role="tab" class="${pane === 'bbm' ? 'on' : ''}" data-pane="bbm">Kit BBM · ${kitOf(rec).teks ? 7 : 6} gambar</button></div>` : ''}
     <div class="row between rv" ${rec && pane === 'bbm' ? 'hidden' : ''}>
      <div class="row"><button class="btn sm" id="rxDocx">Muat turun Word</button><button class="btn sm" id="rxHtml">Muat turun HTML (cetak)</button><button class="btn sm" id="rxCopy">Salin teks</button></div>
      <span class="xs dim">${rec ? (rec.ai ? 'Dijana oleh Claude · ' : '') + 'disimpan automatik' : ''}</span>
@@ -434,7 +467,7 @@ function render(el) {
    </div>
   </div>`;
   bind(el);
-  if (rec && rec.doc.pk && pane === 'rph') KC.bbm.prep(kitOf(rec)).then(() => { const p = $('#paper'); p && curRec() === rec && KC.pk.fill(p, kitOf(rec)); });
+  if (rec && pane === 'rph') KC.bbm.prep(kitOf(rec)).then(ch => { const p = $('#paper'); if (!p || curRec() !== rec) return; rec.doc.pk ? KC.pk.fill(p, kitOf(rec)) : ch && isiGambar(p, rec); });
   if (rec && pane === 'bbm') KC.bbm.prep(kitOf(rec)).then(ch => { if (ch && pane === 'bbm' && $('#kitWrap')) KC.rerender(true); });
 }
 
@@ -478,7 +511,7 @@ async function runAI() {
     lengkap(f); const b0 = KC.pk.is(f) ? { ...d, objektif: '-' } : d, doc = KC.pk.is(f) ? KC.pk.norm(d, f, norm(b0, f), flat) : norm(d, f);
     progress(4);
     try { doc.kit = KC.pk.kit(KC.bbm.norm(await sampleFn.json(KC.bbm.prompt(f, doc), { modelTier: 'default', cache: false, signal: gen.ctl.signal }), f, doc), f, doc); }
-    catch (e) { if (e && e.code === 'cancelled') throw e; doc.kit = KC.pk.kit(KC.bbm.tpl(f, doc), f, doc); }
+    catch (e) { if (e && e.code === 'cancelled') throw e; doc.kit = kitBaru(f, doc); }
     progress(5, true);
     addRec(f, doc, true);
     KC.toast('RPH dan Kit BBM siap. Buka tab Kit BBM untuk gambar.');
@@ -555,16 +588,22 @@ function bind(el) {
   p.addEventListener('input', e => {
     const k = e.target.dataset && e.target.dataset.k; if (!k) return;
     const r = curRec(); let v = e.target.innerText.replace(/\n$/, '');
+    if (k[0] === 'b') { const [, i, j, n] = k.split('.'), c = r.doc.langkah[i].catatan, N = bbmSplit(c[j]); N[n] = v.replace(/\s*\n\s*/g, ' ').trim(); c[j] = 'BBM: ' + N.filter(Boolean).join(', '); clearTimeout(editT); editT = setTimeout(save, 700); return; }
+    if (/^d\.langkah\.\d+\.(isi|catatan)\./.test(k)) v = v.replace(/\s*\n\s*/g, ' ');
     if (/\.minit$/.test(k)) v = Math.max(1, Math.round(num(v)) || 1);
     if (k === 'f.murid') v = Math.max(1, Math.round(num(v)) || 1);
     setPath(getRoot(r, k), k.slice(2), v);
     if (k[0] === 'f') { const fk = k.slice(2); if (fk in S().form) S().form[fk] = v; if (fk === 'guru') { S().guru = v; const g = $('#rf-guru'); if (g) g.value = v; } }
     clearTimeout(editT); editT = setTimeout(save, 700);
   });
-  p.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.k; if (k && /\.minit$|f\.murid/.test(k)) { save(); KC.rerender(); } });
+  p.addEventListener('focusout', e => { const k = e.target.dataset && e.target.dataset.k; if (k && /\.minit$|f\.murid/.test(k)) { save(); KC.rerender(); } else if (k && k[0] === 'b') { save(); const s = e.target.nextElementSibling, r = curRec(), nm = e.target.innerText.trim(); if (/,|;/.test(nm) || !nm) KC.rerender(true); else if (s && r) { s.dataset.gb = `b|0|${nm}`; s.innerHTML = gambar(r, s.dataset.gb); } } });
   p.addEventListener('keydown', e => {
     const t = e.target, k = t.dataset && t.dataset.k; if (!k) return;
     if (t.classList.contains('gl')) return; // reflection space: free text, Enter makes a new line
+    if (k[0] === 'b') { /* a BBM name: Enter adds another BBM, and its picture follows the name */
+      if (e.key === 'Enter') { e.preventDefault(); const [, i, j, n] = k.split('.'), c = curRec().doc.langkah[i].catatan, N = bbmSplit(c[j]); N.splice(+n + 1, 0, 'Kad gambar'); c[j] = 'BBM: ' + N.join(', '); save(); KC.rerender(true); requestAnimationFrame(() => { const x = $(`[data-k="b.${i}.${j}.${Math.min(+n + 1, N.length - 1)}"]`); if (x) { x.focus(); getSelection().selectAllChildren(x); } }); }
+      return;
+    }
     const li = t.closest('[data-list] > li'), ul = li && li.parentElement;
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();

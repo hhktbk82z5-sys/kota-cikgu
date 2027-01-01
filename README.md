@@ -48,3 +48,9 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - `img/bbm/` ialah pustaka 101 foto sebenar daripada Wikimedia Commons (lesen bebas). Kredit setiap foto ada dalam `img/bbm/KREDIT.md` dan dicetak bersama lampiran BBM.
 - Di laman penuh (GitHub Pages / aplikasi yang dipasang), perkataan yang tiada dalam pustaka dicari terus dari Wikipedia Melayu, dan butang **Cari foto** membuka carian Wikimedia Commons.
 - Butang **Muat naik** menggunakan foto cikgu sendiri (boleh terus dari kamera telefon). Foto ini disimpan dalam peranti itu sahaja.
+
+## RPH Bahasa Melayu bergambar
+
+- Foto sebenar terus di bawah "Isi Pelajaran", dan satu gambar bagi setiap BBM yang dinamakan dalam "Catatan" (kad perkataan, carta ayat, roda soalan, baju soalan, lembaran kerja dan lain-lain). Gambar ikut nama BBM: tukar nama, gambar bertukar.
+- `js/bm.js`: isi pelajaran mengikut SP (tatabahasa, mendengar, bertutur, membaca, menulis, seni bahasa) dan 11 tema KSSR untuk Tahun 1 hingga 6.
+- Subjek lain yang berkongsi templat umum turut mendapat gambar BBM. Pendidikan Kesihatan kekal dengan templatnya sendiri.
