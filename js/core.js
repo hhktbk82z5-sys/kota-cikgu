@@ -101,7 +101,7 @@ KC.toast = (msg, ms = 2600) => {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms);
 };
 KC.modal = ({ title, body = '', actions = [], onOpen }) => {
-  const m = $('#modal'), b = $('#mbox');
+  const m = $('#modal'), b = $('#mbox'); b.className = 'box';
   b.innerHTML = `<h2 style="margin-bottom:12px">${esc(title)}</h2><div class="mb">${body}</div><div class="row" style="justify-content:flex-end;margin-top:20px">${actions.map((a, i) => `<button class="btn ${a.pri ? 'pri' : ''} ${a.dang ? 'dang' : ''}" data-i="${i}">${esc(a.label)}</button>`).join('')}</div>`;
   m.classList.add('on');
   const close = () => m.classList.remove('on');
@@ -111,6 +111,12 @@ KC.modal = ({ title, body = '', actions = [], onOpen }) => {
   setTimeout(() => (b.querySelector('input,select,textarea') || b.querySelector('.btn'))?.focus(), 60);
   return close;
 };
+/* "1.2.3 teks\n(i) ...\n1.2.4 teks" → [{code, text}] */
+KC.std = s => { const out = []; String(s || '').split('\n').forEach(l => { const m = l.match(/^\s*([PKA]?\d+(?:\.\d+)+)\s+(.*)$/); if (m) out.push({ code: m[1], text: m[2].trim() }); else if (l.trim()) { if (out.length) out[out.length - 1].text += ' ' + l.trim(); else out.push({ code: '', text: l.trim() }); } }); return out; };
+/* short lesson topic: the title, else a short SP, else the focus / SK */
+const NAMA = /^(Malaysia|Melayu|Melaka|Tuhan|Allah|Islam|RM\d*|[A-Z]{2,}.*)$/;
+const kecil = t => t.split(' ').map(w => NAMA.test(w) ? w : w.toLowerCase()).join(' ');
+KC.topik = f => { const au = f.auto || {}; if (f.tajuk && f.tajuk === au.tajuk && !/Sejarah|Islam/.test(f.subjek)) return kecil(f.tajuk); const a = KC.std(f.sp)[0], b = KC.std(f.sk)[0], ok = x => x && x.text.length <= 60 && x.text.replace(/[.;]\s*$/, ''); return String(f.tajuk || (f.dskp && f.dskp.top) || ok(a) || (f.fokus && f.fokus === au.fokus ? kecil(f.fokus) : f.fokus) || ok(b) || (a || b || {}).text || 'topik hari ini').trim(); };
 KC.confirm = (title, text, fn, label = 'Ya, teruskan') => KC.modal({ title, body: `<p class="mut">${esc(text)}</p>`, actions: [{ label: 'Batal' }, { label, pri: true, fn }] });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').classList.remove('on'); });
 

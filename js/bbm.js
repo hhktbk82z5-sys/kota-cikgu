@@ -60,13 +60,13 @@ const CAT = [
 const catOf = s => CAT.find(c => c[0].test(String(s).toLowerCase()));
 
 /* ---------- template kit (no Claude needed) ---------- */
-function topicOf(f) { return (f.tajuk || strip(f.sp) || strip(f.sk) || 'topik hari ini').trim(); }
+const topicOf = f => KC.topik(f);
 function tpl(f, d) {
   const topik = topicOf(f), t = lc(topik), text = [f.tajuk, f.tema, f.sp, f.sk, f.nota].join(' ').toLowerCase();
   const bahasa = /Bahasa/i.test(f.subjek), math = /Matematik/i.test(f.subjek);
   const seen = new Set(), pics = [];
   LEX.forEach(([re, e, w]) => { if (new RegExp('(^|[^\\p{L}])(?:' + re.source + ')', 'u').test(text) && !seen.has(e)) { seen.add(e); pics.push({ e, t: w }); } });
-  (SUBJ[f.subjek] || GEN).forEach(([e, w]) => { if (pics.length < 6 && !seen.has(e)) { seen.add(e); pics.push({ e, t: w }); } });
+  (SUBJ[f.subjek] || (f.subjek === 'Alam dan Manusia' && SUBJ.Sains) || GEN).forEach(([e, w]) => { if (pics.length < 6 && !seen.has(e)) { seen.add(e); pics.push({ e, t: w }); } });
   const words = [];
   [f.tajuk, f.tema, strip(f.sp)].join(' ').split(/[^\p{L}-]+/u).map(w => w.toLowerCase()).forEach(w => { if (w.length > 3 && !STOP.has(w) && !words.includes(w)) words.push(w); });
   pics.forEach(p => { if (words.length < 8 && !words.includes(p.t)) words.push(p.t); });

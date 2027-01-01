@@ -1,9 +1,10 @@
 /* Kota Cikgu service worker: works offline once opened.
    App shell: cache first, refreshed in the background. Market data: network first, cached copy offline. */
-const V = 'kc-202612311103';
+const V = 'kc-202701010543';
 const SHELL = ['./', 'index.html', 'manifest.json',
-  'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/bbm.js', 'js/rph.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/pwa.js',
+  'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/bbm.js', 'js/dskp.js', 'js/rph.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/pwa.js',
   'img/bbm/index.json', 'data/saham.json', 'data/fcpo.json', 'data/fcpo_hist.json',
+  ...['bm', 'bi', 'mt', 'sn', 'am', 'pi', 'pm', 'sj', 'rb', 'pj', 'sv', 'mz', 'ba', 'bc', 'bt'].map(k => `data/dskp/${k}.json`),
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -29,7 +30,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) {
-    if (u.pathname.includes('/data/')) e.respondWith(fresh(req));
+    if (u.pathname.includes('/data/') && !u.pathname.includes('/dskp/')) e.respondWith(fresh(req));
     else e.respondWith(stale(req, e));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(stale(req, e));
 });

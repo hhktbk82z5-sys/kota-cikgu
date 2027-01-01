@@ -31,6 +31,12 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - Di luar Claude, data disimpan dalam pelayar peranti anda (localStorage) dan RPH dijana dengan penjana templat. Penjanaan RPH dengan AI Claude dan simpanan akaun hanya tersedia dalam versi artifak claude.ai.
 - Harga pasaran untuk perancangan sahaja, bukan nasihat pelaburan. Harga FCPO tertunda kira-kira 15 minit.
 
+## DSKP Tahun 1–6
+
+- Dalam Bilik RPH, tekan **Pilih SK dan SP dari DSKP**: Subjek → Tahun → SK → SP (boleh pilih beberapa SP, atau hanya butiran (i), (ii) tertentu). Tak perlu taip.
+- `data/dskp/*.json` mengandungi SK dan SP 15 dokumen mata pelajaran (4,790 SP), versi Sekolah Kebangsaan: KSSR (Semakan 2017) Tahun 1–6 dan Kurikulum 2027 Tahun 1 (Bahasa Melayu, Bahasa Inggeris, Matematik, Alam dan Manusia, Pendidikan Jasmani).
+- Sumber: Bahagian Pembangunan Kurikulum, Kementerian Pendidikan Malaysia. Pendidikan Islam ditransliterasi daripada tulisan Jawi; semak ejaan dengan DSKP asal.
+
 ## Foto BBM
 
 - `img/bbm/` ialah pustaka 101 foto sebenar daripada Wikimedia Commons (lesen bebas). Kredit setiap foto ada dalam `img/bbm/KREDIT.md` dan dicetak bersama lampiran BBM.
