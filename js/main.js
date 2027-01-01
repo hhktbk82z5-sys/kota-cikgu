@@ -1,9 +1,9 @@
 /* Kota Cikgu — router and boot */
 {
 const { $, $$, store } = KC;
-const ROUTES = ['bandar', 'rph', 'perancang', 'saham', 'fcpo', 'kewangan', 'kahwin'];
-const NUM = { bandar: '00', rph: '01', perancang: '02', saham: '03', fcpo: '04', kewangan: '05', kahwin: '06' };
-const NAMES = { bandar: 'Utama', rph: 'Bilik RPH', perancang: 'Perancang', saham: 'Meja Saham', fcpo: 'Meja FCPO', kewangan: 'Kewangan', kahwin: 'Perancangan Kahwin' };
+const ROUTES = ['bandar', 'rph', 'praktikum', 'perancang', 'saham', 'fcpo', 'kewangan', 'kahwin'];
+const NUM = { bandar: '00', rph: '01', praktikum: '02', perancang: '03', saham: '04', fcpo: '05', kewangan: '06', kahwin: '07' };
+const NAMES = { bandar: 'Utama', rph: 'Bilik RPH', praktikum: 'Praktikum', perancang: 'Perancang', saham: 'Meja Saham', fcpo: 'Meja FCPO', kewangan: 'Kewangan', kahwin: 'Perancangan Kahwin' };
 let cur = null;
 
 function movePill() {
@@ -59,7 +59,7 @@ dd.onclick = e => {
   dd.classList.remove('on');
   const v = KC.views[cur];
   if (!v || !v.key) { KC.toast('Pilih satu modul dahulu (cth. RPH atau Kahwin).'); return; }
-  if (b.dataset.act === 'sample') KC.confirm('Muat data contoh?', 'Data ' + NAMES[cur] + ' sekarang akan diganti dengan contoh.', () => { store.set(v.key, store.defs[v.key]()); KC.rerender(); KC.toast('Contoh dimuatkan.'); }, 'Muat contoh');
+  if (b.dataset.act === 'sample') KC.confirm('Muat data contoh?', 'Data ' + NAMES[cur] + ' sekarang akan diganti dengan contoh.', () => { store.set(v.key, (v.contoh || store.defs[v.key])()); KC.rerender(); KC.toast('Contoh dimuatkan.'); }, 'Muat contoh');
   else KC.confirm('Kosongkan modul?', 'Semua data ' + NAMES[cur] + ' akan dipadam daripada simpanan anda.', () => { store.set(v.key, v.blank()); KC.rerender(); KC.toast('Modul dikosongkan.'); }, 'Kosongkan');
 };
 

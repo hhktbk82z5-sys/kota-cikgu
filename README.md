@@ -1,6 +1,6 @@
 # Kota Cikgu
 
-Ruang kerja guru: Bilik RPH (SK + SP → RPH lengkap, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang boleh dicetak, dimuat turun sebagai PNG atau ditayang di kelas; kad gambar dan gambar situasi menggunakan foto sebenar), Perancang, Meja Saham dan Meja FCPO dengan harga sebenar, Kewangan dan Perancangan Kahwin.
+Ruang kerja guru: Bilik RPH (SK + SP → RPH lengkap, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang boleh dicetak, dimuat turun sebagai PNG atau ditayang di kelas; kad gambar dan gambar situasi menggunakan foto sebenar), Praktikum (fail A–G dan jurnal mingguan), Perancang, Meja Saham dan Meja FCPO dengan harga sebenar, Kewangan dan Perancangan Kahwin.
 
 Laman ini ialah **PWA**: boleh dipasang di telefon dan komputer, dan berfungsi tanpa internet selepas dibuka sekali.
 
@@ -60,3 +60,12 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - Foto sebenar terus di bawah "Isi Pelajaran", dan satu gambar bagi setiap BBM yang dinamakan dalam "Catatan" (kad perkataan, carta ayat, roda soalan, baju soalan, lembaran kerja dan lain-lain). Gambar ikut nama BBM: tukar nama, gambar bertukar.
 - `js/bm.js`: isi pelajaran mengikut SP (tatabahasa, mendengar, bertutur, membaca, menulis, seni bahasa) dan 11 tema KSSR untuk Tahun 1 hingga 6.
 - Subjek lain yang berkongsi templat umum turut mendapat gambar BBM. Pendidikan Kesihatan kekal dengan templatnya sendiri.
+
+## Praktikum
+
+- **Profil** diisi sekali: nama, sekolah, pensyarah, tarikh mula dan cuti. Minggu praktikum, biodata dan kaki helaian ikut secara automatik.
+- **Jurnal mingguan:** pilih isu, tanda perkara yang benar-benar berlaku, tekan *Bina draf*, kemudian sunting. Tajuk bahagian boleh ditukar mengikut format pensyarah. Muat turun sebagai PDF atau Word. Tindakan susulan terus masuk ke F03.
+- **Fail A–G:** 26 perkara dengan pelan bilik darjah, kod QR DSKP, jadual, borang, kehadiran, gambar dan PDF yang dimuat naik. Pratonton A4 dipaparkan semasa menaip.
+- **Muat turun:** satu PDF lengkap dengan muka depan, kandungan dan muka pembahagi, atau satu bahagian sahaja.
+- Gambar disimpan dalam pelayar peranti itu sahaja (IndexedDB). Guna **Simpan sandaran** sebelum menukar peranti. Fail sandaran mengandungi maklumat peribadi, jadi jangan letak dalam repo ini.
+- Pustaka: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) dan [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0).

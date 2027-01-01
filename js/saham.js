@@ -61,7 +61,7 @@ function render(el) {
   const mk = KC.mk.saham, L = all();
   const sel = `<select class="in" id="sSel" style="width:auto;max-width:100%">${[...new Set(real().map(x => x.sec))].map(g => `<optgroup label="${esc(g)}">${real().filter(x => x.sec === g).map(x => `<option value="${esc(x.id)}" ${w && x.id === w.id ? 'selected' : ''}>${esc(label(x))}</option>`).join('')}</optgroup>`).join('')}${s.wl.length ? `<optgroup label="Kaunter anda (CSV)">${s.wl.map(x => `<option value="${esc(x.id)}" ${w && x.id === w.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>` : ''}</select>`;
   el.innerHTML = `
-  <header class="hero-s rv"><div class="eyebrow">03 — Meja saham · Bursa Malaysia</div>
+  <header class="hero-s rv"><div class="eyebrow">04 — Meja saham · Bursa Malaysia</div>
    <h1 class="display">Baca pasaran.<br><em>Bukan khabar angin.</em></h1>
    <div class="row" style="gap:10px;margin-top:18px">${mk ? `<span class="chip ok live-dot">Data sebenar</span><span class="chip">${esc(mk.src)}</span><span class="chip">Setakat ${esc(KC.asOf(mk.at))}</span>` : KC.mk.ready ? '<span class="chip no">Data pasaran tidak dapat dimuatkan</span>' : '<span class="chip wait">Memuatkan data pasaran…</span>'}</div></header>
   ${mk ? `<div class="tape rv" aria-label="Harga terkini"><div class="tape-in">${[0, 1].map(k => real().map(x => { const c = chg(x); return `<button data-pick="${esc(x.id)}" ${k ? 'aria-hidden="true" tabindex="-1"' : ''}><b>${esc(x.code)}</b><span class="mono">${p3(x.rows[x.rows.length - 1][4])}</span><span class="mono ${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? '▲' : '▼'} ${fmt(Math.abs(c), 2)}%</span></button>`; }).join('')).join('')}</div></div>` : ''}

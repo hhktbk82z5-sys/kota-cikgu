@@ -1,7 +1,7 @@
 {
   "name": "Kota Cikgu",
   "short_name": "Kota Cikgu",
-  "description": "Ruang kerja guru: RPH daripada SK & SP, perancang tugasan, meja saham dan FCPO dengan data sebenar, kewangan dan perancangan kahwin.",
+  "description": "Ruang kerja guru: RPH daripada SK & SP, fail praktikum dan jurnal, perancang tugasan, meja saham dan FCPO dengan data sebenar, kewangan dan perancangan kahwin.",
   "lang": "ms",
   "id": "./",
   "start_url": "./#bandar",
@@ -20,6 +20,7 @@
   ],
   "shortcuts": [
     { "name": "Bilik RPH", "short_name": "RPH", "url": "./#rph", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Praktikum", "url": "./#praktikum", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Perancang", "url": "./#perancang", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Meja Saham", "short_name": "Saham", "url": "./#saham", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Meja FCPO", "short_name": "FCPO", "url": "./#fcpo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }

@@ -164,7 +164,7 @@ function render(el) {
   const mon = today().slice(0, 7), mT = s.trades.filter(t => t.date.startsWith(mon)), mS = stats(mT);
   const done = CHECK.filter(c => s.chk.on[c[0]]).length;
   el.innerHTML = `
-  <header class="hero-s rv"><div class="row between" style="align-items:flex-end"><div><div class="eyebrow">04 — Meja FCPO · Bursa Malaysia Derivatives</div>
+  <header class="hero-s rv"><div class="row between" style="align-items:flex-end"><div><div class="eyebrow">05 — Meja FCPO · Bursa Malaysia Derivatives</div>
    <h1 class="display">Rancang dagangan.<br><em>Dagang pelan.</em></h1>
    <p class="lede">Niaga hadapan minyak sawit mentah. 1 kontrak = 25 tan · 1 mata = RM25 · had harga harian ±10%.</p></div>
    <div style="text-align:right"><div class="live ${sn.open ? 'on' : ''}"><i></i><b id="fSess">${esc(sn.txt)}</b></div><div class="xs dim" id="fClock" style="margin-top:6px">Waktu Malaysia ${KC.pad(sn.t.h)}:${KC.pad(sn.t.m)}</div></div></div></header>

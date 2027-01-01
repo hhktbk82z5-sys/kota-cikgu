@@ -47,7 +47,7 @@ function render(el) {
   const rate = cur.i ? (cur.sv + Math.max(0, cur.b)) / cur.i * 100 : 0;
   const top = byCat[0];
   el.innerHTML = `
-  <div class="head rv"><div><div class="eyebrow">05 — Kewangan</div><h1>Setiap ringgit <em>ada tugas.</em></h1><p>${top && cur.o ? `Bulan ini ${esc(top[0].toLowerCase())} mengambil ${fmt(top[1] / cur.o * 100, 0)}% perbelanjaan.` : 'Kewangan keluarga, kelas dan pasaran dalam satu bandar.'} ${s._contoh ? '<span class="chip wait" style="margin-left:6px">Data contoh</span>' : ''}</p></div>
+  <div class="head rv"><div><div class="eyebrow">06 — Kewangan</div><h1>Setiap ringgit <em>ada tugas.</em></h1><p>${top && cur.o ? `Bulan ini ${esc(top[0].toLowerCase())} mengambil ${fmt(top[1] / cur.o * 100, 0)}% perbelanjaan.` : 'Kewangan keluarga, kelas dan pasaran dalam satu bandar.'} ${s._contoh ? '<span class="chip wait" style="margin-left:6px">Data contoh</span>' : ''}</p></div>
    <div class="row"><div class="seg"><button id="mPrev" aria-label="Bulan lepas">‹</button><button class="on" style="min-width:150px">${esc(mName(m))}</button><button id="mNext" aria-label="Bulan depan">›</button></div><button class="btn pri" id="kAddTx">+ Catat transaksi</button></div></div>
   <div class="g4 rv">
    <div class="card kpi"><div class="l">Pendapatan bersih</div><div class="v up" data-count="${cur.i}" data-f="rm">0</div><div class="d">${delta(cur.i, prev.i)} berbanding bulan lepas</div></div>

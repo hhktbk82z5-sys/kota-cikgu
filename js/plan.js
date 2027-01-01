@@ -47,7 +47,7 @@ function render(el) {
   const late = all.filter(t => t.due && t.due < today() && t.col !== 'done').length, tdy = all.filter(t => t.due === today() && t.col !== 'done').length;
   const sel = (id, arr, v) => `<select class="in" id="${id}" style="width:auto">${arr.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
   el.innerHTML = `
-  <div class="head rv"><div><div class="eyebrow">02 — Perancang</div><h1>Satu papan. <em>Semua tugasan.</em></h1><p>${tdy ? `${tdy} tugasan perlu siap hari ini` : 'Tiada tugasan wajib hari ini'}${late ? `, ${late} sudah lewat` : ''}. Seret kad antara lajur atau guna anak panah.</p></div>
+  <div class="head rv"><div><div class="eyebrow">03 — Perancang</div><h1>Satu papan. <em>Semua tugasan.</em></h1><p>${tdy ? `${tdy} tugasan perlu siap hari ini` : 'Tiada tugasan wajib hari ini'}${late ? `, ${late} sudah lewat` : ''}. Seret kad antara lajur atau guna anak panah.</p></div>
    <div class="row" style="gap:16px"><div class="ring" style="--p:${pct.toFixed(1)};width:86px;height:86px"><div style="width:66px;height:66px;font-size:16px">${Math.round(pct)}%<small>siap</small></div></div><button class="btn pri" id="pAdd">+ Tugasan baharu</button></div></div>
   <div class="row rv" style="margin-bottom:18px;gap:14px">
    <label class="fld"><span>Paparan</span>${sel('pView', ['Hari ini', 'Minggu ini', 'Lewat', 'Semua'], view)}</label>

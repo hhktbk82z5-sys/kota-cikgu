@@ -318,6 +318,7 @@ function zip(files) {
   [[0, 0x06054b50, 4], [4, 0, 2], [6, 0, 2], [8, files.length, 2], [10, files.length, 2], [12, size, 4], [16, off, 4], [20, 0, 2]].forEach(([o, v, s]) => s === 4 ? e.setUint32(o, v, true) : e.setUint16(o, v, true));
   return new Blob([...parts, ...cen, e], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
 }
+KC.zip = zip;
 /* 4:3 crop of a photo, as JPEG bytes for Word */
 async function crop(src, atas) {
   const im = new Image(); im.src = src; await im.decode();
