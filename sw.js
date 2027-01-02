@@ -1,8 +1,8 @@
 /* Kota Cikgu service worker: works offline once opened.
    App shell: cache first, refreshed in the background. Market data: network first, cached copy offline. */
-const V = 'kc-202701020331';
+const V = 'kc-202701021616';
 const SHELL = ['./', 'index.html', 'manifest.json',
-  'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/bbm.js', 'js/dskp.js', 'js/buku.js', 'js/bm.js', 'js/pk.js', 'js/pdpc.js', 'js/rph.js', 'js/lib/qrcode.js', 'js/praktikum-data.js', 'js/praktikum-pdf.js', 'js/praktikum-buku.js', 'js/praktikum.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/sandaran.js', 'js/pwa.js',
+  'js/core.js', 'js/orb.js', 'js/bandar.js', 'js/bbm.js', 'js/dskp.js', 'js/buku.js', 'js/bm.js', 'js/pk.js', 'js/pdpc.js', 'js/rph.js', 'js/lib/qrcode.js', 'js/praktikum-data.js', 'js/praktikum-pdf.js', 'js/praktikum-buku.js', 'js/praktikum.js', 'js/pbd-baca.js', 'js/pbd.js', 'js/plan.js', 'js/saham.js', 'js/fcpo.js', 'js/kew.js', 'js/kahwin.js', 'js/main.js', 'js/sandaran.js', 'js/pwa.js',
   'img/bbm/index.json', 'img/praktikum/kelas.jpg', 'data/saham.json', 'data/fcpo.json', 'data/fcpo_hist.json',
   ...['bm', 'bi', 'mt', 'sn', 'am', 'pi', 'pm', 'sj', 'rb', 'pj', 'sv', 'mz', 'ba', 'bc', 'bt'].map(k => `data/dskp/${k}.json`),
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];

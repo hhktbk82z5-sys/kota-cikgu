@@ -7,6 +7,7 @@ const APP = 'kota-cikgu', BILA = 'kc-sandaran-bila', FOTO = 'kc-foto-', LS = 'ko
 const n = a => Array.isArray(a) ? a.length : 0;
 const MOD = {
   rph: ['Bilik RPH', d => n(d.recs) + ' RPH', d => n(d.recs)],
+  pbd: ['Rekod PBD', d => `${n(d.kelas)} kelas, ${n(d.rek)} rekod`, d => n(d.kelas)],
   praktikum: ['Praktikum', d => `${Object.keys(d.item || {}).length + Object.values(d.lamp || {}).filter(n).length} perkara, ${n(d.jurnal)} jurnal`, d => beza(d, store.defs.praktikum())],
   perancang: ['Perancang', d => n(d.tasks) + ' tugasan', d => n(d.tasks)],
   saham: ['Meja Saham', d => n(d.wl) ? n(d.wl) + ' kaunter anda' : 'tetapan', () => 1],

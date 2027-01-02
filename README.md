@@ -1,6 +1,6 @@
 # Kota Cikgu
 
-Ruang kerja guru: Bilik RPH (SK + SP → RPH lengkap, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang boleh dicetak, dimuat turun sebagai PNG atau ditayang di kelas; kad gambar dan gambar situasi menggunakan foto sebenar), Praktikum (fail A–G dan jurnal mingguan), Perancang, Meja Saham dan Meja FCPO dengan harga sebenar, Kewangan dan Perancangan Kahwin.
+Ruang kerja guru: Bilik RPH (SK + SP → RPH lengkap, siap dengan Kit BBM: gambar situasi, kad gambar, kad perkataan, roda soalan, peta i-Think dan lembaran kerja yang boleh dicetak, dimuat turun sebagai PNG atau ditayang di kelas; kad gambar dan gambar situasi menggunakan foto sebenar), Rekod PBD (senarai nama daripada PDF, TP1–TP6 setiap murid, sedia cetak), Praktikum (fail A–G dan jurnal mingguan), Perancang, Meja Saham dan Meja FCPO dengan harga sebenar, Kewangan dan Perancangan Kahwin.
 
 Laman ini ialah **PWA**: boleh dipasang di telefon dan komputer, dan berfungsi tanpa internet selepas dibuka sekali.
 
@@ -33,7 +33,7 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 
 ## Sandaran dan pindah data
 
-- **Data → Simpan sandaran semua modul** membina satu fail JSON: RPH, Praktikum (dengan gambar), Perancang, Saham, FCPO, Kewangan, Kahwin dan foto yang dimuat naik. Data contoh tidak dimasukkan.
+- **Data → Simpan sandaran semua modul** membina satu fail JSON: RPH, Rekod PBD, Praktikum (dengan gambar), Perancang, Saham, FCPO, Kewangan, Kahwin dan foto yang dimuat naik. Data contoh tidak dimasukkan.
 - **Data → Pulihkan sandaran** membaca fail itu dalam versi Claude, laman web atau apl telefon. Setiap modul boleh digabung, diganti atau dibiarkan, dan pemulihan boleh dibatalkan sebelum dialog ditutup.
 - Fail dibina dan dibaca dalam pelayar sahaja. Fail itu mengandungi maklumat peribadi: jangan letak dalam repo ini.
 
@@ -74,6 +74,14 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - Foto sebenar terus di bawah "Isi Pelajaran", dan satu gambar bagi setiap BBM yang dinamakan dalam "Catatan" (kad perkataan, carta ayat, roda soalan, baju soalan, lembaran kerja dan lain-lain). Gambar ikut nama BBM: tukar nama, gambar bertukar.
 - `js/bm.js`: isi pelajaran mengikut SP (tatabahasa, mendengar, bertutur, membaca, menulis, seni bahasa) dan 11 tema KSSR untuk Tahun 1 hingga 6.
 - Subjek lain yang berkongsi templat umum turut mendapat gambar BBM. Pendidikan Kesihatan kekal dengan templatnya sendiri.
+
+## Rekod PBD
+
+- **Kelas & nama murid**: letak PDF senarai nama (atau gambar). Nama, nama kelas dan tahun diisi sendiri, termasuk fail yang ada beberapa kelas. Semak, kemudian simpan. Senarai juga boleh ditaip atau ditampal.
+- Fail dibaca dalam peranti sahaja. Nombor kad pengenalan, tarikh lahir dan lajur lain tidak disimpan.
+- **Isi rekod**: pilih kelas, subjek, SK dan SP daripada DSKP, kemudian tekan TP1–TP6 atau TD. Tersimpan sendiri.
+- **Rekod TP**: TP terkini setiap murid bagi setiap SP, purata (TD tidak dikira), butang Cetak dan Simpan PDF (A4).
+- Kemas kini senarai kelas yang sama mengekalkan rekod murid sedia ada.
 
 ## Praktikum
 

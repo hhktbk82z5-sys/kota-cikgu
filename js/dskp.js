@@ -139,5 +139,5 @@ function open(f, onPick) {
     fetchJ().then(() => { if (!st.J || st.sub !== cs || st.y !== String(old.y) || st.sel.size) return; const R = new Map(rows().map(r => [r.key, r])); (old.sel || []).forEach(([k, c, it]) => { const r = R.get(k); if (r && r.sp[0] === c) st.sel.set(k, it || null); }); draw(true); });
   }
 }
-KC.dskp = { titleOf, open, SUB, load, split, textOf };
+KC.dskp = { units, code, titleOf, open, SUB, load, split, textOf };
 }

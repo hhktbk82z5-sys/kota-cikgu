@@ -94,7 +94,7 @@ function render(el) {
   const perMonth = months ? need / months : 0;
   const contrib = num(s.tab.saya) + num(s.tab.pasangan);
   el.innerHTML = `
-  <div class="head rv"><div><div class="eyebrow">07 — Perancangan kahwin</div><h1>Hari bahagia, <em>bajet terkawal.</em></h1><p>Hamparan tempahan dan perbelanjaan majlis. Klik sel untuk pilih, taip terus untuk tulis, Enter untuk sunting, anak panah untuk bergerak. Baki dikira sendiri.</p></div>
+  <div class="head rv"><div><div class="eyebrow">08 — Perancangan kahwin</div><h1>Hari bahagia, <em>bajet terkawal.</em></h1><p>Hamparan tempahan dan perbelanjaan majlis. Klik sel untuk pilih, taip terus untuk tulis, Enter untuk sunting, anak panah untuk bergerak. Baki dikira sendiri.</p></div>
    <div class="row">${s._contoh ? '<span class="chip wait">Data contoh</span>' : ''}<span class="chip info">${t.n} perkara</span></div></div>
 
   <div class="g4 rv">

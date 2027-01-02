@@ -17,6 +17,10 @@ function artRph() {
    <div style="position:absolute;right:9%;top:22%;width:min(210px,34%);aspect-ratio:.72;background:#e8e1d8;border-radius:4px;transform:rotate(7deg);box-shadow:0 30px 60px -20px #000;opacity:.9"></div>
   </div>`;
 }
+function artPbd() {
+  const c = ['#f497a8', '#ffb08f', '#f3cf8a', '#93dcb6', '#9fd8ef', '#c5b4fa'], v = [4, 3, 5, 2, 4, 5, 3, 4];
+  return `<div style="position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 10%,rgba(159,216,239,.38),transparent 70%),radial-gradient(70% 60% at 0% 100%,rgba(197,180,250,.42),transparent 70%),#271925;padding:20% 8% 0;display:grid;gap:12px;align-content:start">${v.map((k, i) => `<div style="display:grid;grid-template-columns:38% 1fr;gap:14px;align-items:center"><div style="width:${[88, 72, 100, 80, 66, 94, 76, 86][i]}%;height:7px;border-radius:7px;background:rgba(255,235,248,.26)"></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px">${c.map((q, j) => `<i style="height:22px;border-radius:7px;border:1.5px solid ${q}66;${j === k ? `background:${q}` : ''}"></i>`).join('')}</div></div>`).join('')}</div>`;
+}
 function artPrak(pr) {
   const p = pr && pr.n ? pr.siap / pr.n * 100 : 0, kad = (l, r, x) => `<div style="position:absolute;left:${l}%;top:13%;width:min(230px,58%);aspect-ratio:.71;border-radius:4px;transform:rotate(${r}deg);overflow:hidden;${x}">`, pita = (x, y, r, c) => `<rect x="${x}" y="${y}" width="34" height="9" transform="rotate(${r} ${x + 17} ${y + 4})" fill="${c}" opacity=".9"/>`;
   return `<div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 80% 20%,rgba(255,210,63,.3),transparent 70%),radial-gradient(60% 60% at 0% 100%,rgba(87,184,165,.34),transparent 70%),#2a1c22">
@@ -61,7 +65,7 @@ function artKahwin() {
 function render(el) {
   orb && orb.stop(); orb = null;
   const V = KC.views, get = k => { try { return V[k].stats(); } catch (e) { return null; } };
-  const rph = get('rph'), pr = get('praktikum'), pl = get('perancang'), sh = get('saham'), fc = get('fcpo'), kw = get('kewangan'), kh = get('kahwin');
+  const rph = get('rph'), pb = get('pbd'), pr = get('praktikum'), pl = get('perancang'), sh = get('saham'), fc = get('fcpo'), kw = get('kewangan'), kh = get('kahwin');
   const days = kh && kh.nikah ? Math.ceil((parseD(kh.nikah) - parseD(today())) / 864e5) : null;
   const ms = KC.mk.saham, kl = ms && ms.list.find(x => x.sym === '^KLSE'), klr = kl && kl.rows, klc = klr ? pct(klr[klr.length - 1][4], klr[klr.length - 2][4]) : 0;
   const fq = fc && fc.q;
@@ -70,12 +74,13 @@ function render(el) {
   const d = new Date();
   const M = [
     { go: 'rph', n: 'Bilik RPH', art: artRph(), big: `${rph ? rph.n : 0} RPH`, sub: rph && rph.last ? `Terakhir: ${esc(rph.last.form.subjek)} T${esc(rph.last.form.tahun)}` : 'SK + SP → RPH lengkap', wide: 1 },
+    { go: 'pbd', n: 'Rekod PBD', art: artPbd(), big: pb ? `${pb.murid} murid` : '—', sub: pb && pb.akhir ? `Terakhir: ${esc(pb.akhir.kelas || '')} · SP ${esc(pb.akhir.sp)}` : 'TP1 hingga TP6, sedia cetak' },
     { go: 'praktikum', n: 'Praktikum', art: artPrak(pr), big: pr ? `${pr.siap}/${pr.n}` : '—', sub: pr && pr.w ? `Minggu ${pr.w.n}/${pr.W} · ${pr.jurnal} jurnal` : 'Fail A–G dan jurnal mingguan' },
     { go: 'perancang', n: 'Perancang', art: artPlan(pl), big: `${pl ? pl.today : 0} hari ini`, sub: pl ? `${pl.done}/${pl.n} selesai` : '' },
     { go: 'saham', n: 'Meja Saham', art: artSaham(), big: kl ? fmt(klr[klr.length - 1][4], 2) : '—', bigc: klc >= 0 ? 'up' : 'dn', sub: kl ? `FBM KLCI ${klc >= 0 ? '+' : ''}${fmt(klc, 2)}% · ${hits.length} setup kuat` : 'Memuatkan data Bursa…' },
     { go: 'fcpo', n: 'Meja FCPO', art: artFcpo(), big: fq ? 'RM ' + fmt(fq.close, 0) : '—', bigc: fq ? (fq.change >= 0 ? 'up' : 'dn') : '', sub: fq ? `${fq.change >= 0 ? '+' : ''}${fmt(fq.change, 2)}% · ${esc(fc.act ? fc.act.m : '')} · ${esc(fc.sess.txt)}` : 'Memuatkan harga FCPO…' },
     { go: 'kewangan', n: 'Kewangan', art: artKew(kw), big: kw ? RM(kw.b, 0) : '—', bigc: kw && kw.b < 0 ? 'dn' : '', sub: kw ? `Baki bulan ini · belanja ${RM(kw.o, 0)}` : '' },
-    { go: 'kahwin', n: 'Perancangan Kahwin', art: artKahwin(), big: days != null && days >= 0 ? `${days} hari` : (kh ? `${fmt(kh.kos ? kh.bayar / kh.kos * 100 : 0, 0)}%` : '—'), sub: kh ? `${RM(kh.bayar, 0)} dibayar daripada ${RM(kh.kos, 0)}` : '', wide: 1 }
+    { go: 'kahwin', n: 'Perancangan Kahwin', art: artKahwin(), big: days != null && days >= 0 ? `${days} hari` : (kh ? `${fmt(kh.kos ? kh.bayar / kh.kos * 100 : 0, 0)}%` : '—'), sub: kh ? `${RM(kh.bayar, 0)} dibayar daripada ${RM(kh.kos, 0)}` : '', w2: 1 }
   ];
   const fig = (v, cls = '') => `<b class="${cls}">${v}</b>`;
   el.innerHTML = `
@@ -84,7 +89,7 @@ function render(el) {
    <h1 class="h-title" aria-label="Kota Cikgu, dikuasakan AI"><span class="ln"><span style="--d:0">Kota</span></span><span class="ln"><span style="--d:1">Cikgu</span></span><span class="ln"><em style="--d:2;display:inline-block;animation:upin 1.3s var(--ease) both;animation-delay:.5s">dikuasakan AI.</em></span></h1>
    <div class="orb" id="orb" aria-hidden="true"></div>
    <div class="h-foot rv">
-    <div><div class="eyebrow">${greet()}, Cikgu</div><p class="mut" style="margin-top:8px;max-width:34ch">RPH, praktikum, tugasan, pasaran, kewangan dan majlis kahwin. Satu tempat, tersusun.</p></div>
+    <div><div class="eyebrow">${greet()}, Cikgu</div><p class="mut" style="margin-top:8px;max-width:34ch">RPH, rekod PBD, praktikum, tugasan, pasaran, kewangan dan majlis kahwin. Satu tempat, tersusun.</p></div>
     <div class="c"><span class="cue eyebrow">Tatal<i></i></span></div>
     <div class="r">${kl ? `<div class="eyebrow">FBM KLCI · data sebenar</div><div class="mono" style="font-size:22px;margin-top:6px">${fmt(klr[klr.length - 1][4], 2)} <span class="${klc >= 0 ? 'up' : 'dn'}" style="font-size:14px">${klc >= 0 ? '▲' : '▼'} ${fmt(Math.abs(klc), 2)}%</span></div>` : '<div class="eyebrow">Memuatkan pasaran…</div>'}${fq ? `<div class="mono xs mut" style="margin-top:4px">FCPO RM ${fmt(fq.close, 0)} <span class="${fq.change >= 0 ? 'up' : 'dn'}">${fq.change >= 0 ? '+' : ''}${fmt(fq.change, 2)}%</span></div>` : ''}</div>
    </div>
@@ -96,8 +101,8 @@ function render(el) {
    <div class="r rv"><div class="eyebrow">AI · data sebenar</div><p style="margin-top:12px">RPH ditulis AI daripada SK & SP. Harga Bursa dan FCPO daripada pasaran sebenar.</p></div>
   </section>
 
-  <div class="row between rv" style="align-items:flex-end;margin-bottom:22px"><div><div class="eyebrow">Modul</div><h2 style="margin-top:10px;font-size:clamp(30px,4vw,54px);text-transform:uppercase;font-stretch:78%">Tujuh bilik. <em style="color:var(--acc);text-transform:none">Satu kota.</em></h2></div><span class="eyebrow">07 modul</span></div>
-  <div class="mods">${M.map((x, i) => `<a class="mod rv${x.wide ? ' wide' : ''}" href="#${x.go}"><span class="num">0${i + 1}</span><span class="go" aria-hidden="true">↗</span><div class="art">${x.art}</div><div class="meta"><h3>${x.n}</h3><div class="stat"><span class="xs mut">${x.sub}</span><b class="${x.bigc || ''}">${x.big}</b></div></div></a>`).join('')}</div>
+  <div class="row between rv" style="align-items:flex-end;margin-bottom:22px"><div><div class="eyebrow">Modul</div><h2 style="margin-top:10px;font-size:clamp(30px,4vw,54px);text-transform:uppercase;font-stretch:78%">Lapan bilik. <em style="color:var(--acc);text-transform:none">Satu kota.</em></h2></div><span class="eyebrow">08 modul</span></div>
+  <div class="mods">${M.map((x, i) => `<a class="mod rv${x.wide ? ' wide' : x.w2 ? ' w2' : ''}" href="#${x.go}"><span class="num">0${i + 1}</span><span class="go" aria-hidden="true">↗</span><div class="art">${x.art}</div><div class="meta"><h3>${x.n}</h3><div class="stat"><span class="xs mut">${x.sub}</span><b class="${x.bigc || ''}">${x.big}</b></div></div></a>`).join('')}</div>
 
   <section class="band">
    <div class="eyebrow rv">Hari ini · ${esc(HARI[d.getDay()])}, ${esc(fmtD(today()))}</div>

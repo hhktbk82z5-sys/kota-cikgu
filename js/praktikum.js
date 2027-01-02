@@ -438,7 +438,7 @@ function jurnal() {
 async function render0(el) {
   if (!imgReady) siapGambar().then(() => { if (IMG.size && $('#v-praktikum.on')) KC.rerender(true); });
   const s = S();
-  el.innerHTML = `<div class="head rv"><div><div class="eyebrow">02 — Praktikum</div><h1>Fail praktikum, <em>tersusun.</em></h1></div>${s._contoh ? '<div class="row"><span class="chip wait">Data contoh</span><button class="btn sm pri" data-act="mulasendiri">Mula fail saya</button></div>' : ''}</div>
+  el.innerHTML = `<div class="head rv"><div><div class="eyebrow">03 — Praktikum</div><h1>Fail praktikum, <em>tersusun.</em></h1></div>${s._contoh ? '<div class="row"><span class="chip wait">Data contoh</span><button class="btn sm pri" data-act="mulasendiri">Mula fail saya</button></div>' : ''}</div>
   <div class="tabs rv" role="tablist">${TABS.map(([k, t]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div><div id="prB" data-tab-now="${tab}">${({ fail: failView, profil, jurnal, reka })[tab]()}</div>`;
   el.onclick = klik; el.oninput = inp; el.onchange = chg; seret(el); $$('.pr-auto', el).forEach(grow); paint();
   if (tab === 'fail' && !buku && !cur) { await siapGambar(); lihat(el, '[data-th]', thumb); } if (tab === 'fail' && buku && buku.P) lihat(el, '[data-hg]', e => kecilHal(+e.dataset.hg, e)); if (tab === 'reka') contohGaya(el);

@@ -1,9 +1,9 @@
 /* Kota Cikgu — router and boot */
 {
 const { $, $$, store } = KC;
-const ROUTES = ['bandar', 'rph', 'praktikum', 'perancang', 'saham', 'fcpo', 'kewangan', 'kahwin'];
-const NUM = { bandar: '00', rph: '01', praktikum: '02', perancang: '03', saham: '04', fcpo: '05', kewangan: '06', kahwin: '07' };
-const NAMES = { bandar: 'Utama', rph: 'Bilik RPH', praktikum: 'Praktikum', perancang: 'Perancang', saham: 'Meja Saham', fcpo: 'Meja FCPO', kewangan: 'Kewangan', kahwin: 'Perancangan Kahwin' };
+const ROUTES = ['bandar', 'rph', 'pbd', 'praktikum', 'perancang', 'saham', 'fcpo', 'kewangan', 'kahwin'];
+const NUM = { bandar: '00', rph: '01', pbd: '02', praktikum: '03', perancang: '04', saham: '05', fcpo: '06', kewangan: '07', kahwin: '08' };
+const NAMES = { bandar: 'Utama', rph: 'Bilik RPH', pbd: 'Rekod PBD', praktikum: 'Praktikum', perancang: 'Perancang', saham: 'Meja Saham', fcpo: 'Meja FCPO', kewangan: 'Kewangan', kahwin: 'Perancangan Kahwin' };
 let cur = null;
 
 function movePill() {

@@ -163,5 +163,5 @@ async function siapkan(p, { tutup = true, max = 1700 } = {}) {
   if (tutup) { let L = p.L; if (p.ocr && p.sek && p.sek.k === 'B05') { try { const [w] = await ocrMula(); const { data } = await w.recognize(c); L = barisOcr(data, c.width, c.height); } catch { } } const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#d9dbe0'; for (const [x, y, w, h] of rahsia(L)) { g.fillRect(x * c.width, y * c.height, w * c.width, h * c.height); kotak++; } }
   c = pangkas(c); if (c.width > c.height * 1.18) c = putar(c, 270); return { c, kotak };
 }
-KC.buku2 = { baca, klas, maklumat, lukisHal, siapkan, pangkas, putar, rahsia, GOL, pdfjs, muat };
+KC.buku2 = { ocrMula, ocrTamat, baca, klas, maklumat, lukisHal, siapkan, pangkas, putar, rahsia, GOL, pdfjs, muat };
 }
