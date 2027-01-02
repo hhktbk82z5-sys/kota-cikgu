@@ -56,7 +56,9 @@ btn.onclick = e => { e.stopPropagation(); const on = dd.classList.toggle('on'); 
 document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); } });
 dd.onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
-  dd.classList.remove('on');
+  dd.classList.remove('on'); btn.setAttribute('aria-expanded', 'false');
+  if (b.dataset.act === 'simpan') return KC.sandaran.simpan();
+  if (b.dataset.act === 'pulih') return KC.sandaran.pilih();
   const v = KC.views[cur];
   if (!v || !v.key) { KC.toast('Pilih satu modul dahulu (cth. RPH atau Kahwin).'); return; }
   if (b.dataset.act === 'sample') KC.confirm('Muat data contoh?', 'Data ' + NAMES[cur] + ' sekarang akan diganti dengan contoh.', () => { store.set(v.key, (v.contoh || store.defs[v.key])()); KC.rerender(); KC.toast('Contoh dimuatkan.'); }, 'Muat contoh');
@@ -66,7 +68,7 @@ dd.onclick = e => {
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
 show(location.hash.slice(1) || 'bandar');
 KC.mkReady.then(() => { if (['saham', 'fcpo', 'bandar'].includes(cur)) KC.rerender(true); });
-store.connect(Object.values(KC.views).map(v => v.key).filter(Boolean));
+store.sambung = store.connect(Object.values(KC.views).map(v => v.key).filter(Boolean));
 
 /* keep live clocks ticking */
 setInterval(() => { const v = KC.views[cur]; v && v.tick && v.tick(); }, 15000);

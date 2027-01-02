@@ -31,6 +31,12 @@ Aliran kerja `.github/workflows/data.yml` memuat turun harga Bursa (Yahoo Financ
 - Di luar Claude, data disimpan dalam pelayar peranti anda (localStorage) dan RPH dijana dengan penjana templat. Penjanaan RPH dengan AI Claude dan simpanan akaun hanya tersedia dalam versi artifak claude.ai.
 - Harga pasaran untuk perancangan sahaja, bukan nasihat pelaburan. Harga FCPO tertunda kira-kira 15 minit.
 
+## Sandaran dan pindah data
+
+- **Data → Simpan sandaran semua modul** membina satu fail JSON: RPH, Praktikum (dengan gambar), Perancang, Saham, FCPO, Kewangan, Kahwin dan foto yang dimuat naik. Data contoh tidak dimasukkan.
+- **Data → Pulihkan sandaran** membaca fail itu dalam versi Claude, laman web atau apl telefon. Setiap modul boleh digabung, diganti atau dibiarkan, dan pemulihan boleh dibatalkan sebelum dialog ditutup.
+- Fail dibina dan dibaca dalam pelayar sahaja. Fail itu mengandungi maklumat peribadi: jangan letak dalam repo ini.
+
 ## Templat Pendidikan Kesihatan
 
 - Pilih subjek **Pendidikan Kesihatan** dan RPH dijana dalam templat khasnya: jadual maklumat empat lajur, Nilai Moral dan Kemahiran Insaniah, EMK, KBAT, KBKK, objektif Kognitif / Psikomotor / Afektif, jadual Langkah / Isi Pelajaran (bergambar) / Fokus / Catatan, serta ruang ulasan dan refleksi. Subjek lain kekal menggunakan templat biasa.

@@ -223,6 +223,16 @@ svg .mono{font-family:"JetBrains Mono",monospace}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
 .dd button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--ink);font-size:14px}
 .dd button:hover{background:rgba(255,169,138,.1)}
+.dd-n{padding:2px 14px 12px;margin-bottom:6px;border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--mut)}
+/* backup */
+.sd-l{list-style:none;margin:16px 0;padding:0;border-top:1px solid var(--line2)}
+.sd-l li{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sd-l li>span,.sd-p li div span{color:var(--mut);font-size:14px}.sd-p li div{display:grid;gap:2px;min-width:0}.sd-p .in{width:auto;flex:none;max-width:54%}
+.sd-c{display:flex;align-items:center;gap:12px;margin:0 0 14px;cursor:pointer}.sd-c input{flex:none}
+.sd-a{padding:11px 14px;border-radius:12px;background:rgba(255,169,138,.14);font-size:14px}
+.sd-o{margin:0;padding-left:1.3em;line-height:1.9}.sd-o a{color:var(--acc)}
+.modal .box:has(.sd-l)>.row{position:sticky;bottom:-26px;margin:8px -26px -26px!important;padding:14px 26px 22px;background:#281a26;border-top:1px solid var(--line)}
+@media(max-width:520px){.sd-p li{flex-direction:column;align-items:stretch}.sd-p .in{max-width:none;width:100%}}
 
 /* ===== home ===== */
 .h-hero{position:relative;min-height:calc(100svh - 92px);display:grid;grid-template-rows:auto 1fr auto;margin:0 calc(-1*clamp(16px,3.2vw,48px));padding:0 clamp(16px,3.2vw,48px)}
@@ -735,6 +745,9 @@ main{padding-top:calc(92px + env(safe-area-inset-top));padding-bottom:calc(100px
   <div class="menu">
     <button class="tbtn" id="menuBtn" aria-haspopup="true" aria-expanded="false">Data</button>
     <div class="dd" id="dd">
+      <button data-act="simpan">Simpan sandaran semua modul</button>
+      <button data-act="pulih">Pulihkan sandaran</button>
+      <div class="dd-n" id="sdBila"></div>
       <button data-act="sample">Muat contoh untuk modul ini</button>
       <button data-act="blank">Kosongkan modul ini</button>
     </div>
@@ -786,6 +799,7 @@ main{padding-top:calc(92px + env(safe-area-inset-top));padding-bottom:calc(100px
 <script src="js/kew.js"></script>
 <script src="js/kahwin.js"></script>
 <script src="js/main.js"></script>
+<script src="js/sandaran.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

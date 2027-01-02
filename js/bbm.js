@@ -669,5 +669,5 @@ const setF = (k, p, txt) => {
   o[key] = /pusat|soalan$|kapsyen|tk$/.test(p) && !Array.isArray(o[key]) ? txt.trim() : L;
 };
 
-KC.bbm = { bil: (k, f) => idHelaian(k, f).length, cad: cadFrom, tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib, thumb, adaFoto, atas: src => TOP.has(src) };
+KC.bbm = { segar: () => [...PH.keys()].forEach(r => r.startsWith('up:') && PH.delete(r)), bil: (k, f) => idHelaian(k, f).length, cad: cadFrom, tpl, prompt, norm, sheets, png, printPages, printCSS, show, FIELDS, getF, setF, KIND, PAL, prep, search, upload, wmRef, ofItem, sitRef, refOf, credits, ONLINE, loadLib, thumb, adaFoto, atas: src => TOP.has(src) };
 }

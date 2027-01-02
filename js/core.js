@@ -38,20 +38,21 @@ function badge(state, text) {
   el.querySelector('b').textContent = text;
 }
 const store = KC.store = {
-  data: {}, defs: {}, local: {}, db: null, id: null, t: {}, busy: {}, dirty: {}, ready: false,
+  data: {}, defs: {}, local: {}, db: null, id: null, t: {}, busy: {}, dirty: {}, own: {}, gagal: {}, ready: false,   // own: really saved by the teacher; gagal: account copy could not be read
   reg(k, def) { this.defs[k] = def; },
   get(k) {
     if (!(k in this.data)) {
       let v = null;
-      try { const raw = localStorage.getItem(LS + k); if (raw) { v = JSON.parse(raw); this.local[k] = true; } } catch { }
+      try { const raw = localStorage.getItem(LS + k); if (raw) { v = JSON.parse(raw); this.local[k] = this.own[k] = true; } } catch { }
       this.data[k] = v ?? this.defs[k]();
     }
     return this.data[k];
   },
   set(k, v) { this.data[k] = v; this.save(k); },
   save(k) {
-    try { localStorage.setItem(LS + k, JSON.stringify(this.data[k])); this.local[k] = true; } catch { }
-    this.dirty[k] = true;
+    try { localStorage.setItem(LS + k, JSON.stringify(this.data[k])); this.local[k] = true; }
+    catch { if (!window.claude) KC.toast('Perubahan tidak dapat disimpan: ruang pelayar penuh. Simpan sandaran (menu Data), kemudian padam rekod lama.', 7000); }
+    this.dirty[k] = this.own[k] = true;
     clearTimeout(this.t[k]);
     if (this.db) { badge('busy', 'Menyimpan…'); this.t[k] = setTimeout(() => this.flush(k), 900); }
     else badge('', 'Disimpan di peranti');
@@ -63,7 +64,7 @@ const store = KC.store = {
     this.dirty[k] = false; this.busy[k] = true;
     try {
       await this.ref(k).set({ v: 1, at: Date.now(), data: clone(this.data[k]) });
-      badge('ok', 'Disimpan');
+      badge('ok', 'Disimpan'); return true;
     } catch (e) {
       const c = e && e.code;
       if (c === 'unavailable' && !retry) { this.dirty[k] = true; this.busy[k] = false; setTimeout(() => this.flush(k, true), 1200 + Math.random() * 800); return; }
@@ -71,6 +72,13 @@ const store = KC.store = {
       if (c === 'invalid_argument' || c === 'revoked' || c === 'not_granted') { this.db = null; badge('', 'Disimpan di peranti'); }
       else badge('err', 'Gagal simpan');
     } finally { this.busy[k] = false; }
+  },
+  /* save now and say whether it really arrived */
+  async hantar(k) {
+    if (!this.db) return !!this.local[k];
+    clearTimeout(this.t[k]);
+    for (let i = 0; this.busy[k] && i < 100; i++) await new Promise(r => setTimeout(r, 100));
+    clearTimeout(this.t[k]); this.dirty[k] = true; return await this.flush(k) === true;
   },
   async connect(keys) {
     badge('busy', 'Menyambung…');
@@ -84,9 +92,9 @@ const store = KC.store = {
     await Promise.all(keys.map(async k => {
       try {
         const s = await this.ref(k).get();
-        if (s.exists) { const d = s.data(); if (d && d.data) { this.data[k] = clone(d.data); try { localStorage.setItem(LS + k, JSON.stringify(this.data[k])); } catch { } changed.push(k); } }
+        if (s.exists) { const d = s.data(); if (d && d.data) { this.data[k] = clone(d.data); this.own[k] = true; try { localStorage.setItem(LS + k, JSON.stringify(this.data[k])); } catch { } changed.push(k); } }
         else if (this.local[k]) { this.dirty[k] = true; this.flush(k); }
-      } catch (e) { /* keep local */ }
+      } catch (e) { this.gagal[k] = true; /* keep local */ }
     }));
     clearTimeout(timer); this.ready = true;
     badge('ok', 'Disegerak');

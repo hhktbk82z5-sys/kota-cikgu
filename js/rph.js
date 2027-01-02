@@ -668,5 +668,5 @@ function bind(el) {
   });
 }
 
-KC.views.rph = { key: KEY, render, blank, buat, lengkap, docx: () => docx(curRec()), stats: () => { const s = S(); return { n: s.recs.length, last: [...s.recs].sort((a, b) => b.at - a.at)[0] }; } };
+KC.views.rph = { key: KEY, render, blank, segar: () => { batal = null; }, buat, lengkap, docx: () => docx(curRec()), stats: () => { const s = S(); return { n: s.recs.length, last: [...s.recs].sort((a, b) => b.at - a.at)[0] }; } };
 }

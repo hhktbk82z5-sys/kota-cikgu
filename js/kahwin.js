@@ -282,5 +282,5 @@ function bind(el) {
   }));
 }
 
-KC.views.kahwin = { key: KEY, render, blank, stats: () => { const s = S(), t = totals(s.rows); return { ...t, nikah: s.meta.nikah }; } };
+KC.views.kahwin = { key: KEY, render, blank, segar: () => { undo = []; redo = []; editing = null; sel = { r: 0, c: 1 }; }, stats: () => { const s = S(), t = totals(s.rows); return { ...t, nikah: s.meta.nikah }; } };
 }
